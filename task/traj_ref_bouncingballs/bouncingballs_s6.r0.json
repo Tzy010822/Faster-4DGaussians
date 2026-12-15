@@ -1,0 +1,51 @@
+{
+  "schema": "numerics-trajectory@1",
+  "adapter": "4dgaussians-real-train",
+  "case": {
+    "name": "bouncingballs_s6",
+    "scene": "bouncingballs",
+    "seed": 6,
+    "iterations": [
+      5400,
+      5500,
+      5600
+    ]
+  },
+  "rank": 0,
+  "world_size": 1,
+  "steps": [
+    {
+      "step": 0,
+      "losses": {
+        "test_l1": 0.003043204580899328,
+        "test_psnr": 37.366761207580566,
+        "test_ssim": 0.9913210302591324,
+        "train_eval_l1": 0.002654460759367794,
+        "train_eval_psnr": 38.82636184692383,
+        "num_gaussians": 23330.0
+      }
+    },
+    {
+      "step": 1,
+      "losses": {
+        "test_l1": 0.0031028534518554806,
+        "test_psnr": 36.78273754119873,
+        "test_ssim": 0.990770822763443,
+        "train_eval_l1": 0.0027867744443938135,
+        "train_eval_psnr": 37.647895622253415,
+        "num_gaussians": 23408.0
+      }
+    },
+    {
+      "step": 2,
+      "losses": {
+        "test_l1": 0.0029752606875263154,
+        "test_psnr": 37.31455078125,
+        "test_ssim": 0.9915683835744857,
+        "train_eval_l1": 0.0026230866205878556,
+        "train_eval_psnr": 38.93627490997314,
+        "num_gaussians": 23476.0
+      }
+    }
+  ]
+}

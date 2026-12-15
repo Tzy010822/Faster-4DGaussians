@@ -1,0 +1,283 @@
+{
+  "schema": "bench-check@1",
+  "tree": "/content/4dgs_verify/ws/4DGaussians",
+  "config": "/content/4dgs_verify/ws/configs/r13.json",
+  "final": true,
+  "quick": false,
+  "n1": false,
+  "skip_timing": false,
+  "evaluator_sha256": "55075248150458194c5926f5c3e43dee0073616b4772dc142f172fbb5780a8d2",
+  "source_digest": "fb72ba4f52ff85c0bc1abd2a133b54f6997149a9f2e4ca9419f5e5bb8fc3b93a",
+  "status": "PASS",
+  "measured_tier": "N1",
+  "performance": {
+    "speedup": 14.7124,
+    "min_benefit": 1.0454,
+    "per_scene": {
+      "bouncingballs": {
+        "ref1_steady_sec": 14.3351,
+        "ref2_steady_sec": 14.3881,
+        "ref_mean_steady_sec": 14.3616,
+        "ref_drift": 0.0037,
+        "cand_steady_sec": 0.9242,
+        "cand_wall_sec": 19.3278,
+        "cand_ms_per_step": 1.5403,
+        "peak_vram_mb": 1346.42,
+        "speedup": 15.5395
+      },
+      "lego": {
+        "ref1_steady_sec": 17.0982,
+        "ref2_steady_sec": 17.1176,
+        "ref_mean_steady_sec": 17.1079,
+        "ref_drift": 0.0011,
+        "cand_steady_sec": 1.2282,
+        "cand_wall_sec": 14.4724,
+        "cand_ms_per_step": 2.047,
+        "peak_vram_mb": 702.8,
+        "speedup": 13.9292
+      }
+    }
+  },
+  "gates": {
+    "gate0": {
+      "ok": true,
+      "status": "PASS",
+      "structure": {
+        "ok": true,
+        "functions": [
+          "prepare_output_and_logger",
+          "scene_reconstruction",
+          "setup_seed",
+          "training",
+          "training_report"
+        ]
+      },
+      "loader_digest": {
+        "bouncingballs": "fd4045a3f982efc299044b6047167acc5920d01afaefb5afb70ed4792eb5ab6c",
+        "lego": "3106ac384c57a9b000d12c8be136178d239f5898894f97f772ea4dea2f36f7f6"
+      }
+    },
+    "gate1": {
+      "ok": true,
+      "speedup": 14.7124,
+      "min_benefit": 1.0454
+    },
+    "gate2": {
+      "status": "INCORRECT",
+      "measured_tier": "N1",
+      "bitwise_identical": 303,
+      "bitwise_trusted": true,
+      "exact_failures": [],
+      "errors": [],
+      "dtype_changes": [],
+      "precision_mode_changes": [],
+      "loss_violations": [],
+      "diagnostic_violation_count": 631
+    },
+    "gate3": {
+      "ok": true,
+      "sigma_k": 3.0,
+      "scenes": {
+        "bouncingballs": {
+          "seeds": [
+            0,
+            1
+          ],
+          "sigma_k": 3.0,
+          "endpoints": {
+            "test_psnr": {
+              "state": "within",
+              "mean": 0.0640195846557603,
+              "sigma_seed": 0.16509469609480076,
+              "bound": 0.4952840882844023,
+              "mean_in_sigma": 0.38777493263017326,
+              "diffs": [
+                0.11820131937662381,
+                0.00983784993489678
+              ]
+            },
+            "test_ssim": {
+              "state": "within",
+              "mean": 8.663783470791442e-05,
+              "sigma_seed": 0.00022513289151426653,
+              "bound": 0.0006753986745427996,
+              "mean_in_sigma": 0.38482975155331417,
+              "diffs": [
+                0.00011828343073527758,
+                5.499223868055125e-05
+              ]
+            },
+            "test_l1": {
+              "state": "within",
+              "mean": -1.061530589746909e-05,
+              "sigma_seed": 3.8572992948127925e-05,
+              "bound": 0.00011571897884438378,
+              "mean_in_sigma": -0.2752004728216011,
+              "diffs": [
+                -1.3795681297779083e-05,
+                -7.434930497159098e-06
+              ]
+            },
+            "train_eval_l1": {
+              "state": "within",
+              "mean": -1.9473431166260134e-06,
+              "sigma_seed": 6.531990447785297e-05,
+              "bound": 0.00019595971343355892,
+              "mean_in_sigma": -0.02981239994443454,
+              "diffs": [
+                -5.2202046693615445e-06,
+                1.3255184361095178e-06
+              ]
+            },
+            "num_gaussians": {
+              "state": "within",
+              "mean": 0.8333333333339397,
+              "sigma_seed": 31.279969756003737,
+              "bound": 93.83990926801121,
+              "mean_in_sigma": 0.026641116977870267,
+              "diffs": [
+                -5.666666666664241,
+                7.333333333332121
+              ]
+            }
+          },
+          "verdict": "equivalent"
+        },
+        "lego": {
+          "seeds": [
+            0,
+            1
+          ],
+          "sigma_k": 3.0,
+          "endpoints": {
+            "test_psnr": {
+              "state": "within",
+              "mean": -0.019253873825075374,
+              "sigma_seed": 0.04200690134637159,
+              "bound": 0.12602070403911478,
+              "mean_in_sigma": -0.4583502521720388,
+              "diffs": [
+                -0.06216971079508937,
+                0.023661963144938625
+              ]
+            },
+            "test_ssim": {
+              "state": "within",
+              "mean": 0.0001043274998664967,
+              "sigma_seed": 0.0011316336283651656,
+              "bound": 0.003394900885095497,
+              "mean_in_sigma": 0.0921919402635774,
+              "diffs": [
+                -0.0005664984385171934,
+                0.0007751534382501868
+              ]
+            },
+            "test_l1": {
+              "state": "within",
+              "mean": 2.282958788176609e-06,
+              "sigma_seed": 0.00016967571308108034,
+              "bound": 0.0005090271392432411,
+              "mean_in_sigma": 0.013454835384046309,
+              "diffs": [
+                0.00011151102371513913,
+                -0.00010694510613878591
+              ]
+            },
+            "train_eval_l1": {
+              "state": "within",
+              "mean": -0.00016607981330404647,
+              "sigma_seed": 0.000211342468281518,
+              "bound": 0.000634027404844554,
+              "mean_in_sigma": -0.7858326566093684,
+              "diffs": [
+                -6.210474142183744e-05,
+                -0.0002700548851862555
+              ]
+            },
+            "num_gaussians": {
+              "state": "within",
+              "mean": 132.16666666665697,
+              "sigma_seed": 186.43020205453806,
+              "bound": 559.2906061636141,
+              "mean_in_sigma": 0.7089337736596621,
+              "diffs": [
+                226.66666666665697,
+                37.666666666656965
+              ]
+            }
+          },
+          "verdict": "equivalent"
+        }
+      }
+    }
+  },
+  "correctness": {
+    "measured_tier": "N1",
+    "trajectory": {
+      "seeds": [
+        0,
+        1
+      ],
+      "sigma_k": 3.0,
+      "endpoints": {
+        "test_psnr": {
+          "state": "within",
+          "mean": 0.0640195846557603,
+          "sigma_seed": 0.16509469609480076,
+          "bound": 0.4952840882844023,
+          "mean_in_sigma": 0.38777493263017326,
+          "diffs": [
+            0.11820131937662381,
+            0.00983784993489678
+          ]
+        },
+        "test_ssim": {
+          "state": "within",
+          "mean": 8.663783470791442e-05,
+          "sigma_seed": 0.00022513289151426653,
+          "bound": 0.0006753986745427996,
+          "mean_in_sigma": 0.38482975155331417,
+          "diffs": [
+            0.00011828343073527758,
+            5.499223868055125e-05
+          ]
+        },
+        "test_l1": {
+          "state": "within",
+          "mean": -1.061530589746909e-05,
+          "sigma_seed": 3.8572992948127925e-05,
+          "bound": 0.00011571897884438378,
+          "mean_in_sigma": -0.2752004728216011,
+          "diffs": [
+            -1.3795681297779083e-05,
+            -7.434930497159098e-06
+          ]
+        },
+        "train_eval_l1": {
+          "state": "within",
+          "mean": -1.9473431166260134e-06,
+          "sigma_seed": 6.531990447785297e-05,
+          "bound": 0.00019595971343355892,
+          "mean_in_sigma": -0.02981239994443454,
+          "diffs": [
+            -5.2202046693615445e-06,
+            1.3255184361095178e-06
+          ]
+        },
+        "num_gaussians": {
+          "state": "within",
+          "mean": 0.8333333333339397,
+          "sigma_seed": 31.279969756003737,
+          "bound": 93.83990926801121,
+          "mean_in_sigma": 0.026641116977870267,
+          "diffs": [
+            -5.666666666664241,
+            7.333333333332121
+          ]
+        }
+      },
+      "verdict": "equivalent"
+    }
+  },
+  "reason": "gate3_equivalent_N1"
+}

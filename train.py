@@ -28,7 +28,7 @@ from utils.timer import Timer
 from utils.loader_utils import FineSampler, get_stamp_list
 import lpips
 from utils.scene_utils import render_training_image
-from utils.opt_flags import OPT_GPU_CAMERAS, OPT_NO_SYNC_LOOP, OPT_FUSED_TAIL
+from utils.opt_flags import OPT_GPU_CAMERAS, OPT_NO_SYNC_LOOP, OPT_FUSED_TAIL, OPT_CPP_AUTOGRAD
 from time import time
 import copy
 
@@ -183,6 +183,15 @@ def scene_reconstruction(dataset, opt, hyper, pipe, testing_iterations, saving_i
         # Render
         if (iteration - 1) == debug_from:
             pipe.debug = True
+        _fast_b2 = (
+            OPT_NO_SYNC_LOOP
+            and OPT_FUSED_TAIL
+            and OPT_CPP_AUTOGRAD
+            and _fused_hexplane_ext is not None
+            and len(viewpoint_cams) == 2
+            and opt.lambda_dssim == 0
+            and scene.dataset_type != "PanopticSports"
+        )
         if OPT_NO_SYNC_LOOP and len(viewpoint_cams) == 1:
             viewpoint_cam = viewpoint_cams[0]
             render_pkg = render(viewpoint_cam, gaussians, pipe, background, stage=stage, cam_type=scene.dataset_type)
@@ -195,6 +204,15 @@ def scene_reconstruction(dataset, opt, hyper, pipe, testing_iterations, saving_i
                 gt_image = viewpoint_cam['image'].cuda()
             image_tensor = image.unsqueeze(0)
             gt_image_tensor = gt_image.unsqueeze(0)
+            viewspace_point_tensor_list = None
+        elif _fast_b2:
+            vc0, vc1 = viewpoint_cams[0], viewpoint_cams[1]
+            rp0 = render(vc0, gaussians, pipe, background, stage=stage, cam_type=scene.dataset_type)
+            rp1 = render(vc1, gaussians, pipe, background, stage=stage, cam_type=scene.dataset_type)
+            img0, vs0, r0 = rp0["render"], rp0["viewspace_points"], rp0["radii"]
+            img1, vs1, r1 = rp1["render"], rp1["viewspace_points"], rp1["radii"]
+            gt0 = vc0.original_image if vc0.original_image.is_cuda else vc0.original_image.cuda()
+            gt1 = vc1.original_image if vc1.original_image.is_cuda else vc1.original_image.cuda()
             viewspace_point_tensor_list = None
         else:
             images = []
@@ -223,10 +241,14 @@ def scene_reconstruction(dataset, opt, hyper, pipe, testing_iterations, saving_i
             gt_image_tensor = torch.cat(gt_images,0)
         # Loss
         # breakpoint()
-        Ll1 = l1_loss(image_tensor, gt_image_tensor[:,:3,:,:])
-
-        if not OPT_NO_SYNC_LOOP or do_log_step:
-            psnr_ = psnr(image_tensor, gt_image_tensor).mean().double()
+        if _fast_b2:
+            Ll1 = _fused_hexplane_ext.fused_l1_loss_b2_autograd(img0, gt0[:3], img1, gt1[:3])
+            if do_log_step:
+                psnr_ = (psnr(img0.unsqueeze(0), gt0[:3].unsqueeze(0)).mean() + psnr(img1.unsqueeze(0), gt1[:3].unsqueeze(0)).mean()).double() * 0.5
+        else:
+            Ll1 = l1_loss(image_tensor, gt_image_tensor[:,:3,:,:])
+            if not OPT_NO_SYNC_LOOP or do_log_step:
+                psnr_ = psnr(image_tensor, gt_image_tensor).mean().double()
         # norm
         
 
@@ -246,7 +268,9 @@ def scene_reconstruction(dataset, opt, hyper, pipe, testing_iterations, saving_i
         if (not OPT_NO_SYNC_LOOP or do_log_step) and torch.isnan(loss).any():
             print("loss is nan,end training, reexecv program now.")
             os.execv(sys.executable, [sys.executable] + sys.argv)
-        if OPT_NO_SYNC_LOOP and viewspace_point_tensor_list is None:
+        if _fast_b2:
+            viewspace_point_tensor_grad = None
+        elif OPT_NO_SYNC_LOOP and viewspace_point_tensor_list is None:
             viewspace_point_tensor_grad = viewspace_point_tensor.grad
         else:
             viewspace_point_tensor_grad = torch.zeros_like(viewspace_point_tensor)
@@ -298,7 +322,15 @@ def scene_reconstruction(dataset, opt, hyper, pipe, testing_iterations, saving_i
             # Densification
             if iteration < opt.densify_until_iter :
                 # Keep track of max radii in image-space for pruning
-                if OPT_FUSED_TAIL and OPT_NO_SYNC_LOOP and _fused_hexplane_ext is not None and viewspace_point_tensor_list is None:
+                if _fast_b2:
+                    _fused_hexplane_ext.fused_densification_stats_b2(
+                        gaussians.max_radii2D,
+                        r0, r1,
+                        vs0.grad, vs1.grad,
+                        gaussians.xyz_gradient_accum,
+                        gaussians.denom,
+                    )
+                elif OPT_FUSED_TAIL and OPT_NO_SYNC_LOOP and _fused_hexplane_ext is not None and viewspace_point_tensor_list is None:
                     _fused_hexplane_ext.fused_densification_stats(
                         gaussians.max_radii2D,
                         radii,

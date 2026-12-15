@@ -3277,12 +3277,641 @@ __global__ __launch_bounds__(768, 1) void hexplane_bwd_scale_v3_kernel(
     }
 }
 
+
+// ============================================================================
+// Part 7: Generalized C=16 Multi-Scale (3-scale HyperNeRF) HexPlane Kernels
+// ============================================================================
+
+constexpr int C_DIM_16 = 16;
+
+__device__ __forceinline__ float halfwarp_reduce_sum(float val) {
+    unsigned mask = (threadIdx.x & 16) ? 0xffff0000u : 0x0000ffffu;
+    #pragma unroll
+    for (int offset = 8; offset > 0; offset >>= 1) {
+        val += __shfl_down_sync(mask, val, offset, 16);
+    }
+    return val;
+}
+
+__global__ void prepare_hexplane_tiled_c16_kernel(HexPlaneTileDesc desc) {
+    __shared__ float smem[16][33];
+    int tx = threadIdx.x & 31;
+    int ty = threadIdx.x >> 5; // 0..7
+    int sc = threadIdx.x & 15;
+    int sp0 = threadIdx.x >> 4; // 0..15
+
+    for (int tile_id = blockIdx.x; tile_id < desc.total_tiles; tile_id += gridDim.x) {
+        int lo = 0, hi = desc.num_segs - 1;
+        while (lo < hi) {
+            int mid = (lo + hi + 1) >> 1;
+            if (desc.tile_offsets[mid] <= tile_id) lo = mid;
+            else hi = mid - 1;
+        }
+        int seg = lo;
+        int pos_base = (tile_id - desc.tile_offsets[seg]) << 5;
+        int T = desc.dim_t[seg];
+        const float* src = desc.src[seg];
+        float* dst = desc.dst[seg];
+
+        if (T == 0) {
+            int HW = desc.dim_a[seg];
+            #pragma unroll
+            for (int r = 0; r < 16; r += 8) {
+                int c = r + ty;
+                smem[c][tx] = __ldg(&src[(size_t)c * HW + pos_base + tx]);
+            }
+        } else {
+            int R = desc.dim_a[seg];
+            int t0 = desc.t0[seg], t1 = desc.t1[seg];
+            float wt0 = desc.wt0[seg], wt1 = desc.wt1[seg];
+            size_t tr = (size_t)T * R;
+            #pragma unroll
+            for (int r = 0; r < 16; r += 8) {
+                int c = r + ty;
+                size_t base = (size_t)c * tr;
+                smem[c][tx] = wt0 * __ldg(&src[base + (size_t)t0 * R + pos_base + tx])
+                            + wt1 * __ldg(&src[base + (size_t)t1 * R + pos_base + tx]);
+            }
+        }
+        __syncthreads();
+        dst[(size_t)(pos_base + sp0) * C_DIM_16 + sc]      = smem[sc][sp0];
+        dst[(size_t)(pos_base + sp0 + 16) * C_DIM_16 + sc] = smem[sc][sp0 + 16];
+        __syncthreads();
+    }
+}
+
+template <bool ACCUM>
+__global__ void finish_hexplane_bwd_tiled_c16_kernel(HexPlaneTileDesc desc) {
+    __shared__ float smem[16][33];
+    int tx = threadIdx.x & 31;
+    int ty = threadIdx.x >> 5;
+    int sc = threadIdx.x & 15;
+    int sp0 = threadIdx.x >> 4;
+
+    for (int tile_id = blockIdx.x; tile_id < desc.total_tiles; tile_id += gridDim.x) {
+        int lo = 0, hi = desc.num_segs - 1;
+        while (lo < hi) {
+            int mid = (lo + hi + 1) >> 1;
+            if (desc.tile_offsets[mid] <= tile_id) lo = mid;
+            else hi = mid - 1;
+        }
+        int seg = lo;
+        int pos_base = (tile_id - desc.tile_offsets[seg]) << 5;
+        int T = desc.dim_t[seg];
+        const float* src = desc.src[seg];
+        float* dst = desc.dst[seg];
+
+        smem[sc][sp0]      = __ldg(&src[(size_t)(pos_base + sp0) * C_DIM_16 + sc]);
+        smem[sc][sp0 + 16] = __ldg(&src[(size_t)(pos_base + sp0 + 16) * C_DIM_16 + sc]);
+        __syncthreads();
+
+        if (T == 0) {
+            int HW = desc.dim_a[seg];
+            #pragma unroll
+            for (int r = 0; r < 16; r += 8) {
+                int c = r + ty;
+                if constexpr (ACCUM) {
+                    dst[(size_t)c * HW + pos_base + tx] += smem[c][tx];
+                } else {
+                    dst[(size_t)c * HW + pos_base + tx] = smem[c][tx];
+                }
+            }
+        } else {
+            int R = desc.dim_a[seg];
+            int t0 = desc.t0[seg], t1 = desc.t1[seg];
+            float wt0 = desc.wt0[seg], wt1 = desc.wt1[seg];
+            size_t tr = (size_t)T * R;
+            #pragma unroll
+            for (int r = 0; r < 16; r += 8) {
+                int c = r + ty;
+                float v = smem[c][tx];
+                size_t base = (size_t)c * tr;
+                if (t0 == t1) {
+                    if constexpr (ACCUM) dst[base + (size_t)t0 * R + pos_base + tx] += (wt0 + wt1) * v;
+                    else                 dst[base + (size_t)t0 * R + pos_base + tx] = (wt0 + wt1) * v;
+                } else {
+                    if constexpr (ACCUM) {
+                        dst[base + (size_t)t0 * R + pos_base + tx] += wt0 * v;
+                        dst[base + (size_t)t1 * R + pos_base + tx] += wt1 * v;
+                    } else {
+                        dst[base + (size_t)t0 * R + pos_base + tx] = wt0 * v;
+                        dst[base + (size_t)t1 * R + pos_base + tx] = wt1 * v;
+                    }
+                }
+            }
+        }
+        __syncthreads();
+    }
+}
+
+__device__ __forceinline__ float bilinear_hwc16_ldg(
+    const float* __restrict__ plane, int W,
+    int x0, int x1, int y0, int y1,
+    float wx0, float wx1, float wy0, float wy1, int c,
+    float& v00, float& v01, float& v10, float& v11
+) {
+    v00 = __ldg(&plane[((size_t)y0 * W + x0) * C_DIM_16 + c]);
+    v01 = __ldg(&plane[((size_t)y0 * W + x1) * C_DIM_16 + c]);
+    v10 = __ldg(&plane[((size_t)y1 * W + x0) * C_DIM_16 + c]);
+    v11 = __ldg(&plane[((size_t)y1 * W + x1) * C_DIM_16 + c]);
+    return wy0 * (wx0 * v00 + wx1 * v01) + wy1 * (wx0 * v10 + wx1 * v11);
+}
+
+__global__ void hexplane_fwd_3scales_c16_kernel(
+    const float* __restrict__ pts,
+    const float* __restrict__ aabb,
+    const float* __restrict__ xy0, const float* __restrict__ xz0, const float* __restrict__ yz0,
+    const float* __restrict__ sxt0, const float* __restrict__ syt0, const float* __restrict__ szt0,
+    int Rx0, int Ry0, int Rz0,
+    const float* __restrict__ xy1, const float* __restrict__ xz1, const float* __restrict__ yz1,
+    const float* __restrict__ sxt1, const float* __restrict__ syt1, const float* __restrict__ szt1,
+    int Rx1, int Ry1, int Rz1,
+    const float* __restrict__ xy2, const float* __restrict__ xz2, const float* __restrict__ yz2,
+    const float* __restrict__ sxt2, const float* __restrict__ syt2, const float* __restrict__ szt2,
+    int Rx2, int Ry2, int Rz2,
+    float* __restrict__ out, // [N, 48]
+    int N
+) {
+    int pt_id = (blockIdx.x * blockDim.x + threadIdx.x) >> 4;
+    int c = threadIdx.x & 15;
+    if (pt_id >= N) return;
+
+    float a0x = aabb[0], a0y = aabb[1], a0z = aabb[2];
+    float inv_dx = 2.0f / (aabb[3] - a0x);
+    float inv_dy = 2.0f / (aabb[4] - a0y);
+    float inv_dz = 2.0f / (aabb[5] - a0z);
+
+    float px = (__ldg(&pts[pt_id * 3 + 0]) - a0x) * inv_dx - 1.0f;
+    float py = (__ldg(&pts[pt_id * 3 + 1]) - a0y) * inv_dy - 1.0f;
+    float pz = (__ldg(&pts[pt_id * 3 + 2]) - a0z) * inv_dz - 1.0f;
+
+    auto eval_scale = [&](
+        const float* xy, const float* xz, const float* yz,
+        const float* sxt, const float* syt, const float* szt,
+        int Rx, int Ry, int Rz, int col_off
+    ) {
+        int x0, x1, y0, y1, z0, z1;
+        float wx0, wx1, wy0, wy1, wz0, wz1, gx, gy, gz;
+        coord_1d(px, Rx, x0, x1, wx0, wx1, gx);
+        coord_1d(py, Ry, y0, y1, wy0, wy1, gy);
+        coord_1d(pz, Rz, z0, z1, wz0, wz1, gz);
+        float v00, v01, v10, v11;
+        float f0 = bilinear_hwc16_ldg(xy, Rx, x0, x1, y0, y1, wx0, wx1, wy0, wy1, c, v00, v01, v10, v11);
+        float f1 = bilinear_hwc16_ldg(xz, Rx, x0, x1, z0, z1, wx0, wx1, wz0, wz1, c, v00, v01, v10, v11);
+        float f2 = wx0 * __ldg(&sxt[x0 * C_DIM_16 + c]) + wx1 * __ldg(&sxt[x1 * C_DIM_16 + c]);
+        float f3 = bilinear_hwc16_ldg(yz, Ry, y0, y1, z0, z1, wy0, wy1, wz0, wz1, c, v00, v01, v10, v11);
+        float f4 = wy0 * __ldg(&syt[y0 * C_DIM_16 + c]) + wy1 * __ldg(&syt[y1 * C_DIM_16 + c]);
+        float f5 = wz0 * __ldg(&szt[z0 * C_DIM_16 + c]) + wz1 * __ldg(&szt[z1 * C_DIM_16 + c]);
+        out[(size_t)pt_id * 48 + col_off + c] = ((((f0 * f1) * f2) * f3) * f4) * f5;
+    };
+
+    eval_scale(xy0, xz0, yz0, sxt0, syt0, szt0, Rx0, Ry0, Rz0, 0);
+    eval_scale(xy1, xz1, yz1, sxt1, syt1, szt1, Rx1, Ry1, Rz1, 16);
+    eval_scale(xy2, xz2, yz2, sxt2, syt2, szt2, Rx2, Ry2, Rz2, 32);
+}
+
+__global__ void hexplane_fwd_scale_c16_kernel(
+    const float* __restrict__ pts,
+    const float* __restrict__ aabb,
+    const float* __restrict__ xy, const float* __restrict__ xz, const float* __restrict__ yz,
+    const float* __restrict__ sxt, const float* __restrict__ syt, const float* __restrict__ szt,
+    float* __restrict__ out,
+    int N, int out_stride, int out_offset,
+    int Rx, int Ry, int Rz
+) {
+    int pt_id = (blockIdx.x * blockDim.x + threadIdx.x) >> 4;
+    int c = threadIdx.x & 15;
+    if (pt_id >= N) return;
+
+    float a0x = aabb[0], a0y = aabb[1], a0z = aabb[2];
+    float inv_dx = 2.0f / (aabb[3] - a0x);
+    float inv_dy = 2.0f / (aabb[4] - a0y);
+    float inv_dz = 2.0f / (aabb[5] - a0z);
+
+    float px = (__ldg(&pts[pt_id * 3 + 0]) - a0x) * inv_dx - 1.0f;
+    float py = (__ldg(&pts[pt_id * 3 + 1]) - a0y) * inv_dy - 1.0f;
+    float pz = (__ldg(&pts[pt_id * 3 + 2]) - a0z) * inv_dz - 1.0f;
+
+    int x0, x1, y0, y1, z0, z1;
+    float wx0, wx1, wy0, wy1, wz0, wz1, gx, gy, gz;
+    coord_1d(px, Rx, x0, x1, wx0, wx1, gx);
+    coord_1d(py, Ry, y0, y1, wy0, wy1, gy);
+    coord_1d(pz, Rz, z0, z1, wz0, wz1, gz);
+    float v00, v01, v10, v11;
+    float f0 = bilinear_hwc16_ldg(xy, Rx, x0, x1, y0, y1, wx0, wx1, wy0, wy1, c, v00, v01, v10, v11);
+    float f1 = bilinear_hwc16_ldg(xz, Rx, x0, x1, z0, z1, wx0, wx1, wz0, wz1, c, v00, v01, v10, v11);
+    float f2 = wx0 * __ldg(&sxt[x0 * C_DIM_16 + c]) + wx1 * __ldg(&sxt[x1 * C_DIM_16 + c]);
+    float f3 = bilinear_hwc16_ldg(yz, Ry, y0, y1, z0, z1, wy0, wy1, wz0, wz1, c, v00, v01, v10, v11);
+    float f4 = wy0 * __ldg(&syt[y0 * C_DIM_16 + c]) + wy1 * __ldg(&syt[y1 * C_DIM_16 + c]);
+    float f5 = wz0 * __ldg(&szt[z0 * C_DIM_16 + c]) + wz1 * __ldg(&szt[z1 * C_DIM_16 + c]);
+    out[(size_t)pt_id * out_stride + out_offset + c] = ((((f0 * f1) * f2) * f3) * f4) * f5;
+}
+
+__global__ __launch_bounds__(512, 2) void hexplane_bwd_scale_c16_kernel(
+    const float* __restrict__ grad_out,
+    const float* __restrict__ pts,
+    const float* __restrict__ aabb,
+    const float* __restrict__ xy,
+    const float* __restrict__ xz,
+    const float* __restrict__ yz,
+    const float* __restrict__ s_xt,
+    const float* __restrict__ s_yt,
+    const float* __restrict__ s_zt,
+    float* __restrict__ grad_pts,
+    float* __restrict__ d_xy,
+    float* __restrict__ d_xz,
+    float* __restrict__ d_yz,
+    float* __restrict__ d_s_xt,
+    float* __restrict__ d_s_yt,
+    float* __restrict__ d_s_zt,
+    int N, int out_stride, int out_offset,
+    int Rx, int Ry, int Rz,
+    bool accum_pts
+) {
+    extern __shared__ float smem[];
+    float* sm_xt = smem;
+    float* sm_yt = sm_xt + Rx * C_DIM_16;
+    float* sm_zt = sm_yt + Ry * C_DIM_16;
+    int sm_total = (Rx + Ry + Rz) * C_DIM_16;
+
+    for (int k = threadIdx.x; k < sm_total; k += blockDim.x) {
+        smem[k] = 0.0f;
+    }
+    __syncthreads();
+
+    float a0x = aabb[0], a0y = aabb[1], a0z = aabb[2];
+    float inv_dx = 2.0f / (aabb[3] - a0x);
+    float inv_dy = 2.0f / (aabb[4] - a0y);
+    float inv_dz = 2.0f / (aabb[5] - a0z);
+
+    int c = threadIdx.x & 15;
+    int hw_in_block = threadIdx.x >> 4;
+    int hws_per_block = blockDim.x >> 4;
+    int global_hw = blockIdx.x * hws_per_block + hw_in_block;
+    int total_hws = gridDim.x * hws_per_block;
+
+    for (int i = global_hw; i < N; i += total_hws) {
+        float px = (__ldg(&pts[i * 3 + 0]) - a0x) * inv_dx - 1.0f;
+        float py = (__ldg(&pts[i * 3 + 1]) - a0y) * inv_dy - 1.0f;
+        float pz = (__ldg(&pts[i * 3 + 2]) - a0z) * inv_dz - 1.0f;
+
+        int x0, x1, y0, y1, z0, z1;
+        float wx0, wx1, wy0, wy1, wz0, wz1, gx, gy, gz;
+        coord_1d(px, Rx, x0, x1, wx0, wx1, gx);
+        coord_1d(py, Ry, y0, y1, wy0, wy1, gy);
+        coord_1d(pz, Rz, z0, z1, wz0, wz1, gz);
+
+        float f0, dx_xy, dy_xy;
+        {
+            float v00, v01, v10, v11;
+            f0 = bilinear_hwc16_ldg(xy, Rx, x0, x1, y0, y1, wx0, wx1, wy0, wy1, c, v00, v01, v10, v11);
+            dx_xy = wy0 * (v01 - v00) + wy1 * (v11 - v10);
+            dy_xy = wx0 * (v10 - v00) + wx1 * (v11 - v01);
+        }
+        float f1, dx_xz, dz_xz;
+        {
+            float v00, v01, v10, v11;
+            f1 = bilinear_hwc16_ldg(xz, Rx, x0, x1, z0, z1, wx0, wx1, wz0, wz1, c, v00, v01, v10, v11);
+            dx_xz = wz0 * (v01 - v00) + wz1 * (v11 - v10);
+            dz_xz = wx0 * (v10 - v00) + wx1 * (v11 - v01);
+        }
+        float f2, dxt;
+        {
+            float t0 = __ldg(&s_xt[x0 * C_DIM_16 + c]);
+            float t1 = __ldg(&s_xt[x1 * C_DIM_16 + c]);
+            f2 = wx0 * t0 + wx1 * t1;
+            dxt = t1 - t0;
+        }
+        float f3, dy_yz, dz_yz;
+        {
+            float v00, v01, v10, v11;
+            f3 = bilinear_hwc16_ldg(yz, Ry, y0, y1, z0, z1, wy0, wy1, wz0, wz1, c, v00, v01, v10, v11);
+            dy_yz = wz0 * (v01 - v00) + wz1 * (v11 - v10);
+            dz_yz = wy0 * (v10 - v00) + wy1 * (v11 - v01);
+        }
+        float f4, dyt;
+        {
+            float t0 = __ldg(&s_yt[y0 * C_DIM_16 + c]);
+            float t1 = __ldg(&s_yt[y1 * C_DIM_16 + c]);
+            f4 = wy0 * t0 + wy1 * t1;
+            dyt = t1 - t0;
+        }
+        float f5, dzt;
+        {
+            float t0 = __ldg(&s_zt[z0 * C_DIM_16 + c]);
+            float t1 = __ldg(&s_zt[z1 * C_DIM_16 + c]);
+            f5 = wz0 * t0 + wz1 * t1;
+            dzt = t1 - t0;
+        }
+
+        float go = __ldg(&grad_out[(size_t)i * out_stride + out_offset + c]);
+        float p01 = f0 * f1;
+        float p23 = f2 * f3;
+        float p45 = f4 * f5;
+
+        float d0 = go * (f1 * p23 * p45);
+        float d1 = go * (f0 * p23 * p45);
+        float d2 = go * (p01 * f3 * p45);
+        float d3 = go * (p01 * f2 * p45);
+        float d4 = go * (p01 * p23 * f5);
+        float d5 = go * (p01 * p23 * f4);
+
+        float dpx = halfwarp_reduce_sum((d0 * dx_xy + d1 * dx_xz + d2 * dxt) * gx);
+        float dpy = halfwarp_reduce_sum((d0 * dy_xy + d3 * dy_yz + d4 * dyt) * gy);
+        float dpz = halfwarp_reduce_sum((d1 * dz_xz + d3 * dz_yz + d5 * dzt) * gz);
+        if (c == 0) {
+            if (accum_pts) {
+                grad_pts[i * 3 + 0] += dpx * inv_dx;
+                grad_pts[i * 3 + 1] += dpy * inv_dy;
+                grad_pts[i * 3 + 2] += dpz * inv_dz;
+            } else {
+                grad_pts[i * 3 + 0] = dpx * inv_dx;
+                grad_pts[i * 3 + 1] = dpy * inv_dy;
+                grad_pts[i * 3 + 2] = dpz * inv_dz;
+            }
+        }
+
+        atomicAdd(&sm_xt[x0 * C_DIM_16 + c], wx0 * d2);
+        atomicAdd(&sm_xt[x1 * C_DIM_16 + c], wx1 * d2);
+        atomicAdd(&sm_yt[y0 * C_DIM_16 + c], wy0 * d4);
+        atomicAdd(&sm_yt[y1 * C_DIM_16 + c], wy1 * d4);
+        atomicAdd(&sm_zt[z0 * C_DIM_16 + c], wz0 * d5);
+        atomicAdd(&sm_zt[z1 * C_DIM_16 + c], wz1 * d5);
+
+        atomicAdd(&d_xy[((size_t)y0 * Rx + x0) * C_DIM_16 + c], (wy0 * wx0) * d0);
+        atomicAdd(&d_xy[((size_t)y0 * Rx + x1) * C_DIM_16 + c], (wy0 * wx1) * d0);
+        atomicAdd(&d_xy[((size_t)y1 * Rx + x0) * C_DIM_16 + c], (wy1 * wx0) * d0);
+        atomicAdd(&d_xy[((size_t)y1 * Rx + x1) * C_DIM_16 + c], (wy1 * wx1) * d0);
+
+        atomicAdd(&d_xz[((size_t)z0 * Rx + x0) * C_DIM_16 + c], (wz0 * wx0) * d1);
+        atomicAdd(&d_xz[((size_t)z0 * Rx + x1) * C_DIM_16 + c], (wz0 * wx1) * d1);
+        atomicAdd(&d_xz[((size_t)z1 * Rx + x0) * C_DIM_16 + c], (wz1 * wx0) * d1);
+        atomicAdd(&d_xz[((size_t)z1 * Rx + x1) * C_DIM_16 + c], (wz1 * wx1) * d1);
+
+        atomicAdd(&d_yz[((size_t)z0 * Ry + y0) * C_DIM_16 + c], (wz0 * wy0) * d3);
+        atomicAdd(&d_yz[((size_t)z0 * Ry + y1) * C_DIM_16 + c], (wz0 * wy1) * d3);
+        atomicAdd(&d_yz[((size_t)z1 * Ry + y0) * C_DIM_16 + c], (wz1 * wy0) * d3);
+        atomicAdd(&d_yz[((size_t)z1 * Ry + y1) * C_DIM_16 + c], (wz1 * wy1) * d3);
+    }
+
+    __syncthreads();
+    for (int k = threadIdx.x; k < Rx * C_DIM_16; k += blockDim.x) {
+        float v = sm_xt[k];
+        if (v != 0.0f) atomicAdd(&d_s_xt[k], v);
+    }
+    for (int k = threadIdx.x; k < Ry * C_DIM_16; k += blockDim.x) {
+        float v = sm_yt[k];
+        if (v != 0.0f) atomicAdd(&d_s_yt[k], v);
+    }
+    for (int k = threadIdx.x; k < Rz * C_DIM_16; k += blockDim.x) {
+        float v = sm_zt[k];
+        if (v != 0.0f) atomicAdd(&d_s_zt[k], v);
+    }
+}
+
+std::vector<torch::Tensor> fused_hexplane_forward_v3_c16(
+    const torch::Tensor& pts,
+    const torch::Tensor& aabb,
+    double t_scalar,
+    const std::vector<torch::Tensor>& grids_flat
+) {
+    int num_scales = (int)grids_flat.size() / 6;
+    int N = (int)pts.size(0);
+    int out_dim = num_scales * C_DIM_16;
+    auto opts = pts.options();
+    auto stream = at::cuda::getCurrentCUDAStream();
+
+    int Rx[MAX_HP_SCALES], Ry[MAX_HP_SCALES], Rz[MAX_HP_SCALES], T[MAX_HP_SCALES];
+    int64_t off_xy[MAX_HP_SCALES], off_xz[MAX_HP_SCALES], off_yz[MAX_HP_SCALES];
+    int64_t off_sxt[MAX_HP_SCALES], off_syt[MAX_HP_SCALES], off_szt[MAX_HP_SCALES];
+    int64_t total_buf = 0;
+
+    for (int s = 0; s < num_scales; ++s) {
+        Ry[s] = (int)grids_flat[s * 6 + 0].size(2);
+        Rx[s] = (int)grids_flat[s * 6 + 0].size(3);
+        Rz[s] = (int)grids_flat[s * 6 + 1].size(2);
+        T[s]  = (int)grids_flat[s * 6 + 2].size(2);
+        off_xy[s] = total_buf; total_buf += (int64_t)Ry[s] * Rx[s] * C_DIM_16;
+        off_xz[s] = total_buf; total_buf += (int64_t)Rz[s] * Rx[s] * C_DIM_16;
+        off_yz[s] = total_buf; total_buf += (int64_t)Rz[s] * Ry[s] * C_DIM_16;
+        off_sxt[s] = total_buf; total_buf += (int64_t)Rx[s] * C_DIM_16;
+        off_syt[s] = total_buf; total_buf += (int64_t)Ry[s] * C_DIM_16;
+        off_szt[s] = total_buf; total_buf += (int64_t)Rz[s] * C_DIM_16;
+    }
+
+    auto saved_buf = torch::empty({total_buf}, opts);
+    auto out = torch::empty({N, out_dim}, opts);
+    float* sb = saved_buf.data_ptr<float>();
+
+    HexPlaneTileDesc tdesc{};
+    int seg = 0, tile_off = 0;
+    for (int s = 0; s < num_scales; ++s) {
+        int t0, t1; float wt0, wt1;
+        compute_time_weights((float)t_scalar, T[s], t0, t1, wt0, wt1);
+        int hw_list[3] = {Ry[s] * Rx[s], Rz[s] * Rx[s], Rz[s] * Ry[s]};
+        int g_idx[3] = {0, 1, 3};
+        int64_t d_off[3] = {off_xy[s], off_xz[s], off_yz[s]};
+        for (int k = 0; k < 3; ++k) {
+            tdesc.src[seg] = grids_flat[s * 6 + g_idx[k]].data_ptr<float>();
+            tdesc.dst[seg] = sb + d_off[k];
+            tdesc.tile_offsets[seg] = tile_off;
+            tdesc.dim_a[seg] = hw_list[k];
+            tdesc.dim_t[seg] = 0;
+            tile_off += (hw_list[k] >> 5);
+            ++seg;
+        }
+        int r_list[3] = {Rx[s], Ry[s], Rz[s]};
+        int gt_idx[3] = {2, 4, 5};
+        int64_t dt_off[3] = {off_sxt[s], off_syt[s], off_szt[s]};
+        for (int k = 0; k < 3; ++k) {
+            tdesc.src[seg] = grids_flat[s * 6 + gt_idx[k]].data_ptr<float>();
+            tdesc.dst[seg] = sb + dt_off[k];
+            tdesc.tile_offsets[seg] = tile_off;
+            tdesc.dim_a[seg] = r_list[k];
+            tdesc.dim_t[seg] = T[s];
+            tdesc.t0[seg] = t0; tdesc.t1[seg] = t1;
+            tdesc.wt0[seg] = wt0; tdesc.wt1[seg] = wt1;
+            tile_off += (r_list[k] >> 5);
+            ++seg;
+        }
+    }
+    tdesc.tile_offsets[seg] = tile_off;
+    tdesc.num_segs = seg;
+    tdesc.total_tiles = tile_off;
+
+    int prep_blocks = std::min(tile_off, 108 * 8);
+    prepare_hexplane_tiled_c16_kernel<<<prep_blocks, 256, 0, stream>>>(tdesc);
+
+    int pts_per_block = 16; // 256 threads / 16
+    int blocks_fwd = (N + pts_per_block - 1) / pts_per_block;
+    if (num_scales == 3) {
+        hexplane_fwd_3scales_c16_kernel<<<blocks_fwd, 256, 0, stream>>>(
+            pts.data_ptr<float>(), aabb.data_ptr<float>(),
+            sb + off_xy[0], sb + off_xz[0], sb + off_yz[0],
+            sb + off_sxt[0], sb + off_syt[0], sb + off_szt[0],
+            Rx[0], Ry[0], Rz[0],
+            sb + off_xy[1], sb + off_xz[1], sb + off_yz[1],
+            sb + off_sxt[1], sb + off_syt[1], sb + off_szt[1],
+            Rx[1], Ry[1], Rz[1],
+            sb + off_xy[2], sb + off_xz[2], sb + off_yz[2],
+            sb + off_sxt[2], sb + off_syt[2], sb + off_szt[2],
+            Rx[2], Ry[2], Rz[2],
+            out.data_ptr<float>(), N
+        );
+    } else {
+        for (int s = 0; s < num_scales; ++s) {
+            hexplane_fwd_scale_c16_kernel<<<blocks_fwd, 256, 0, stream>>>(
+                pts.data_ptr<float>(), aabb.data_ptr<float>(),
+                sb + off_xy[s], sb + off_xz[s], sb + off_yz[s],
+                sb + off_sxt[s], sb + off_syt[s], sb + off_szt[s],
+                out.data_ptr<float>(), N, out_dim, s * C_DIM_16, Rx[s], Ry[s], Rz[s]
+            );
+        }
+    }
+    return {out, saved_buf};
+}
+
+std::vector<torch::Tensor> fused_hexplane_backward_v3_c16_impl(
+    const torch::Tensor& grad_out,
+    const torch::Tensor& pts,
+    const torch::Tensor& aabb,
+    double t_scalar,
+    const std::vector<int64_t>& dims_flat,
+    const torch::Tensor& saved_buf
+) {
+    static bool smem_cfg_c16 = false;
+    if (!smem_cfg_c16) {
+        cudaFuncSetAttribute(hexplane_bwd_scale_c16_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, 65536);
+        smem_cfg_c16 = true;
+    }
+    int num_scales = (int)dims_flat.size() / 4;
+    int N = (int)pts.size(0);
+    int out_dim = num_scales * C_DIM_16;
+    auto opts = pts.options();
+    auto stream = at::cuda::getCurrentCUDAStream();
+
+    auto grad_pts = torch::empty_like(pts);
+    auto go_contig = grad_out.is_contiguous() ? grad_out : grad_out.contiguous();
+
+    static torch::Tensor d_saved_ws_c16;
+    int64_t sb_numel = saved_buf.numel();
+    if (!d_saved_ws_c16.defined() || d_saved_ws_c16.numel() < sb_numel || d_saved_ws_c16.device() != pts.device()) {
+        d_saved_ws_c16 = torch::empty({sb_numel}, opts);
+    }
+    cudaMemsetAsync(d_saved_ws_c16.data_ptr<float>(), 0, (size_t)sb_numel * sizeof(float), stream);
+
+    const float* sb = saved_buf.data_ptr<float>();
+    float* dsb = d_saved_ws_c16.data_ptr<float>();
+
+    int64_t total_g_floats = 0;
+    for (int s = 0; s < num_scales; ++s) {
+        int Rx = (int)dims_flat[s * 4 + 0];
+        int Ry = (int)dims_flat[s * 4 + 1];
+        int Rz = (int)dims_flat[s * 4 + 2];
+        int T  = (int)dims_flat[s * 4 + 3];
+        total_g_floats += (int64_t)C_DIM_16 * (Ry * Rx + Rz * Rx + Rz * Ry + T * (Rx + Ry + Rz));
+    }
+    auto g_packed = torch::empty({total_g_floats}, opts);
+    cudaMemsetAsync(g_packed.data_ptr<float>(), 0, (size_t)total_g_floats * sizeof(float), stream);
+
+    std::vector<torch::Tensor> results;
+    results.reserve(1 + num_scales * 6);
+    results.push_back(grad_pts);
+
+    HexPlaneTileDesc fdesc{};
+    int seg = 0, tile_off = 0;
+    int64_t buf_off = 0, g_off = 0;
+
+    for (int s = 0; s < num_scales; ++s) {
+        int Rx = (int)dims_flat[s * 4 + 0];
+        int Ry = (int)dims_flat[s * 4 + 1];
+        int Rz = (int)dims_flat[s * 4 + 2];
+        int T  = (int)dims_flat[s * 4 + 3];
+
+        int64_t off_xy = buf_off; buf_off += (int64_t)Ry * Rx * C_DIM_16;
+        int64_t off_xz = buf_off; buf_off += (int64_t)Rz * Rx * C_DIM_16;
+        int64_t off_yz = buf_off; buf_off += (int64_t)Rz * Ry * C_DIM_16;
+        int64_t off_sxt = buf_off; buf_off += (int64_t)Rx * C_DIM_16;
+        int64_t off_syt = buf_off; buf_off += (int64_t)Ry * C_DIM_16;
+        int64_t off_szt = buf_off; buf_off += (int64_t)Rz * C_DIM_16;
+
+        size_t smem_bytes = (size_t)(Rx + Ry + Rz) * C_DIM_16 * sizeof(float);
+        hexplane_bwd_scale_c16_kernel<<<216, 512, smem_bytes, stream>>>(
+            go_contig.data_ptr<float>(), pts.data_ptr<float>(), aabb.data_ptr<float>(),
+            sb + off_xy, sb + off_xz, sb + off_yz,
+            sb + off_sxt, sb + off_syt, sb + off_szt,
+            grad_pts.data_ptr<float>(),
+            dsb + off_xy, dsb + off_xz, dsb + off_yz,
+            dsb + off_sxt, dsb + off_syt, dsb + off_szt,
+            N, out_dim, s * C_DIM_16, Rx, Ry, Rz, (s > 0)
+        );
+
+        auto slice_g = [&](int64_t d2, int64_t d3) {
+            int64_t sz = (int64_t)C_DIM_16 * d2 * d3;
+            auto t = g_packed.narrow(0, g_off, sz).view({1, C_DIM_16, d2, d3});
+            g_off += sz;
+            return t;
+        };
+        auto g_xy = slice_g(Ry, Rx);
+        auto g_xz = slice_g(Rz, Rx);
+        auto g_xt = slice_g(T, Rx);
+        auto g_yz = slice_g(Rz, Ry);
+        auto g_yt = slice_g(T, Ry);
+        auto g_zt = slice_g(T, Rz);
+
+        int t0, t1; float wt0, wt1;
+        compute_time_weights((float)t_scalar, T, t0, t1, wt0, wt1);
+
+        const float* sp_src[3] = {dsb + off_xy, dsb + off_xz, dsb + off_yz};
+        float* sp_dst[3] = {g_xy.data_ptr<float>(), g_xz.data_ptr<float>(), g_yz.data_ptr<float>()};
+        int hw_list[3] = {Ry * Rx, Rz * Rx, Rz * Ry};
+        for (int k = 0; k < 3; ++k) {
+            fdesc.src[seg] = sp_src[k];
+            fdesc.dst[seg] = sp_dst[k];
+            fdesc.tile_offsets[seg] = tile_off;
+            fdesc.dim_a[seg] = hw_list[k];
+            fdesc.dim_t[seg] = 0;
+            tile_off += (hw_list[k] >> 5);
+            ++seg;
+        }
+        const float* tp_src[3] = {dsb + off_sxt, dsb + off_syt, dsb + off_szt};
+        float* tp_dst[3] = {g_xt.data_ptr<float>(), g_yt.data_ptr<float>(), g_zt.data_ptr<float>()};
+        int r_list[3] = {Rx, Ry, Rz};
+        for (int k = 0; k < 3; ++k) {
+            fdesc.src[seg] = tp_src[k];
+            fdesc.dst[seg] = tp_dst[k];
+            fdesc.tile_offsets[seg] = tile_off;
+            fdesc.dim_a[seg] = r_list[k];
+            fdesc.dim_t[seg] = T;
+            fdesc.t0[seg] = t0; fdesc.t1[seg] = t1;
+            fdesc.wt0[seg] = wt0; fdesc.wt1[seg] = wt1;
+            tile_off += (r_list[k] >> 5);
+            ++seg;
+        }
+        results.push_back(std::move(g_xy));
+        results.push_back(std::move(g_xz));
+        results.push_back(std::move(g_xt));
+        results.push_back(std::move(g_yz));
+        results.push_back(std::move(g_yt));
+        results.push_back(std::move(g_zt));
+    }
+    fdesc.tile_offsets[seg] = tile_off;
+    fdesc.num_segs = seg;
+    fdesc.total_tiles = tile_off;
+    int fin_blocks = std::min(tile_off, 108 * 8);
+    finish_hexplane_bwd_tiled_c16_kernel<false><<<fin_blocks, 256, 0, stream>>>(fdesc);
+    return results;
+}
+
 std::vector<torch::Tensor> fused_hexplane_forward_v3(
     const torch::Tensor& pts,
     const torch::Tensor& aabb,
     double t_scalar,
     const std::vector<torch::Tensor>& grids_flat
 ) {
+    if (!grids_flat.empty() && grids_flat[0].size(1) == C_DIM_16) {
+        return fused_hexplane_forward_v3_c16(pts, aabb, t_scalar, grids_flat);
+    }
     int num_scales = (int)grids_flat.size() / 6;
     for (int s = 0; s < num_scales; ++s) {
         int Ry = (int)grids_flat[s * 6 + 0].size(2);
@@ -3402,6 +4031,9 @@ std::vector<torch::Tensor> fused_hexplane_backward_v3_impl(
     }
 
     int num_scales = (int)dims_flat.size() / 4;
+    if (grad_out.size(1) == (int64_t)num_scales * C_DIM_16) {
+        return fused_hexplane_backward_v3_c16_impl(grad_out, pts, aabb, t_scalar, dims_flat, saved_buf);
+    }
     for (int s = 0; s < num_scales; ++s) {
         if ((dims_flat[s * 4 + 0] & 31) != 0 || (dims_flat[s * 4 + 1] & 31) != 0 || (dims_flat[s * 4 + 2] & 31) != 0) {
             return fused_hexplane_backward_v2(grad_out, pts, aabb, t_scalar, dims_flat, saved_buf);
@@ -4022,6 +4654,128 @@ void fused_regulation_backward_v3_direct(
     for (int i = 0; i < n; ++i) accum_leaf_grad(planes[i], grads[i]);
 }
 
+
+torch::Tensor fused_hexplane_backward_v4_direct_c16(
+    const torch::Tensor& grad_out,
+    const torch::Tensor& pts,
+    const torch::Tensor& aabb,
+    double t_scalar,
+    const std::vector<int64_t>& dims_flat,
+    const torch::Tensor& saved_buf,
+    const std::vector<torch::Tensor>& grids_flat
+) {
+    static bool smem_cfg_c16 = false;
+    if (!smem_cfg_c16) {
+        cudaFuncSetAttribute(hexplane_bwd_scale_c16_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, 65536);
+        smem_cfg_c16 = true;
+    }
+    int num_scales = (int)dims_flat.size() / 4;
+    int N = (int)pts.size(0);
+    int out_dim = num_scales * C_DIM_16;
+    auto opts = pts.options();
+    auto stream = at::cuda::getCurrentCUDAStream();
+
+    bool all_have_grad = true;
+    for (const auto& g : grids_flat) {
+        const auto& gr = g.grad();
+        if (!gr.defined() || !gr.is_contiguous() || gr.sizes() != g.sizes()) {
+            all_have_grad = false;
+            break;
+        }
+    }
+    if (!all_have_grad) {
+        auto bwd = fused_hexplane_backward_v3_c16_impl(grad_out, pts, aabb, t_scalar, dims_flat, saved_buf);
+        for (size_t i = 0; i < grids_flat.size(); ++i) accum_leaf_grad(grids_flat[i], bwd[i + 1]);
+        return bwd[0];
+    }
+
+    auto grad_pts = torch::empty_like(pts);
+    auto go_contig = grad_out.is_contiguous() ? grad_out : grad_out.contiguous();
+
+    static torch::Tensor d_saved_ws_c16_d;
+    int64_t sb_numel = saved_buf.numel();
+    if (!d_saved_ws_c16_d.defined() || d_saved_ws_c16_d.numel() < sb_numel || d_saved_ws_c16_d.device() != pts.device()) {
+        d_saved_ws_c16_d = torch::empty({sb_numel}, opts);
+    }
+    cudaMemsetAsync(d_saved_ws_c16_d.data_ptr<float>(), 0, (size_t)sb_numel * sizeof(float), stream);
+
+    const float* sb = saved_buf.data_ptr<float>();
+    float* dsb = d_saved_ws_c16_d.data_ptr<float>();
+
+    HexPlaneTileDesc fdesc{};
+    int seg = 0, tile_off = 0;
+    int64_t buf_off = 0;
+
+    for (int s = 0; s < num_scales; ++s) {
+        int Rx = (int)dims_flat[s * 4 + 0];
+        int Ry = (int)dims_flat[s * 4 + 1];
+        int Rz = (int)dims_flat[s * 4 + 2];
+        int T  = (int)dims_flat[s * 4 + 3];
+
+        int64_t off_xy = buf_off; buf_off += (int64_t)Ry * Rx * C_DIM_16;
+        int64_t off_xz = buf_off; buf_off += (int64_t)Rz * Rx * C_DIM_16;
+        int64_t off_yz = buf_off; buf_off += (int64_t)Rz * Ry * C_DIM_16;
+        int64_t off_sxt = buf_off; buf_off += (int64_t)Rx * C_DIM_16;
+        int64_t off_syt = buf_off; buf_off += (int64_t)Ry * C_DIM_16;
+        int64_t off_szt = buf_off; buf_off += (int64_t)Rz * C_DIM_16;
+
+        size_t smem_bytes = (size_t)(Rx + Ry + Rz) * C_DIM_16 * sizeof(float);
+        hexplane_bwd_scale_c16_kernel<<<216, 512, smem_bytes, stream>>>(
+            go_contig.data_ptr<float>(), pts.data_ptr<float>(), aabb.data_ptr<float>(),
+            sb + off_xy, sb + off_xz, sb + off_yz,
+            sb + off_sxt, sb + off_syt, sb + off_szt,
+            grad_pts.data_ptr<float>(),
+            dsb + off_xy, dsb + off_xz, dsb + off_yz,
+            dsb + off_sxt, dsb + off_syt, dsb + off_szt,
+            N, out_dim, s * C_DIM_16, Rx, Ry, Rz, (s > 0)
+        );
+
+        int t0, t1; float wt0, wt1;
+        compute_time_weights((float)t_scalar, T, t0, t1, wt0, wt1);
+
+        const float* sp_src[3] = {dsb + off_xy, dsb + off_xz, dsb + off_yz};
+        float* sp_dst[3] = {
+            grids_flat[s * 6 + 0].grad().data_ptr<float>(),
+            grids_flat[s * 6 + 1].grad().data_ptr<float>(),
+            grids_flat[s * 6 + 3].grad().data_ptr<float>()
+        };
+        int hw_list[3] = {Ry * Rx, Rz * Rx, Rz * Ry};
+        for (int k = 0; k < 3; ++k) {
+            fdesc.src[seg] = sp_src[k];
+            fdesc.dst[seg] = sp_dst[k];
+            fdesc.tile_offsets[seg] = tile_off;
+            fdesc.dim_a[seg] = hw_list[k];
+            fdesc.dim_t[seg] = 0;
+            tile_off += (hw_list[k] >> 5);
+            ++seg;
+        }
+        const float* tp_src[3] = {dsb + off_sxt, dsb + off_syt, dsb + off_szt};
+        float* tp_dst[3] = {
+            grids_flat[s * 6 + 2].grad().data_ptr<float>(),
+            grids_flat[s * 6 + 4].grad().data_ptr<float>(),
+            grids_flat[s * 6 + 5].grad().data_ptr<float>()
+        };
+        int r_list[3] = {Rx, Ry, Rz};
+        for (int k = 0; k < 3; ++k) {
+            fdesc.src[seg] = tp_src[k];
+            fdesc.dst[seg] = tp_dst[k];
+            fdesc.tile_offsets[seg] = tile_off;
+            fdesc.dim_a[seg] = r_list[k];
+            fdesc.dim_t[seg] = T;
+            fdesc.t0[seg] = t0; fdesc.t1[seg] = t1;
+            fdesc.wt0[seg] = wt0; fdesc.wt1[seg] = wt1;
+            tile_off += (r_list[k] >> 5);
+            ++seg;
+        }
+    }
+    fdesc.tile_offsets[seg] = tile_off;
+    fdesc.num_segs = seg;
+    fdesc.total_tiles = tile_off;
+    int fin_blocks = std::min(tile_off, 108 * 8);
+    finish_hexplane_bwd_tiled_c16_kernel<true><<<fin_blocks, 256, 0, stream>>>(fdesc);
+    return grad_pts;
+}
+
 torch::Tensor fused_hexplane_backward_v4_direct(
     const torch::Tensor& grad_out,
     const torch::Tensor& pts,
@@ -4032,6 +4786,9 @@ torch::Tensor fused_hexplane_backward_v4_direct(
     const std::vector<torch::Tensor>& grids_flat,
     bool use_v4_768
 ) {
+    if (!grids_flat.empty() && grids_flat[0].size(1) == C_DIM_16) {
+        return fused_hexplane_backward_v4_direct_c16(grad_out, pts, aabb, t_scalar, dims_flat, saved_buf, grids_flat);
+    }
     static bool smem_cfg = false;
     if (!smem_cfg) {
         cudaFuncSetAttribute(hexplane_bwd_scale_v2_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, 98304);
@@ -5354,6 +6111,1395 @@ struct FusedHexPlaneDeformActDirectTCCppFn : public torch::autograd::Function<Fu
     }
 };
 
+
+// =========================================================================
+// Part 8: Generalized W=128, IN_DIM=48 Persistent TF32 Tensor-Core MLP
+// + 3 Heads + Gaussian Activations (Forward & Backward, Zero Weight Reload,
+//   Zero-Add Multi-View Direct-Grad Accumulation, BM=128 Fwd Reuse)
+// + Batch-2 Fused L1 Loss & Densification Stats
+// =========================================================================
+
+__device__ __forceinline__ int swz128_tc(int row, int col) {
+    return (row << 7) | (col ^ (((row & 3) << 3) | (row & 4)));
+}
+
+// Kernel F1: Layer 0 [N, 48] @ W0[128, 48]^T + b0 -> ReLU -> h_relu[N, 128]
+__global__ void __launch_bounds__(256, 2)
+fused_deform_l0_w128_in48_fwd_tc_kernel(
+    const float* __restrict__ grid_feat, // [N, 48]
+    const float* __restrict__ W0,        // [128, 48]
+    const float* __restrict__ b0,        // [128]
+    float* __restrict__ h_relu_out,      // [N, 128]
+    int N
+) {
+    constexpr int BM = 64;
+    extern __shared__ uint32_t smem_f1[];
+    uint32_t* sm_W0 = smem_f1;              // [128, 64] = 8192 u32 (32 KB)
+    uint32_t* sm_A  = sm_W0 + 8192;         // [64, 64]  = 4096 u32 (16 KB)
+    float* sm_b0    = reinterpret_cast<float*>(sm_A + 4096); // 128 floats
+
+    const int tid = threadIdx.x;
+    const int warp_id = tid >> 5;
+    const int lane = tid & 31;
+    const int g = lane >> 2;
+    const int t = lane & 3;
+    const int strip_id = warp_id >> 1;
+    const int col_half = warp_id & 1;
+    const int g_swz0 = ((g & 3) << 3) | (g & 4);
+
+    for (int idx = tid; idx < 1536; idx += 256) {
+        int row = idx / 12;
+        int c4  = (idx - row * 12) << 2;
+        float4 v = reinterpret_cast<const float4*>(W0)[idx];
+        int dst = swz64_tc(row, c4);
+        sm_W0[dst+0] = f32_to_tf32_tc(v.x);
+        sm_W0[dst+1] = f32_to_tf32_tc(v.y);
+        sm_W0[dst+2] = f32_to_tf32_tc(v.z);
+        sm_W0[dst+3] = f32_to_tf32_tc(v.w);
+    }
+    if (tid < 128) sm_b0[tid] = b0[tid];
+    __syncthreads();
+
+    uint32_t* sm_A_strip = sm_A + strip_id * 1024;
+    const int n_off = col_half * 64;
+    const int total_tiles = (N + BM - 1) / BM;
+
+    for (int tile = blockIdx.x; tile < total_tiles; tile += gridDim.x) {
+        int tile_row0 = tile * BM;
+        #pragma unroll
+        for (int s = 0; s < 3; ++s) {
+            int idx = s * 256 + tid;
+            int r = idx / 12;
+            int c4 = (idx - r * 12) << 2;
+            int gr = tile_row0 + r;
+            float4 v = (gr < N) ? reinterpret_cast<const float4*>(grid_feat + (size_t)gr * 48)[c4 >> 2] : make_float4(0,0,0,0);
+            int dst = swz64_tc(r, c4);
+            sm_A[dst+0] = f32_to_tf32_tc(v.x);
+            sm_A[dst+1] = f32_to_tf32_tc(v.y);
+            sm_A[dst+2] = f32_to_tf32_tc(v.z);
+            sm_A[dst+3] = f32_to_tf32_tc(v.w);
+        }
+        __syncthreads();
+
+        float c[8][4];
+        #pragma unroll
+        for (int nb = 0; nb < 8; ++nb) {
+            float b_ev = sm_b0[n_off + nb * 8 + 2 * t + 0];
+            float b_od = sm_b0[n_off + nb * 8 + 2 * t + 1];
+            c[nb][0] = b_ev; c[nb][1] = b_od;
+            c[nb][2] = b_ev; c[nb][3] = b_od;
+        }
+        #pragma unroll 6
+        for (int kb = 0; kb < 6; ++kb) {
+            int k0 = kb * 8 + t;
+            int k1 = k0 + 4;
+            int k0s = k0 ^ g_swz0;
+            int k1s = k1 ^ g_swz0;
+            uint32_t a0 = sm_A_strip[(g << 6) | k0s];
+            uint32_t a1 = sm_A_strip[((g + 8) << 6) | k0s];
+            uint32_t a2 = sm_A_strip[(g << 6) | k1s];
+            uint32_t a3 = sm_A_strip[((g + 8) << 6) | k1s];
+            #pragma unroll
+            for (int nb = 0; nb < 8; ++nb) {
+                int n_row = n_off + nb * 8 + g;
+                uint32_t b0_v = sm_W0[(n_row << 6) | k0s];
+                uint32_t b1_v = sm_W0[(n_row << 6) | k1s];
+                mma_m16n8k8_tf32_tc(
+                    c[nb][0], c[nb][1], c[nb][2], c[nb][3],
+                    a0, a1, a2, a3, b0_v, b1_v,
+                    c[nb][0], c[nb][1], c[nb][2], c[nb][3]
+                );
+            }
+        }
+
+        int gr0 = tile_row0 + strip_id * 16 + g;
+        int gr1 = gr0 + 8;
+        int f2_base = col_half * 32;
+        #pragma unroll
+        for (int nb = 0; nb < 8; ++nb) {
+            float v0 = fmaxf(0.0f, c[nb][0]), v1 = fmaxf(0.0f, c[nb][1]);
+            float v2 = fmaxf(0.0f, c[nb][2]), v3 = fmaxf(0.0f, c[nb][3]);
+            if (gr0 < N) reinterpret_cast<float2*>(h_relu_out + (size_t)gr0 * 128)[f2_base + nb * 4 + t] = make_float2(v0, v1);
+            if (gr1 < N) reinterpret_cast<float2*>(h_relu_out + (size_t)gr1 * 128)[f2_base + nb * 4 + t] = make_float2(v2, v3);
+        }
+        __syncthreads();
+    }
+}
+
+// Kernel F2: 3 Independent Heads + Gaussian Activations, grid = (36, 3), BM = 128 (2x sm_W1 reuse!)
+__global__ void __launch_bounds__(256, 1)
+fused_deform_heads_act_w128_fwd_tc_kernel(
+    const float* __restrict__ h_relu,
+    const float* __restrict__ pts,
+    const float* __restrict__ sca_b,
+    const float* __restrict__ rot_b,
+    const float* __restrict__ opa_b,
+    const float* __restrict__ W1p, const float* __restrict__ b1p,
+    const float* __restrict__ W1s, const float* __restrict__ b1s,
+    const float* __restrict__ W1r, const float* __restrict__ b1r,
+    const float* __restrict__ Wp,  const float* __restrict__ bp,
+    const float* __restrict__ Ws,  const float* __restrict__ bs,
+    const float* __restrict__ Wr,  const float* __restrict__ br,
+    float* __restrict__ out_p,
+    float* __restrict__ out_s,
+    float* __restrict__ out_r,
+    float* __restrict__ rot_inv_norm,
+    float* __restrict__ out_o,
+    int N
+) {
+    constexpr int BM = 128;
+    extern __shared__ uint32_t smem_f2[];
+    uint32_t* sm_W1 = smem_f2;              // [128, 128] = 16384 u32 (64 KB)
+    uint32_t* sm_h0 = sm_W1 + 16384;        // [128, 128] = 16384 u32 (64 KB)
+    float* sm_b1    = reinterpret_cast<float*>(sm_h0 + 16384); // 128 floats
+    float* sm_W2    = sm_b1 + 128;          // 512 floats
+    float* sm_b2    = sm_W2 + 512;          // 4 floats
+    float* sm_half  = sm_b2 + 4;            // [128, 4] = 512 floats
+
+    const int head = blockIdx.y;
+    const float* W1_g = (head == 0) ? W1p : ((head == 1) ? W1s : W1r);
+    const float* b1_g = (head == 0) ? b1p : ((head == 1) ? b1s : b1r);
+    const float* W2_g = (head == 0) ? Wp  : ((head == 1) ? Ws  : Wr);
+    const float* b2_g = (head == 0) ? bp  : ((head == 1) ? bs  : br);
+    const int out_c = (head == 2) ? 4 : 3;
+
+    const int tid = threadIdx.x;
+    const int warp_id = tid >> 5;
+    const int lane = tid & 31;
+    const int g = lane >> 2;
+    const int t = lane & 3;
+    const int strip_id = warp_id >> 1; // 0..3 (each strip covers 32 rows = 2 M-tiles of 16!)
+    const int col_half = warp_id & 1;  // 0..1
+    const int g_swz0 = ((g & 3) << 3) | (g & 4);
+    const int n_off = col_half * 64;
+
+    for (int idx = tid; idx < 4096; idx += 256) {
+        int row = idx >> 5;
+        int c4  = (idx & 31) << 2;
+        float4 v = reinterpret_cast<const float4*>(W1_g)[idx];
+        int dst = swz128_tc(row, c4);
+        sm_W1[dst+0] = f32_to_tf32_tc(v.x);
+        sm_W1[dst+1] = f32_to_tf32_tc(v.y);
+        sm_W1[dst+2] = f32_to_tf32_tc(v.z);
+        sm_W1[dst+3] = f32_to_tf32_tc(v.w);
+    }
+    if (tid < 128) sm_b1[tid] = b1_g[tid];
+    for (int i = tid; i < out_c * 128; i += 256) sm_W2[i] = W2_g[i];
+    if (tid < out_c) sm_b2[tid] = b2_g[tid];
+    __syncthreads();
+
+    uint32_t* sm_h0_m0 = sm_h0 + (strip_id * 2) * 2048;
+    uint32_t* sm_h0_m1 = sm_h0_m0 + 2048;
+    const int total_tiles = (N + BM - 1) / BM;
+
+    auto red4 = [](float v) {
+        v += __shfl_xor_sync(0xffffffff, v, 1);
+        v += __shfl_xor_sync(0xffffffff, v, 2);
+        return v;
+    };
+
+    for (int tile = blockIdx.x; tile < total_tiles; tile += gridDim.x) {
+        int tile_row0 = tile * BM;
+        // Load h_relu [128, 128] = 4096 float4s -> 16 iters per 256 threads
+        #pragma unroll
+        for (int s = 0; s < 16; ++s) {
+            int idx = s * 256 + tid;
+            int r = idx >> 5;
+            int c4 = (idx & 31) << 2;
+            int gr = tile_row0 + r;
+            float4 v = (gr < N) ? reinterpret_cast<const float4*>(h_relu + (size_t)gr * 128)[c4 >> 2] : make_float4(0,0,0,0);
+            int dst = swz128_tc(r, c4);
+            sm_h0[dst+0] = f32_to_tf32_tc(v.x);
+            sm_h0[dst+1] = f32_to_tf32_tc(v.y);
+            sm_h0[dst+2] = f32_to_tf32_tc(v.z);
+            sm_h0[dst+3] = f32_to_tf32_tc(v.w);
+        }
+        __syncthreads();
+
+        // 2 M-tiles (32 rows) per warp, sharing sm_W1 loads across both M-tiles!
+        float c0_m[8][4], c1_m[8][4];
+        #pragma unroll
+        for (int nb = 0; nb < 8; ++nb) {
+            float b_ev = sm_b1[n_off + nb * 8 + 2 * t + 0];
+            float b_od = sm_b1[n_off + nb * 8 + 2 * t + 1];
+            c0_m[nb][0] = b_ev; c0_m[nb][1] = b_od; c0_m[nb][2] = b_ev; c0_m[nb][3] = b_od;
+            c1_m[nb][0] = b_ev; c1_m[nb][1] = b_od; c1_m[nb][2] = b_ev; c1_m[nb][3] = b_od;
+        }
+        #pragma unroll 4
+        for (int kb = 0; kb < 16; ++kb) {
+            int k0 = kb * 8 + t;
+            int k1 = k0 + 4;
+            int k0s = k0 ^ g_swz0;
+            int k1s = k1 ^ g_swz0;
+            uint32_t a0_0 = sm_h0_m0[(g << 7) | k0s];
+            uint32_t a1_0 = sm_h0_m0[((g + 8) << 7) | k0s];
+            uint32_t a2_0 = sm_h0_m0[(g << 7) | k1s];
+            uint32_t a3_0 = sm_h0_m0[((g + 8) << 7) | k1s];
+            uint32_t a0_1 = sm_h0_m1[(g << 7) | k0s];
+            uint32_t a1_1 = sm_h0_m1[((g + 8) << 7) | k0s];
+            uint32_t a2_1 = sm_h0_m1[(g << 7) | k1s];
+            uint32_t a3_1 = sm_h0_m1[((g + 8) << 7) | k1s];
+            #pragma unroll
+            for (int nb = 0; nb < 8; ++nb) {
+                int n_row = n_off + nb * 8 + g;
+                uint32_t b0_v = sm_W1[(n_row << 7) | k0s];
+                uint32_t b1_v = sm_W1[(n_row << 7) | k1s];
+                mma_m16n8k8_tf32_tc(
+                    c0_m[nb][0], c0_m[nb][1], c0_m[nb][2], c0_m[nb][3],
+                    a0_0, a1_0, a2_0, a3_0, b0_v, b1_v,
+                    c0_m[nb][0], c0_m[nb][1], c0_m[nb][2], c0_m[nb][3]
+                );
+                mma_m16n8k8_tf32_tc(
+                    c1_m[nb][0], c1_m[nb][1], c1_m[nb][2], c1_m[nb][3],
+                    a0_1, a1_1, a2_1, a3_1, b0_v, b1_v,
+                    c1_m[nb][0], c1_m[nb][1], c1_m[nb][2], c1_m[nb][3]
+                );
+            }
+        }
+
+        auto epilogue_m = [&](float c[8][4], int base_loc) {
+            int r0_loc = base_loc + g;
+            int r1_loc = r0_loc + 8;
+            int gr0 = tile_row0 + r0_loc;
+            int gr1 = tile_row0 + r1_loc;
+            if (head < 2) {
+                float y0_0=0,y0_1=0,y0_2=0, y1_0=0,y1_1=0,y1_2=0;
+                #pragma unroll
+                for (int nb = 0; nb < 8; ++nb) {
+                    float a0=fmaxf(0.f,c[nb][0]), a1=fmaxf(0.f,c[nb][1]), a2=fmaxf(0.f,c[nb][2]), a3=fmaxf(0.f,c[nb][3]);
+                    int c0 = n_off + nb * 8 + 2 * t, c1 = c0 + 1;
+                    y0_0 = fmaf(a0, sm_W2[0*128+c0], fmaf(a1, sm_W2[0*128+c1], y0_0));
+                    y0_1 = fmaf(a0, sm_W2[1*128+c0], fmaf(a1, sm_W2[1*128+c1], y0_1));
+                    y0_2 = fmaf(a0, sm_W2[2*128+c0], fmaf(a1, sm_W2[2*128+c1], y0_2));
+                    y1_0 = fmaf(a2, sm_W2[0*128+c0], fmaf(a3, sm_W2[0*128+c1], y1_0));
+                    y1_1 = fmaf(a2, sm_W2[1*128+c0], fmaf(a3, sm_W2[1*128+c1], y1_1));
+                    y1_2 = fmaf(a2, sm_W2[2*128+c0], fmaf(a3, sm_W2[2*128+c1], y1_2));
+                }
+                y0_0=red4(y0_0); y0_1=red4(y0_1); y0_2=red4(y0_2);
+                y1_0=red4(y1_0); y1_1=red4(y1_1); y1_2=red4(y1_2);
+                if (col_half == 1 && t == 0) {
+                    sm_half[r0_loc*4+0]=y0_0; sm_half[r0_loc*4+1]=y0_1; sm_half[r0_loc*4+2]=y0_2;
+                    sm_half[r1_loc*4+0]=y1_0; sm_half[r1_loc*4+1]=y1_1; sm_half[r1_loc*4+2]=y1_2;
+                }
+                __syncthreads();
+                if (col_half == 0 && t == 0) {
+                    y0_0 += sm_half[r0_loc*4+0] + sm_b2[0];
+                    y0_1 += sm_half[r0_loc*4+1] + sm_b2[1];
+                    y0_2 += sm_half[r0_loc*4+2] + sm_b2[2];
+                    y1_0 += sm_half[r1_loc*4+0] + sm_b2[0];
+                    y1_1 += sm_half[r1_loc*4+1] + sm_b2[1];
+                    y1_2 += sm_half[r1_loc*4+2] + sm_b2[2];
+                    if (head == 0) {
+                        if (gr0 < N) { out_p[gr0*3+0]=pts[gr0*3+0]+y0_0; out_p[gr0*3+1]=pts[gr0*3+1]+y0_1; out_p[gr0*3+2]=pts[gr0*3+2]+y0_2; }
+                        if (gr1 < N) { out_p[gr1*3+0]=pts[gr1*3+0]+y1_0; out_p[gr1*3+1]=pts[gr1*3+1]+y1_1; out_p[gr1*3+2]=pts[gr1*3+2]+y1_2; }
+                    } else {
+                        if (gr0 < N) { out_s[gr0*3+0]=expf(sca_b[gr0*3+0]+y0_0); out_s[gr0*3+1]=expf(sca_b[gr0*3+1]+y0_1); out_s[gr0*3+2]=expf(sca_b[gr0*3+2]+y0_2); }
+                        if (gr1 < N) { out_s[gr1*3+0]=expf(sca_b[gr1*3+0]+y1_0); out_s[gr1*3+1]=expf(sca_b[gr1*3+1]+y1_1); out_s[gr1*3+2]=expf(sca_b[gr1*3+2]+y1_2); }
+                    }
+                }
+            } else {
+                float y0_0=0,y0_1=0,y0_2=0,y0_3=0, y1_0=0,y1_1=0,y1_2=0,y1_3=0;
+                #pragma unroll
+                for (int nb = 0; nb < 8; ++nb) {
+                    float a0=fmaxf(0.f,c[nb][0]), a1=fmaxf(0.f,c[nb][1]), a2=fmaxf(0.f,c[nb][2]), a3=fmaxf(0.f,c[nb][3]);
+                    int c0 = n_off + nb * 8 + 2 * t, c1 = c0 + 1;
+                    y0_0 = fmaf(a0, sm_W2[0*128+c0], fmaf(a1, sm_W2[0*128+c1], y0_0));
+                    y0_1 = fmaf(a0, sm_W2[1*128+c0], fmaf(a1, sm_W2[1*128+c1], y0_1));
+                    y0_2 = fmaf(a0, sm_W2[2*128+c0], fmaf(a1, sm_W2[2*128+c1], y0_2));
+                    y0_3 = fmaf(a0, sm_W2[3*128+c0], fmaf(a1, sm_W2[3*128+c1], y0_3));
+                    y1_0 = fmaf(a2, sm_W2[0*128+c0], fmaf(a3, sm_W2[0*128+c1], y1_0));
+                    y1_1 = fmaf(a2, sm_W2[1*128+c0], fmaf(a3, sm_W2[1*128+c1], y1_1));
+                    y1_2 = fmaf(a2, sm_W2[2*128+c0], fmaf(a3, sm_W2[2*128+c1], y1_2));
+                    y1_3 = fmaf(a2, sm_W2[3*128+c0], fmaf(a3, sm_W2[3*128+c1], y1_3));
+                }
+                y0_0=red4(y0_0); y0_1=red4(y0_1); y0_2=red4(y0_2); y0_3=red4(y0_3);
+                y1_0=red4(y1_0); y1_1=red4(y1_1); y1_2=red4(y1_2); y1_3=red4(y1_3);
+                if (col_half == 1 && t == 0) {
+                    sm_half[r0_loc*4+0]=y0_0; sm_half[r0_loc*4+1]=y0_1; sm_half[r0_loc*4+2]=y0_2; sm_half[r0_loc*4+3]=y0_3;
+                    sm_half[r1_loc*4+0]=y1_0; sm_half[r1_loc*4+1]=y1_1; sm_half[r1_loc*4+2]=y1_2; sm_half[r1_loc*4+3]=y1_3;
+                }
+                __syncthreads();
+                if (col_half == 0 && t == 0) {
+                    if (gr0 < N) {
+                        float q0=rot_b[gr0*4+0]+y0_0+sm_half[r0_loc*4+0]+sm_b2[0];
+                        float q1=rot_b[gr0*4+1]+y0_1+sm_half[r0_loc*4+1]+sm_b2[1];
+                        float q2=rot_b[gr0*4+2]+y0_2+sm_half[r0_loc*4+2]+sm_b2[2];
+                        float q3=rot_b[gr0*4+3]+y0_3+sm_half[r0_loc*4+3]+sm_b2[3];
+                        float inv_n = 1.0f / fmaxf(sqrtf(q0*q0+q1*q1+q2*q2+q3*q3), 1e-12f);
+                        out_r[gr0*4+0]=q0*inv_n; out_r[gr0*4+1]=q1*inv_n; out_r[gr0*4+2]=q2*inv_n; out_r[gr0*4+3]=q3*inv_n;
+                        rot_inv_norm[gr0]=inv_n; out_o[gr0]=1.0f/(1.0f+expf(-opa_b[gr0]));
+                    }
+                    if (gr1 < N) {
+                        float q0=rot_b[gr1*4+0]+y1_0+sm_half[r1_loc*4+0]+sm_b2[0];
+                        float q1=rot_b[gr1*4+1]+y1_1+sm_half[r1_loc*4+1]+sm_b2[1];
+                        float q2=rot_b[gr1*4+2]+y1_2+sm_half[r1_loc*4+2]+sm_b2[2];
+                        float q3=rot_b[gr1*4+3]+y1_3+sm_half[r1_loc*4+3]+sm_b2[3];
+                        float inv_n = 1.0f / fmaxf(sqrtf(q0*q0+q1*q1+q2*q2+q3*q3), 1e-12f);
+                        out_r[gr1*4+0]=q0*inv_n; out_r[gr1*4+1]=q1*inv_n; out_r[gr1*4+2]=q2*inv_n; out_r[gr1*4+3]=q3*inv_n;
+                        rot_inv_norm[gr1]=inv_n; out_o[gr1]=1.0f/(1.0f+expf(-opa_b[gr1]));
+                    }
+                }
+            }
+        };
+        epilogue_m(c0_m, strip_id * 32);
+        epilogue_m(c1_m, strip_id * 32 + 16);
+        __syncthreads();
+    }
+}
+
+// Kernel B1: 3 Independent Heads + Act Backward, grid = (36, 3), ZERO W1 reload!
+// ACCUM_BASE=true writes += directly into d_sca_b/d_rot_b/d_opa_b (zero extra add_ kernels on batch_size=2!)
+template <bool ACCUM_BASE>
+__global__ void __launch_bounds__(256, 1)
+fused_deform_heads_act_w128_bwd_tc_kernel(
+    const float* __restrict__ h_relu,
+    const float* __restrict__ gp,
+    const float* __restrict__ gs,
+    const float* __restrict__ gr,
+    const float* __restrict__ go,
+    const float* __restrict__ out_s,
+    const float* __restrict__ out_r,
+    const float* __restrict__ rot_inv_norm,
+    const float* __restrict__ out_o,
+    const float* __restrict__ W1p, const float* __restrict__ b1p,
+    const float* __restrict__ W1s, const float* __restrict__ b1s,
+    const float* __restrict__ W1r, const float* __restrict__ b1r,
+    const float* __restrict__ Wp,
+    const float* __restrict__ Ws,
+    const float* __restrict__ Wr,
+    float* __restrict__ d_h_relu_3,
+    float* __restrict__ d_sca_b,
+    float* __restrict__ d_rot_b,
+    float* __restrict__ d_opa_b,
+    float* __restrict__ dW1p, float* __restrict__ db1p,
+    float* __restrict__ dW1s, float* __restrict__ db1s,
+    float* __restrict__ dW1r, float* __restrict__ db1r,
+    float* __restrict__ dWp,  float* __restrict__ dbp,
+    float* __restrict__ dWs,  float* __restrict__ dbs,
+    float* __restrict__ dWr,  float* __restrict__ dbr,
+    int N
+) {
+    constexpr int BM = 64;
+    extern __shared__ uint32_t smem_b1[];
+    uint32_t* sm_W1  = smem_b1;
+    uint32_t* sm_h0  = sm_W1  + 16384;
+    uint32_t* sm_dh1 = sm_h0  + 8192;
+    float* sm_b1     = reinterpret_cast<float*>(sm_dh1 + 8192);
+    float* sm_W2     = sm_b1  + 128;
+    float* sm_gh     = sm_W2  + 512;
+    float* sm_wacc   = sm_gh  + 256;
+    float* sm_db1    = sm_wacc + 2048;
+
+    const int head = blockIdx.y;
+    const float* W1_g = (head == 0) ? W1p : ((head == 1) ? W1s : W1r);
+    const float* b1_g = (head == 0) ? b1p : ((head == 1) ? b1s : b1r);
+    const float* W2_g = (head == 0) ? Wp  : ((head == 1) ? Ws  : Wr);
+    float* dW1_g      = (head == 0) ? dW1p : ((head == 1) ? dW1s : dW1r);
+    float* db1_g      = (head == 0) ? db1p : ((head == 1) ? db1s : db1r);
+    float* dW2_g      = (head == 0) ? dWp  : ((head == 1) ? dWs  : dWr);
+    float* db2_g      = (head == 0) ? dbp  : ((head == 1) ? dbs  : dbr);
+    float* dh_out     = d_h_relu_3 + (size_t)head * N * 128;
+    const int out_c   = (head == 2) ? 4 : 3;
+
+    const int tid = threadIdx.x;
+    const int warp_id = tid >> 5;
+    const int lane = tid & 31;
+    const int g = lane >> 2;
+    const int t = lane & 3;
+    const int strip_id = warp_id >> 1;
+    const int col_half = warp_id & 1;
+    const int g_swz0 = ((g & 3) << 3) | (g & 4);
+    const int t_swz0 = (t & 3) << 3;
+    const int t_swz1 = ((t & 3) << 3) | 4;
+    const int n_off  = col_half * 64;
+
+    for (int idx = tid; idx < 4096; idx += 256) {
+        int row = idx >> 5;
+        int c4  = (idx & 31) << 2;
+        float4 v = reinterpret_cast<const float4*>(W1_g)[idx];
+        int dst = swz128_tc(row, c4);
+        sm_W1[dst+0] = f32_to_tf32_tc(v.x);
+        sm_W1[dst+1] = f32_to_tf32_tc(v.y);
+        sm_W1[dst+2] = f32_to_tf32_tc(v.z);
+        sm_W1[dst+3] = f32_to_tf32_tc(v.w);
+    }
+    if (tid < 128) { sm_b1[tid] = b1_g[tid]; sm_db1[tid] = 0.0f; }
+    for (int i = tid; i < out_c * 128; i += 256) sm_W2[i] = W2_g[i];
+    for (int i = tid; i < 2048; i += 256) sm_wacc[i] = 0.0f;
+    __syncthreads();
+
+    float* my_dW2 = sm_wacc + strip_id * 512;
+    const int dw_m_base = strip_id * 32;
+    const int dw_n_base = col_half * 64;
+    float acc_dW1[2][8][4] = {};
+    float reg_db2_0 = 0.0f, reg_db2_1 = 0.0f, reg_db2_2 = 0.0f, reg_db2_3 = 0.0f;
+
+    uint32_t* sm_h0_strip  = sm_h0  + strip_id * 2048;
+    uint32_t* sm_dh1_strip = sm_dh1 + strip_id * 2048;
+    const int total_tiles  = (N + BM - 1) / BM;
+
+    auto red_g = [](float v) {
+        v += __shfl_xor_sync(0xffffffff, v, 4);
+        v += __shfl_xor_sync(0xffffffff, v, 8);
+        v += __shfl_xor_sync(0xffffffff, v, 16);
+        return v;
+    };
+
+    for (int tile = blockIdx.x; tile < total_tiles; tile += gridDim.x) {
+        int tile_row0 = tile * BM;
+        #pragma unroll
+        for (int s = 0; s < 8; ++s) {
+            int idx = s * 256 + tid;
+            int r = idx >> 5;
+            int c4 = (idx & 31) << 2;
+            int gr_row = tile_row0 + r;
+            float4 v = (gr_row < N) ? reinterpret_cast<const float4*>(h_relu + (size_t)gr_row * 128)[c4 >> 2] : make_float4(0,0,0,0);
+            int dst = swz128_tc(r, c4);
+            sm_h0[dst+0] = f32_to_tf32_tc(v.x);
+            sm_h0[dst+1] = f32_to_tf32_tc(v.y);
+            sm_h0[dst+2] = f32_to_tf32_tc(v.z);
+            sm_h0[dst+3] = f32_to_tf32_tc(v.w);
+        }
+        if (tid < 64) {
+            int gr_row = tile_row0 + tid;
+            if (gr_row < N) {
+                if (head == 0) {
+                    float p0 = gp[gr_row*3+0], p1 = gp[gr_row*3+1], p2 = gp[gr_row*3+2];
+                    sm_gh[tid*4+0] = p0; sm_gh[tid*4+1] = p1; sm_gh[tid*4+2] = p2;
+                    reg_db2_0 += p0; reg_db2_1 += p1; reg_db2_2 += p2;
+                } else if (head == 1) {
+                    float s0 = gs[gr_row*3+0] * out_s[gr_row*3+0];
+                    float s1 = gs[gr_row*3+1] * out_s[gr_row*3+1];
+                    float s2 = gs[gr_row*3+2] * out_s[gr_row*3+2];
+                    sm_gh[tid*4+0] = s0; sm_gh[tid*4+1] = s1; sm_gh[tid*4+2] = s2;
+                    if constexpr (ACCUM_BASE) {
+                        d_sca_b[gr_row*3+0] += s0; d_sca_b[gr_row*3+1] += s1; d_sca_b[gr_row*3+2] += s2;
+                    } else {
+                        d_sca_b[gr_row*3+0] = s0; d_sca_b[gr_row*3+1] = s1; d_sca_b[gr_row*3+2] = s2;
+                    }
+                    reg_db2_0 += s0; reg_db2_1 += s1; reg_db2_2 += s2;
+                } else {
+                    float r0 = out_r[gr_row*4+0], r1 = out_r[gr_row*4+1], r2 = out_r[gr_row*4+2], r3 = out_r[gr_row*4+3];
+                    float g0 = gr[gr_row*4+0],    g1 = gr[gr_row*4+1],    g2 = gr[gr_row*4+2],    g3 = gr[gr_row*4+3];
+                    float dot = g0*r0 + g1*r1 + g2*r2 + g3*r3;
+                    float inv_n = rot_inv_norm[gr_row];
+                    float dr0 = (g0 - dot*r0)*inv_n, dr1 = (g1 - dot*r1)*inv_n, dr2 = (g2 - dot*r2)*inv_n, dr3 = (g3 - dot*r3)*inv_n;
+                    sm_gh[tid*4+0] = dr0; sm_gh[tid*4+1] = dr1; sm_gh[tid*4+2] = dr2; sm_gh[tid*4+3] = dr3;
+                    float oo = out_o[gr_row];
+                    float dop = go[gr_row] * oo * (1.0f - oo);
+                    if constexpr (ACCUM_BASE) {
+                        d_rot_b[gr_row*4+0] += dr0; d_rot_b[gr_row*4+1] += dr1; d_rot_b[gr_row*4+2] += dr2; d_rot_b[gr_row*4+3] += dr3;
+                        d_opa_b[gr_row] += dop;
+                    } else {
+                        d_rot_b[gr_row*4+0] = dr0; d_rot_b[gr_row*4+1] = dr1; d_rot_b[gr_row*4+2] = dr2; d_rot_b[gr_row*4+3] = dr3;
+                        d_opa_b[gr_row] = dop;
+                    }
+                    reg_db2_0 += dr0; reg_db2_1 += dr1; reg_db2_2 += dr2; reg_db2_3 += dr3;
+                }
+            } else {
+                sm_gh[tid*4+0]=0; sm_gh[tid*4+1]=0; sm_gh[tid*4+2]=0; sm_gh[tid*4+3]=0;
+            }
+        }
+        __syncthreads();
+
+        // 1. Recompute h1 = h0 @ W1^T + b1
+        float h1[8][4];
+        #pragma unroll
+        for (int nb = 0; nb < 8; ++nb) {
+            float b_ev = sm_b1[n_off + nb * 8 + 2 * t + 0];
+            float b_od = sm_b1[n_off + nb * 8 + 2 * t + 1];
+            h1[nb][0] = b_ev; h1[nb][1] = b_od;
+            h1[nb][2] = b_ev; h1[nb][3] = b_od;
+        }
+        #pragma unroll 4
+        for (int kb = 0; kb < 16; ++kb) {
+            int k0 = kb * 8 + t;
+            int k1 = k0 + 4;
+            int k0s = k0 ^ g_swz0;
+            int k1s = k1 ^ g_swz0;
+            uint32_t a0 = sm_h0_strip[(g << 7) | k0s];
+            uint32_t a1 = sm_h0_strip[((g + 8) << 7) | k0s];
+            uint32_t a2 = sm_h0_strip[(g << 7) | k1s];
+            uint32_t a3 = sm_h0_strip[((g + 8) << 7) | k1s];
+            #pragma unroll
+            for (int nb = 0; nb < 8; ++nb) {
+                int n_row = n_off + nb * 8 + g;
+                uint32_t b0_v = sm_W1[(n_row << 7) | k0s];
+                uint32_t b1_v = sm_W1[(n_row << 7) | k1s];
+                mma_m16n8k8_tf32_tc(
+                    h1[nb][0], h1[nb][1], h1[nb][2], h1[nb][3],
+                    a0, a1, a2, a3, b0_v, b1_v,
+                    h1[nb][0], h1[nb][1], h1[nb][2], h1[nb][3]
+                );
+            }
+        }
+
+        // 2. dW2, db1, dh1 -> sm_dh1
+        int r0_loc = strip_id * 16 + g;
+        int r1_loc = r0_loc + 8;
+        float g0_0=sm_gh[r0_loc*4+0], g0_1=sm_gh[r0_loc*4+1], g0_2=sm_gh[r0_loc*4+2], g0_3=sm_gh[r0_loc*4+3];
+        float g1_0=sm_gh[r1_loc*4+0], g1_1=sm_gh[r1_loc*4+1], g1_2=sm_gh[r1_loc*4+2], g1_3=sm_gh[r1_loc*4+3];
+
+        #pragma unroll
+        for (int nb = 0; nb < 8; ++nb) {
+            int c0 = n_off + nb * 8 + 2 * t;
+            int c1 = c0 + 1;
+            float a0 = fmaxf(0.0f, h1[nb][0]), a1 = fmaxf(0.0f, h1[nb][1]);
+            float a2 = fmaxf(0.0f, h1[nb][2]), a3 = fmaxf(0.0f, h1[nb][3]);
+            float dw00 = red_g(g0_0*a0 + g1_0*a2), dw01 = red_g(g0_0*a1 + g1_0*a3);
+            float dw10 = red_g(g0_1*a0 + g1_1*a2), dw11 = red_g(g0_1*a1 + g1_1*a3);
+            float dw20 = red_g(g0_2*a0 + g1_2*a2), dw21 = red_g(g0_2*a1 + g1_2*a3);
+            float dw30 = (head == 2) ? red_g(g0_3*a0 + g1_3*a2) : 0.0f;
+            float dw31 = (head == 2) ? red_g(g0_3*a1 + g1_3*a3) : 0.0f;
+
+            float w00=sm_W2[0*128+c0], w10=sm_W2[1*128+c0], w20=sm_W2[2*128+c0];
+            float w01=sm_W2[0*128+c1], w11=sm_W2[1*128+c1], w21=sm_W2[2*128+c1];
+            float d0, d1, d2, d3;
+            if (head < 2) {
+                d0 = (h1[nb][0] > 0.0f) ? (g0_0*w00 + g0_1*w10 + g0_2*w20) : 0.0f;
+                d1 = (h1[nb][1] > 0.0f) ? (g0_0*w01 + g0_1*w11 + g0_2*w21) : 0.0f;
+                d2 = (h1[nb][2] > 0.0f) ? (g1_0*w00 + g1_1*w10 + g1_2*w20) : 0.0f;
+                d3 = (h1[nb][3] > 0.0f) ? (g1_0*w01 + g1_1*w11 + g1_2*w21) : 0.0f;
+            } else {
+                float w30=sm_W2[3*128+c0], w31=sm_W2[3*128+c1];
+                d0 = (h1[nb][0] > 0.0f) ? (g0_0*w00 + g0_1*w10 + g0_2*w20 + g0_3*w30) : 0.0f;
+                d1 = (h1[nb][1] > 0.0f) ? (g0_0*w01 + g0_1*w11 + g0_2*w21 + g0_3*w31) : 0.0f;
+                d2 = (h1[nb][2] > 0.0f) ? (g1_0*w00 + g1_1*w10 + g1_2*w20 + g1_3*w30) : 0.0f;
+                d3 = (h1[nb][3] > 0.0f) ? (g1_0*w01 + g1_1*w11 + g1_2*w21 + g1_3*w31) : 0.0f;
+            }
+
+            float db_ev = red_g(d0 + d2);
+            float db_od = red_g(d1 + d3);
+            if (g == 0) {
+                my_dW2[0*128+c0] += dw00; my_dW2[0*128+c1] += dw01;
+                my_dW2[1*128+c0] += dw10; my_dW2[1*128+c1] += dw11;
+                my_dW2[2*128+c0] += dw20; my_dW2[2*128+c1] += dw21;
+                if (head == 2) { my_dW2[3*128+c0] += dw30; my_dW2[3*128+c1] += dw31; }
+                atomicAdd(&sm_db1[c0], db_ev);
+                atomicAdd(&sm_db1[c1], db_od);
+            }
+            int cs_ev = c0 ^ g_swz0;
+            int cs_od = c1 ^ g_swz0;
+            sm_dh1_strip[(g << 7) | cs_ev]       = f32_to_tf32_tc(d0);
+            sm_dh1_strip[(g << 7) | cs_od]       = f32_to_tf32_tc(d1);
+            sm_dh1_strip[((g + 8) << 7) | cs_ev] = f32_to_tf32_tc(d2);
+            sm_dh1_strip[((g + 8) << 7) | cs_od] = f32_to_tf32_tc(d3);
+        }
+        __syncthreads();
+
+        // 3. d_h_relu_head = sm_dh1 @ sm_W1
+        {
+            float dh[8][4] = {};
+            #pragma unroll 4
+            for (int kb = 0; kb < 16; ++kb) {
+                int k0 = kb * 8 + t;
+                int k1 = k0 + 4;
+                int k0s = k0 ^ g_swz0;
+                int k1s = k1 ^ g_swz0;
+                uint32_t a0 = sm_dh1_strip[(g << 7) | k0s];
+                uint32_t a1 = sm_dh1_strip[((g + 8) << 7) | k0s];
+                uint32_t a2 = sm_dh1_strip[(g << 7) | k1s];
+                uint32_t a3 = sm_dh1_strip[((g + 8) << 7) | k1s];
+                #pragma unroll
+                for (int nb = 0; nb < 8; ++nb) {
+                    int n_col = n_off + nb * 8 + g;
+                    uint32_t b0_v = sm_W1[(k0 << 7) | (n_col ^ t_swz0)];
+                    uint32_t b1_v = sm_W1[(k1 << 7) | (n_col ^ t_swz1)];
+                    mma_m16n8k8_tf32_tc(
+                        dh[nb][0], dh[nb][1], dh[nb][2], dh[nb][3],
+                        a0, a1, a2, a3, b0_v, b1_v,
+                        dh[nb][0], dh[nb][1], dh[nb][2], dh[nb][3]
+                    );
+                }
+            }
+            int gr0 = tile_row0 + r0_loc;
+            int gr1 = tile_row0 + r1_loc;
+            int f2_base = col_half * 32;
+            #pragma unroll
+            for (int nb = 0; nb < 8; ++nb) {
+                if (gr0 < N) reinterpret_cast<float2*>(dh_out + (size_t)gr0 * 128)[f2_base + nb * 4 + t] = make_float2(dh[nb][0], dh[nb][1]);
+                if (gr1 < N) reinterpret_cast<float2*>(dh_out + (size_t)gr1 * 128)[f2_base + nb * 4 + t] = make_float2(dh[nb][2], dh[nb][3]);
+            }
+        }
+
+        // 4. acc_dW1 += sm_dh1^T @ sm_h0 — reuse b0_v/b1_v across mt=0,1 (2x fewer sm_h0 loads!)
+        {
+            int m0_0 = dw_m_base + g,      m1_0 = m0_0 + 8;
+            int m0_1 = dw_m_base + 16 + g, m1_1 = m0_1 + 8;
+            #pragma unroll 4
+            for (int kb = 0; kb < 8; ++kb) {
+                int k0 = kb * 8 + t;
+                int k1 = k0 + 4;
+                uint32_t a0_0 = sm_dh1[(k0 << 7) | (m0_0 ^ t_swz0)];
+                uint32_t a1_0 = sm_dh1[(k0 << 7) | (m1_0 ^ t_swz0)];
+                uint32_t a2_0 = sm_dh1[(k1 << 7) | (m0_0 ^ t_swz1)];
+                uint32_t a3_0 = sm_dh1[(k1 << 7) | (m1_0 ^ t_swz1)];
+                uint32_t a0_1 = sm_dh1[(k0 << 7) | (m0_1 ^ t_swz0)];
+                uint32_t a1_1 = sm_dh1[(k0 << 7) | (m1_1 ^ t_swz0)];
+                uint32_t a2_1 = sm_dh1[(k1 << 7) | (m0_1 ^ t_swz1)];
+                uint32_t a3_1 = sm_dh1[(k1 << 7) | (m1_1 ^ t_swz1)];
+                #pragma unroll
+                for (int nb = 0; nb < 8; ++nb) {
+                    int nc = dw_n_base + nb * 8 + g;
+                    uint32_t b0_v = sm_h0[(k0 << 7) | (nc ^ t_swz0)];
+                    uint32_t b1_v = sm_h0[(k1 << 7) | (nc ^ t_swz1)];
+                    mma_m16n8k8_tf32_tc(
+                        acc_dW1[0][nb][0], acc_dW1[0][nb][1], acc_dW1[0][nb][2], acc_dW1[0][nb][3],
+                        a0_0, a1_0, a2_0, a3_0, b0_v, b1_v,
+                        acc_dW1[0][nb][0], acc_dW1[0][nb][1], acc_dW1[0][nb][2], acc_dW1[0][nb][3]
+                    );
+                    mma_m16n8k8_tf32_tc(
+                        acc_dW1[1][nb][0], acc_dW1[1][nb][1], acc_dW1[1][nb][2], acc_dW1[1][nb][3],
+                        a0_1, a1_1, a2_1, a3_1, b0_v, b1_v,
+                        acc_dW1[1][nb][0], acc_dW1[1][nb][1], acc_dW1[1][nb][2], acc_dW1[1][nb][3]
+                    );
+                }
+            }
+        }
+        __syncthreads();
+    }
+
+    #pragma unroll
+    for (int mt = 0; mt < 2; ++mt) {
+        int r0 = dw_m_base + mt * 16 + g;
+        int r1 = r0 + 8;
+        #pragma unroll
+        for (int nb = 0; nb < 8; ++nb) {
+            int c0 = dw_n_base + nb * 8 + 2 * t;
+            atomicAdd(&dW1_g[r0 * 128 + c0 + 0], acc_dW1[mt][nb][0]);
+            atomicAdd(&dW1_g[r0 * 128 + c0 + 1], acc_dW1[mt][nb][1]);
+            atomicAdd(&dW1_g[r1 * 128 + c0 + 0], acc_dW1[mt][nb][2]);
+            atomicAdd(&dW1_g[r1 * 128 + c0 + 1], acc_dW1[mt][nb][3]);
+        }
+    }
+    for (int i = tid; i < out_c * 128; i += 256) {
+        float s = sm_wacc[0*512 + i] + sm_wacc[1*512 + i] + sm_wacc[2*512 + i] + sm_wacc[3*512 + i];
+        atomicAdd(&dW2_g[i], s);
+    }
+    if (tid < 128) atomicAdd(&db1_g[tid], sm_db1[tid]);
+    if (tid < 64) {
+        auto wr = [](float v) {
+            for (int o = 16; o >= 1; o >>= 1) v += __shfl_down_sync(0xffffffff, v, o);
+            return v;
+        };
+        reg_db2_0 = wr(reg_db2_0); reg_db2_1 = wr(reg_db2_1); reg_db2_2 = wr(reg_db2_2);
+        if (head == 2) reg_db2_3 = wr(reg_db2_3);
+        if (lane == 0) {
+            atomicAdd(&db2_g[0], reg_db2_0);
+            atomicAdd(&db2_g[1], reg_db2_1);
+            atomicAdd(&db2_g[2], reg_db2_2);
+            if (head == 2) atomicAdd(&db2_g[3], reg_db2_3);
+        }
+    }
+}
+
+// Kernel B2: Reduce 3-head d_h_relu_3 + ReLU bwd + db0 + d_grid[N,48] + dW0[128,48]
+__global__ void __launch_bounds__(256, 2)
+fused_deform_l0_w128_in48_bwd_tc_kernel(
+    const float* __restrict__ grid_feat,
+    const float* __restrict__ h_relu,
+    const float* __restrict__ d_h_relu_3,
+    const float* __restrict__ W0,
+    float* __restrict__ d_grid,
+    float* __restrict__ dW0,
+    float* __restrict__ db0,
+    int N
+) {
+    constexpr int BM = 64;
+    extern __shared__ uint32_t smem_b2[];
+    uint32_t* sm_W0  = smem_b2;
+    uint32_t* sm_gi0 = sm_W0  + 8192;
+    uint32_t* sm_x   = sm_gi0 + 8192;
+    float* sm_db0    = reinterpret_cast<float*>(sm_x + 4096);
+
+    const int tid = threadIdx.x;
+    const int warp_id = tid >> 5;
+    const int lane = tid & 31;
+    const int g = lane >> 2;
+    const int t = lane & 3;
+    const int strip_id = warp_id >> 1;
+    const int col_half = warp_id & 1;
+    const int g_swz0 = ((g & 3) << 3) | (g & 4);
+    const int t_swz0 = (t & 3) << 3;
+    const int t_swz1 = ((t & 3) << 3) | 4;
+
+    for (int idx = tid; idx < 1536; idx += 256) {
+        int row = idx / 12;
+        int c4  = (idx - row * 12) << 2;
+        float4 v = reinterpret_cast<const float4*>(W0)[idx];
+        int dst = swz64_tc(row, c4);
+        sm_W0[dst+0] = f32_to_tf32_tc(v.x);
+        sm_W0[dst+1] = f32_to_tf32_tc(v.y);
+        sm_W0[dst+2] = f32_to_tf32_tc(v.z);
+        sm_W0[dst+3] = f32_to_tf32_tc(v.w);
+    }
+    if (tid < 128) sm_db0[tid] = 0.0f;
+    __syncthreads();
+
+    const int dw_m_base = warp_id * 16;
+    float acc_dW0[6][4] = {};
+    float loc_db0_x = 0, loc_db0_y = 0, loc_db0_z = 0, loc_db0_w = 0;
+    const int c4_f = (tid & 31) << 2;
+    const int r_base_f = tid >> 5;
+
+    const float* dh0_ptr = d_h_relu_3;
+    const float* dh1_ptr = d_h_relu_3 + (size_t)N * 128;
+    const float* dh2_ptr = d_h_relu_3 + (size_t)2 * N * 128;
+    uint32_t* sm_gi0_strip = sm_gi0 + strip_id * 2048;
+    const int total_tiles = (N + BM - 1) / BM;
+
+    for (int tile = blockIdx.x; tile < total_tiles; tile += gridDim.x) {
+        int tile_row0 = tile * BM;
+        #pragma unroll
+        for (int s = 0; s < 8; ++s) {
+            int r = s * 8 + r_base_f;
+            int gr_row = tile_row0 + r;
+            float4 gi = make_float4(0, 0, 0, 0);
+            if (gr_row < N) {
+                size_t off = ((size_t)gr_row * 128 + c4_f) >> 2;
+                float4 h  = reinterpret_cast<const float4*>(h_relu)[off];
+                float4 d0 = reinterpret_cast<const float4*>(dh0_ptr)[off];
+                float4 d1 = reinterpret_cast<const float4*>(dh1_ptr)[off];
+                float4 d2 = reinterpret_cast<const float4*>(dh2_ptr)[off];
+                gi.x = (h.x > 0.0f) ? (d0.x + d1.x + d2.x) : 0.0f;
+                gi.y = (h.y > 0.0f) ? (d0.y + d1.y + d2.y) : 0.0f;
+                gi.z = (h.z > 0.0f) ? (d0.z + d1.z + d2.z) : 0.0f;
+                gi.w = (h.w > 0.0f) ? (d0.w + d1.w + d2.w) : 0.0f;
+                loc_db0_x += gi.x; loc_db0_y += gi.y; loc_db0_z += gi.z; loc_db0_w += gi.w;
+            }
+            int dst = swz128_tc(r, c4_f);
+            sm_gi0[dst+0] = f32_to_tf32_tc(gi.x);
+            sm_gi0[dst+1] = f32_to_tf32_tc(gi.y);
+            sm_gi0[dst+2] = f32_to_tf32_tc(gi.z);
+            sm_gi0[dst+3] = f32_to_tf32_tc(gi.w);
+        }
+
+        #pragma unroll
+        for (int s = 0; s < 3; ++s) {
+            int idx = s * 256 + tid;
+            int r = idx / 12;
+            int c4 = (idx - r * 12) << 2;
+            int gr_row = tile_row0 + r;
+            float4 v = (gr_row < N) ? reinterpret_cast<const float4*>(grid_feat + (size_t)gr_row * 48)[c4 >> 2] : make_float4(0,0,0,0);
+            int dst = swz64_tc(r, c4);
+            sm_x[dst+0] = f32_to_tf32_tc(v.x);
+            sm_x[dst+1] = f32_to_tf32_tc(v.y);
+            sm_x[dst+2] = f32_to_tf32_tc(v.z);
+            sm_x[dst+3] = f32_to_tf32_tc(v.w);
+        }
+        __syncthreads();
+
+        {
+            float dg[3][4] = {};
+            const int dg_n_off = col_half * 24;
+            #pragma unroll 4
+            for (int kb = 0; kb < 16; ++kb) {
+                int k0 = kb * 8 + t;
+                int k1 = k0 + 4;
+                int k0s = k0 ^ g_swz0;
+                int k1s = k1 ^ g_swz0;
+                uint32_t a0 = sm_gi0_strip[(g << 7) | k0s];
+                uint32_t a1 = sm_gi0_strip[((g + 8) << 7) | k0s];
+                uint32_t a2 = sm_gi0_strip[(g << 7) | k1s];
+                uint32_t a3 = sm_gi0_strip[((g + 8) << 7) | k1s];
+                #pragma unroll
+                for (int nb = 0; nb < 3; ++nb) {
+                    int n_col = dg_n_off + nb * 8 + g;
+                    uint32_t b0_v = sm_W0[(k0 << 6) | (n_col ^ t_swz0)];
+                    uint32_t b1_v = sm_W0[(k1 << 6) | (n_col ^ t_swz1)];
+                    mma_m16n8k8_tf32_tc(
+                        dg[nb][0], dg[nb][1], dg[nb][2], dg[nb][3],
+                        a0, a1, a2, a3, b0_v, b1_v,
+                        dg[nb][0], dg[nb][1], dg[nb][2], dg[nb][3]
+                    );
+                }
+            }
+            int gr0 = tile_row0 + strip_id * 16 + g;
+            int gr1 = gr0 + 8;
+            int f2_base = col_half * 12;
+            #pragma unroll
+            for (int nb = 0; nb < 3; ++nb) {
+                if (gr0 < N) reinterpret_cast<float2*>(d_grid + (size_t)gr0 * 48)[f2_base + nb * 4 + t] = make_float2(dg[nb][0], dg[nb][1]);
+                if (gr1 < N) reinterpret_cast<float2*>(d_grid + (size_t)gr1 * 48)[f2_base + nb * 4 + t] = make_float2(dg[nb][2], dg[nb][3]);
+            }
+        }
+
+        {
+            int m0 = dw_m_base + g;
+            int m1 = m0 + 8;
+            #pragma unroll 4
+            for (int kb = 0; kb < 8; ++kb) {
+                int k0 = kb * 8 + t;
+                int k1 = k0 + 4;
+                uint32_t a0 = sm_gi0[(k0 << 7) | (m0 ^ t_swz0)];
+                uint32_t a1 = sm_gi0[(k0 << 7) | (m1 ^ t_swz0)];
+                uint32_t a2 = sm_gi0[(k1 << 7) | (m0 ^ t_swz1)];
+                uint32_t a3 = sm_gi0[(k1 << 7) | (m1 ^ t_swz1)];
+                #pragma unroll
+                for (int nb = 0; nb < 6; ++nb) {
+                    int nc = nb * 8 + g;
+                    uint32_t b0_v = sm_x[(k0 << 6) | (nc ^ t_swz0)];
+                    uint32_t b1_v = sm_x[(k1 << 6) | (nc ^ t_swz1)];
+                    mma_m16n8k8_tf32_tc(
+                        acc_dW0[nb][0], acc_dW0[nb][1], acc_dW0[nb][2], acc_dW0[nb][3],
+                        a0, a1, a2, a3, b0_v, b1_v,
+                        acc_dW0[nb][0], acc_dW0[nb][1], acc_dW0[nb][2], acc_dW0[nb][3]
+                    );
+                }
+            }
+        }
+        __syncthreads();
+    }
+
+    atomicAdd(&sm_db0[c4_f + 0], loc_db0_x);
+    atomicAdd(&sm_db0[c4_f + 1], loc_db0_y);
+    atomicAdd(&sm_db0[c4_f + 2], loc_db0_z);
+    atomicAdd(&sm_db0[c4_f + 3], loc_db0_w);
+    __syncthreads();
+
+    int r0 = dw_m_base + g, r1 = r0 + 8;
+    #pragma unroll
+    for (int nb = 0; nb < 6; ++nb) {
+        int c0 = nb * 8 + 2 * t;
+        atomicAdd(&dW0[r0 * 48 + c0 + 0], acc_dW0[nb][0]);
+        atomicAdd(&dW0[r0 * 48 + c0 + 1], acc_dW0[nb][1]);
+        atomicAdd(&dW0[r1 * 48 + c0 + 0], acc_dW0[nb][2]);
+        atomicAdd(&dW0[r1 * 48 + c0 + 1], acc_dW0[nb][3]);
+    }
+    if (tid < 128) atomicAdd(&db0[tid], sm_db0[tid]);
+}
+
+std::vector<torch::Tensor> fused_deform_mlp_w128_fwd_tc(
+    const torch::Tensor& grid_feat,
+    const torch::Tensor& pts_c, const torch::Tensor& sca_b,
+    const torch::Tensor& rot_b, const torch::Tensor& opa_b,
+    const torch::Tensor& W0,  const torch::Tensor& b0,
+    const torch::Tensor& W1p, const torch::Tensor& b1p,
+    const torch::Tensor& W1s, const torch::Tensor& b1s,
+    const torch::Tensor& W1r, const torch::Tensor& b1r,
+    const torch::Tensor& Wp,  const torch::Tensor& bp,
+    const torch::Tensor& Ws,  const torch::Tensor& bs,
+    const torch::Tensor& Wr,  const torch::Tensor& br
+) {
+    int N = (int)grid_feat.size(0);
+    auto opts = grid_feat.options();
+    auto stream = at::cuda::getCurrentCUDAStream();
+
+    auto h_relu       = torch::empty({N, 128}, opts);
+    auto out_p        = torch::empty({N, 3}, opts);
+    auto out_s        = torch::empty({N, 3}, opts);
+    auto out_r        = torch::empty({N, 4}, opts);
+    auto rot_inv_norm = torch::empty({N}, opts);
+    auto out_o        = torch::empty({N, 1}, opts);
+
+    if (N > 0) {
+        constexpr size_t f1_smem = (8192 + 4096 + 128) * sizeof(uint32_t);
+        constexpr size_t f2_smem = (16384 + 16384 + 128 + 512 + 4 + 512) * sizeof(uint32_t);
+        static bool attr_set = false;
+        if (!attr_set) {
+            cudaFuncSetAttribute(fused_deform_l0_w128_in48_fwd_tc_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, (int)f1_smem);
+            cudaFuncSetAttribute(fused_deform_heads_act_w128_fwd_tc_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, (int)f2_smem);
+            attr_set = true;
+        }
+        int f1_blocks = std::min((N + 63) / 64, 216);
+        fused_deform_l0_w128_in48_fwd_tc_kernel<<<f1_blocks, 256, f1_smem, stream>>>(
+            grid_feat.data_ptr<float>(), W0.data_ptr<float>(), b0.data_ptr<float>(),
+            h_relu.data_ptr<float>(), N
+        );
+        dim3 f2_grid(std::min((N + 127) / 128, 36), 3);
+        fused_deform_heads_act_w128_fwd_tc_kernel<<<f2_grid, 256, f2_smem, stream>>>(
+            h_relu.data_ptr<float>(),
+            pts_c.data_ptr<float>(), sca_b.data_ptr<float>(), rot_b.data_ptr<float>(), opa_b.data_ptr<float>(),
+            W1p.data_ptr<float>(), b1p.data_ptr<float>(),
+            W1s.data_ptr<float>(), b1s.data_ptr<float>(),
+            W1r.data_ptr<float>(), b1r.data_ptr<float>(),
+            Wp.data_ptr<float>(),  bp.data_ptr<float>(),
+            Ws.data_ptr<float>(),  bs.data_ptr<float>(),
+            Wr.data_ptr<float>(),  br.data_ptr<float>(),
+            out_p.data_ptr<float>(), out_s.data_ptr<float>(), out_r.data_ptr<float>(),
+            rot_inv_norm.data_ptr<float>(), out_o.data_ptr<float>(),
+            N
+        );
+    }
+    return {h_relu, out_p, out_s, out_r, rot_inv_norm, out_o};
+}
+
+std::vector<torch::Tensor> fused_deform_mlp_w128_bwd_tc(
+    const torch::Tensor& grid_feat, const torch::Tensor& h_relu,
+    const torch::Tensor& gp, const torch::Tensor& gs,
+    const torch::Tensor& gr, const torch::Tensor& go,
+    const torch::Tensor& out_s, const torch::Tensor& out_r,
+    const torch::Tensor& rot_inv_norm, const torch::Tensor& out_o,
+    const torch::Tensor& W0,
+    const torch::Tensor& W1p, const torch::Tensor& b1p,
+    const torch::Tensor& W1s, const torch::Tensor& b1s,
+    const torch::Tensor& W1r, const torch::Tensor& b1r,
+    const torch::Tensor& Wp, const torch::Tensor& Ws, const torch::Tensor& Wr
+) {
+    int N = (int)grid_feat.size(0);
+    auto opts = grid_feat.options();
+    auto stream = at::cuda::getCurrentCUDAStream();
+
+    auto d_grid  = torch::empty({N, 48}, opts);
+    auto d_sca_b = torch::empty({N, 3}, opts);
+    auto d_rot_b = torch::empty({N, 4}, opts);
+    auto d_opa_b = torch::empty({N, 1}, opts);
+
+    constexpr int64_t PACKED_W128 = 57098;
+    auto wg_pack = torch::empty({PACKED_W128}, opts);
+    cudaMemsetAsync(wg_pack.data_ptr<float>(), 0, PACKED_W128 * sizeof(float), stream);
+
+    if (N > 0) {
+        static torch::Tensor dh3_ws;
+        int64_t need = (int64_t)3 * N * 128;
+        if (!dh3_ws.defined() || dh3_ws.numel() < need || dh3_ws.device() != grid_feat.device()) {
+            dh3_ws = torch::empty({need}, opts);
+        }
+
+        constexpr size_t b1_smem = (16384 + 8192 + 8192 + 128 + 512 + 256 + 2048 + 128) * sizeof(uint32_t);
+        constexpr size_t b2_smem = (8192 + 8192 + 4096 + 128) * sizeof(uint32_t);
+        static bool bwd_attr_set = false;
+        if (!bwd_attr_set) {
+            cudaFuncSetAttribute(fused_deform_heads_act_w128_bwd_tc_kernel<false>, cudaFuncAttributeMaxDynamicSharedMemorySize, (int)b1_smem);
+            cudaFuncSetAttribute(fused_deform_heads_act_w128_bwd_tc_kernel<true>,  cudaFuncAttributeMaxDynamicSharedMemorySize, (int)b1_smem);
+            cudaFuncSetAttribute(fused_deform_l0_w128_in48_bwd_tc_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, (int)b2_smem);
+            bwd_attr_set = true;
+        }
+        float* wp = wg_pack.data_ptr<float>();
+        dim3 b1_grid(std::min((N + 63) / 64, 36), 3);
+        fused_deform_heads_act_w128_bwd_tc_kernel<false><<<b1_grid, 256, b1_smem, stream>>>(
+            h_relu.data_ptr<float>(),
+            gp.data_ptr<float>(), gs.data_ptr<float>(), gr.data_ptr<float>(), go.data_ptr<float>(),
+            out_s.data_ptr<float>(), out_r.data_ptr<float>(), rot_inv_norm.data_ptr<float>(), out_o.data_ptr<float>(),
+            W1p.data_ptr<float>(), b1p.data_ptr<float>(),
+            W1s.data_ptr<float>(), b1s.data_ptr<float>(),
+            W1r.data_ptr<float>(), b1r.data_ptr<float>(),
+            Wp.data_ptr<float>(), Ws.data_ptr<float>(), Wr.data_ptr<float>(),
+            dh3_ws.data_ptr<float>(),
+            d_sca_b.data_ptr<float>(), d_rot_b.data_ptr<float>(), d_opa_b.data_ptr<float>(),
+            wp + 6144,  wp + 55424,
+            wp + 22528, wp + 55552,
+            wp + 38912, wp + 55680,
+            wp + 55808, wp + 57088,
+            wp + 56192, wp + 57091,
+            wp + 56576, wp + 57094,
+            N
+        );
+        int b2_blocks = std::min((N + 63) / 64, 108);
+        fused_deform_l0_w128_in48_bwd_tc_kernel<<<b2_blocks, 256, b2_smem, stream>>>(
+            grid_feat.data_ptr<float>(), h_relu.data_ptr<float>(),
+            dh3_ws.data_ptr<float>(), W0.data_ptr<float>(),
+            d_grid.data_ptr<float>(), wp + 0, wp + 55296,
+            N
+        );
+    }
+    return {
+        d_grid, d_sca_b, d_rot_b, d_opa_b,
+        wg_pack.narrow(0, 0,     6144).view({128, 48}),
+        wg_pack.narrow(0, 55296, 128),
+        wg_pack.narrow(0, 6144,  16384).view({128, 128}),
+        wg_pack.narrow(0, 55424, 128),
+        wg_pack.narrow(0, 22528, 16384).view({128, 128}),
+        wg_pack.narrow(0, 55552, 128),
+        wg_pack.narrow(0, 38912, 16384).view({128, 128}),
+        wg_pack.narrow(0, 55680, 128),
+        wg_pack.narrow(0, 55808, 384).view({3, 128}),
+        wg_pack.narrow(0, 57088, 3),
+        wg_pack.narrow(0, 56192, 384).view({3, 128}),
+        wg_pack.narrow(0, 57091, 3),
+        wg_pack.narrow(0, 56576, 512).view({4, 128}),
+        wg_pack.narrow(0, 57094, 4)
+    };
+}
+
+struct FusedHexPlaneDeformActDirectTCW128CppFn : public torch::autograd::Function<FusedHexPlaneDeformActDirectTCW128CppFn> {
+    static torch::autograd::variable_list forward(
+        torch::autograd::AutogradContext* ctx,
+        const torch::Tensor& graph_anchor,
+        const TensorVecPack& base_pack,
+        const TensorVecPack& mlp_pack,
+        const TensorVecPack& grids_pack,
+        double t_scalar,
+        const std::vector<int64_t>& dims_flat
+    ) {
+        (void)graph_anchor;
+        const auto& pts_c  = base_pack.vec[0];
+        const auto& sca_b  = base_pack.vec[1];
+        const auto& rot_b  = base_pack.vec[2];
+        const auto& opa_b  = base_pack.vec[3];
+        const auto& aabb_c = base_pack.vec[4];
+        const auto& W0  = mlp_pack.vec[0];  const auto& b0  = mlp_pack.vec[1];
+        const auto& W1p = mlp_pack.vec[2];  const auto& b1p = mlp_pack.vec[3];
+        const auto& W1s = mlp_pack.vec[4];  const auto& b1s = mlp_pack.vec[5];
+        const auto& W1r = mlp_pack.vec[6];  const auto& b1r = mlp_pack.vec[7];
+        const auto& Wp  = mlp_pack.vec[8];  const auto& bp  = mlp_pack.vec[9];
+        const auto& Ws  = mlp_pack.vec[10]; const auto& bs  = mlp_pack.vec[11];
+        const auto& Wr  = mlp_pack.vec[12]; const auto& br  = mlp_pack.vec[13];
+
+        auto hp_res = fused_hexplane_forward_v3(pts_c, aabb_c, t_scalar, grids_pack.vec);
+        auto grid_feature = hp_res[0];
+        auto saved_buf    = hp_res[1];
+
+        auto mlp_res = fused_deform_mlp_w128_fwd_tc(
+            grid_feature, pts_c, sca_b, rot_b, opa_b,
+            W0, b0, W1p, b1p, W1s, b1s, W1r, b1r,
+            Wp, bp, Ws, bs, Wr, br
+        );
+        const auto& h_relu       = mlp_res[0];
+        const auto& out_p        = mlp_res[1];
+        const auto& out_s        = mlp_res[2];
+        const auto& out_r        = mlp_res[3];
+        const auto& rot_inv_norm = mlp_res[4];
+        const auto& out_o        = mlp_res[5];
+
+        ctx->saved_data["t_scalar"]  = t_scalar;
+        ctx->saved_data["dims_flat"] = dims_flat;
+        ctx->saved_data["n_grids"]   = (int64_t)grids_pack.vec.size();
+
+        torch::autograd::variable_list to_save;
+        to_save.reserve(26 + grids_pack.vec.size());
+        for (const auto& t : base_pack.vec) to_save.push_back(t);
+        for (const auto& t : mlp_pack.vec)  to_save.push_back(t);
+        to_save.push_back(saved_buf);
+        to_save.push_back(grid_feature);
+        to_save.push_back(h_relu);
+        to_save.push_back(out_s);
+        to_save.push_back(out_r);
+        to_save.push_back(rot_inv_norm);
+        to_save.push_back(out_o);
+        for (const auto& g : grids_pack.vec) to_save.push_back(g);
+        ctx->save_for_backward(to_save);
+
+        return {out_p, out_s, out_r, out_o};
+    }
+
+    static torch::autograd::variable_list backward(
+        torch::autograd::AutogradContext* ctx,
+        torch::autograd::variable_list grad_outputs
+    ) {
+        auto saved = ctx->get_saved_variables();
+        const auto& pts_c  = saved[0];
+        const auto& sca_b  = saved[1];
+        const auto& rot_b  = saved[2];
+        const auto& opa_b  = saved[3];
+        const auto& aabb_c = saved[4];
+
+        const auto& W0  = saved[5];  const auto& b0  = saved[6];
+        const auto& W1p = saved[7];  const auto& b1p = saved[8];
+        const auto& W1s = saved[9];  const auto& b1s = saved[10];
+        const auto& W1r = saved[11]; const auto& b1r = saved[12];
+        const auto& Wp  = saved[13]; const auto& bp  = saved[14];
+        const auto& Ws  = saved[15]; const auto& bs  = saved[16];
+        const auto& Wr  = saved[17]; const auto& br  = saved[18];
+
+        const auto& saved_buf    = saved[19];
+        const auto& grid_feature = saved[20];
+        const auto& h_relu       = saved[21];
+        const auto& out_s        = saved[22];
+        const auto& out_r        = saved[23];
+        const auto& rot_inv_norm = saved[24];
+        const auto& out_o        = saved[25];
+
+        int64_t n_grids = ctx->saved_data["n_grids"].toInt();
+        std::vector<torch::Tensor> grids_flat(saved.begin() + 26, saved.begin() + 26 + n_grids);
+
+        const auto& gp = grad_outputs[0].is_contiguous() ? grad_outputs[0] : grad_outputs[0].contiguous();
+        const auto& gs = grad_outputs[1].is_contiguous() ? grad_outputs[1] : grad_outputs[1].contiguous();
+        const auto& gr = grad_outputs[2].is_contiguous() ? grad_outputs[2] : grad_outputs[2].contiguous();
+        const auto& go = grad_outputs[3].is_contiguous() ? grad_outputs[3] : grad_outputs[3].contiguous();
+
+        int N = (int)pts_c.size(0);
+        auto opts = pts_c.options();
+        auto stream = at::cuda::getCurrentCUDAStream();
+
+        // Check if ALL 14 MLP params + 3 base params already have contiguous grads (2nd view in batch_size=2!)
+        auto has_ok_grad = [](const torch::Tensor& t) -> bool {
+            return t.requires_grad() && t.grad().defined() && t.grad().is_contiguous() && t.grad().sizes() == t.sizes();
+        };
+        bool direct_accum_all = (N > 0)
+            && has_ok_grad(sca_b) && has_ok_grad(rot_b) && has_ok_grad(opa_b)
+            && has_ok_grad(W0)  && has_ok_grad(b0)
+            && has_ok_grad(W1p) && has_ok_grad(b1p)
+            && has_ok_grad(W1s) && has_ok_grad(b1s)
+            && has_ok_grad(W1r) && has_ok_grad(b1r)
+            && has_ok_grad(Wp)  && has_ok_grad(bp)
+            && has_ok_grad(Ws)  && has_ok_grad(bs)
+            && has_ok_grad(Wr)  && has_ok_grad(br);
+
+        torch::Tensor d_grid;
+        if (direct_accum_all) {
+            d_grid = torch::empty({N, 48}, opts);
+            static torch::Tensor dh3_ws_d;
+            int64_t need = (int64_t)3 * N * 128;
+            if (!dh3_ws_d.defined() || dh3_ws_d.numel() < need || dh3_ws_d.device() != pts_c.device()) {
+                dh3_ws_d = torch::empty({need}, opts);
+            }
+            constexpr size_t b1_smem = (16384 + 8192 + 8192 + 128 + 512 + 256 + 2048 + 128) * sizeof(uint32_t);
+            constexpr size_t b2_smem = (8192 + 8192 + 4096 + 128) * sizeof(uint32_t);
+            static bool bwd_d_attr_set = false;
+            if (!bwd_d_attr_set) {
+                cudaFuncSetAttribute(fused_deform_heads_act_w128_bwd_tc_kernel<true>, cudaFuncAttributeMaxDynamicSharedMemorySize, (int)b1_smem);
+                cudaFuncSetAttribute(fused_deform_l0_w128_in48_bwd_tc_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, (int)b2_smem);
+                bwd_d_attr_set = true;
+            }
+            dim3 b1_grid(std::min((N + 63) / 64, 36), 3);
+            fused_deform_heads_act_w128_bwd_tc_kernel<true><<<b1_grid, 256, b1_smem, stream>>>(
+                h_relu.data_ptr<float>(),
+                gp.data_ptr<float>(), gs.data_ptr<float>(), gr.data_ptr<float>(), go.data_ptr<float>(),
+                out_s.data_ptr<float>(), out_r.data_ptr<float>(), rot_inv_norm.data_ptr<float>(), out_o.data_ptr<float>(),
+                W1p.data_ptr<float>(), b1p.data_ptr<float>(),
+                W1s.data_ptr<float>(), b1s.data_ptr<float>(),
+                W1r.data_ptr<float>(), b1r.data_ptr<float>(),
+                Wp.data_ptr<float>(), Ws.data_ptr<float>(), Wr.data_ptr<float>(),
+                dh3_ws_d.data_ptr<float>(),
+                sca_b.grad().data_ptr<float>(), rot_b.grad().data_ptr<float>(), opa_b.grad().data_ptr<float>(),
+                W1p.grad().data_ptr<float>(), b1p.grad().data_ptr<float>(),
+                W1s.grad().data_ptr<float>(), b1s.grad().data_ptr<float>(),
+                W1r.grad().data_ptr<float>(), b1r.grad().data_ptr<float>(),
+                Wp.grad().data_ptr<float>(),  bp.grad().data_ptr<float>(),
+                Ws.grad().data_ptr<float>(),  bs.grad().data_ptr<float>(),
+                Wr.grad().data_ptr<float>(),  br.grad().data_ptr<float>(),
+                N
+            );
+            int b2_blocks = std::min((N + 63) / 64, 108);
+            fused_deform_l0_w128_in48_bwd_tc_kernel<<<b2_blocks, 256, b2_smem, stream>>>(
+                grid_feature.data_ptr<float>(), h_relu.data_ptr<float>(),
+                dh3_ws_d.data_ptr<float>(), W0.data_ptr<float>(),
+                d_grid.data_ptr<float>(), W0.grad().data_ptr<float>(), b0.grad().data_ptr<float>(),
+                N
+            );
+        } else {
+            auto mb = fused_deform_mlp_w128_bwd_tc(
+                grid_feature, h_relu, gp, gs, gr, go,
+                out_s, out_r, rot_inv_norm, out_o,
+                W0, W1p, b1p, W1s, b1s, W1r, b1r, Wp, Ws, Wr
+            );
+            d_grid = mb[0];
+            accum_leaf_grad(sca_b, mb[1]);
+            accum_leaf_grad(rot_b, mb[2]);
+            accum_leaf_grad(opa_b, mb[3]);
+            accum_leaf_grad(W0,  mb[4]);  accum_leaf_grad(b0,  mb[5]);
+            accum_leaf_grad(W1p, mb[6]);  accum_leaf_grad(b1p, mb[7]);
+            accum_leaf_grad(W1s, mb[8]);  accum_leaf_grad(b1s, mb[9]);
+            accum_leaf_grad(W1r, mb[10]); accum_leaf_grad(b1r, mb[11]);
+            accum_leaf_grad(Wp,  mb[12]); accum_leaf_grad(bp,  mb[13]);
+            accum_leaf_grad(Ws,  mb[14]); accum_leaf_grad(bs,  mb[15]);
+            accum_leaf_grad(Wr,  mb[16]); accum_leaf_grad(br,  mb[17]);
+        }
+
+        double t_scalar = ctx->saved_data["t_scalar"].toDouble();
+        auto dims_flat  = ctx->saved_data["dims_flat"].toIntVector();
+        auto d_pts = fused_hexplane_backward_v4_direct(
+            d_grid, pts_c, aabb_c, t_scalar, dims_flat, saved_buf, grids_flat, true
+        );
+        d_pts.add_(gp);
+        accum_leaf_grad(pts_c, d_pts);
+
+        torch::Tensor undef;
+        return {undef, undef, undef, undef, undef, undef};
+    }
+};
+
+std::vector<torch::Tensor> fused_hexplane_deform_act_w128_eval(
+    const torch::Tensor& pts_base, const torch::Tensor& sca_base,
+    const torch::Tensor& rot_base, const torch::Tensor& opa_base,
+    const torch::Tensor& aabb,
+    const torch::Tensor& W0,  const torch::Tensor& b0,
+    const torch::Tensor& W1p, const torch::Tensor& b1p,
+    const torch::Tensor& W1s, const torch::Tensor& b1s,
+    const torch::Tensor& W1r, const torch::Tensor& b1r,
+    const torch::Tensor& Wp,  const torch::Tensor& bp,
+    const torch::Tensor& Ws,  const torch::Tensor& bs,
+    const torch::Tensor& Wr,  const torch::Tensor& br,
+    const std::vector<torch::Tensor>& grids_flat,
+    double t_scalar
+) {
+    auto pts_c = pts_base.is_contiguous() ? pts_base : pts_base.contiguous();
+    auto aabb_c = aabb.is_contiguous() ? aabb : aabb.contiguous();
+    auto hp_res = fused_hexplane_forward_v3(pts_c, aabb_c, t_scalar, grids_flat);
+    auto mlp_res = fused_deform_mlp_w128_fwd_tc(
+        hp_res[0], pts_c,
+        sca_base.is_contiguous() ? sca_base : sca_base.contiguous(),
+        rot_base.is_contiguous() ? rot_base : rot_base.contiguous(),
+        opa_base.is_contiguous() ? opa_base : opa_base.contiguous(),
+        W0.contiguous(), b0.contiguous(),
+        W1p.contiguous(), b1p.contiguous(),
+        W1s.contiguous(), b1s.contiguous(),
+        W1r.contiguous(), b1r.contiguous(),
+        Wp.contiguous(), bp.contiguous(),
+        Ws.contiguous(), bs.contiguous(),
+        Wr.contiguous(), br.contiguous()
+    );
+    return {mlp_res[1], mlp_res[2], mlp_res[3], mlp_res[5]};
+}
+
+// --- Batch-2 Fused L1 Loss (eliminates torch.cat of 2 images & 2 GTs!) ---
+__global__ void fused_l1_loss_b2_fwd_kernel(
+    const float* __restrict__ p0, const float* __restrict__ t0,
+    const float* __restrict__ p1, const float* __restrict__ t1,
+    float* __restrict__ out, int64_t n
+) {
+    __shared__ float smem[8];
+    int64_t n4 = n >> 2;
+    const float4* p0_4 = reinterpret_cast<const float4*>(p0);
+    const float4* t0_4 = reinterpret_cast<const float4*>(t0);
+    const float4* p1_4 = reinterpret_cast<const float4*>(p1);
+    const float4* t1_4 = reinterpret_cast<const float4*>(t1);
+    float acc = 0.0f;
+    int64_t stride = (int64_t)gridDim.x * blockDim.x;
+    for (int64_t i = (int64_t)blockIdx.x * blockDim.x + threadIdx.x; i < n4; i += stride) {
+        float4 a0 = p0_4[i], b0 = t0_4[i];
+        float4 a1 = p1_4[i], b1 = t1_4[i];
+        acc += fabsf(a0.x - b0.x) + fabsf(a0.y - b0.y) + fabsf(a0.z - b0.z) + fabsf(a0.w - b0.w)
+             + fabsf(a1.x - b1.x) + fabsf(a1.y - b1.y) + fabsf(a1.z - b1.z) + fabsf(a1.w - b1.w);
+    }
+    if (blockIdx.x == 0 && threadIdx.x < (n & 3)) {
+        int64_t idx = (n4 << 2) + threadIdx.x;
+        acc += fabsf(p0[idx] - t0[idx]) + fabsf(p1[idx] - t1[idx]);
+    }
+    float wsum = warp_reduce_sum(acc);
+    int lane = threadIdx.x & 31, wid = threadIdx.x >> 5;
+    if (lane == 0) smem[wid] = wsum;
+    __syncthreads();
+    if (wid == 0) {
+        float val = (lane < 8) ? smem[lane] : 0.0f;
+        val = warp_reduce_sum(val);
+        if (lane == 0) atomicAdd(out, val / (float)(2 * n));
+    }
+}
+
+__global__ void fused_l1_loss_b2_bwd_kernel(
+    const float* __restrict__ go,
+    const float* __restrict__ p0, const float* __restrict__ t0,
+    const float* __restrict__ p1, const float* __restrict__ t1,
+    float* __restrict__ g0, float* __restrict__ g1, int64_t n
+) {
+    float s = go[0] / (float)(2 * n);
+    int64_t n4 = n >> 2;
+    const float4* p0_4 = reinterpret_cast<const float4*>(p0);
+    const float4* t0_4 = reinterpret_cast<const float4*>(t0);
+    const float4* p1_4 = reinterpret_cast<const float4*>(p1);
+    const float4* t1_4 = reinterpret_cast<const float4*>(t1);
+    float4* g0_4 = reinterpret_cast<float4*>(g0);
+    float4* g1_4 = reinterpret_cast<float4*>(g1);
+    auto sgn = [&](float d) -> float { return (d > 0.0f) ? s : ((d < 0.0f) ? -s : 0.0f); };
+    int64_t stride = (int64_t)gridDim.x * blockDim.x;
+    for (int64_t i = (int64_t)blockIdx.x * blockDim.x + threadIdx.x; i < n4; i += stride) {
+        float4 a0 = p0_4[i], b0 = t0_4[i];
+        float4 a1 = p1_4[i], b1 = t1_4[i];
+        g0_4[i] = make_float4(sgn(a0.x-b0.x), sgn(a0.y-b0.y), sgn(a0.z-b0.z), sgn(a0.w-b0.w));
+        g1_4[i] = make_float4(sgn(a1.x-b1.x), sgn(a1.y-b1.y), sgn(a1.z-b1.z), sgn(a1.w-b1.w));
+    }
+    if (blockIdx.x == 0 && threadIdx.x < (n & 3)) {
+        int64_t idx = (n4 << 2) + threadIdx.x;
+        g0[idx] = sgn(p0[idx] - t0[idx]);
+        g1[idx] = sgn(p1[idx] - t1[idx]);
+    }
+}
+
+struct FusedL1LossB2CppFn : public torch::autograd::Function<FusedL1LossB2CppFn> {
+    static torch::Tensor forward(
+        torch::autograd::AutogradContext* ctx,
+        const torch::Tensor& p0, const torch::Tensor& t0,
+        const torch::Tensor& p1, const torch::Tensor& t1
+    ) {
+        auto p0c = p0.is_contiguous() ? p0 : p0.contiguous();
+        auto t0c = t0.is_contiguous() ? t0 : t0.contiguous();
+        auto p1c = p1.is_contiguous() ? p1 : p1.contiguous();
+        auto t1c = t1.is_contiguous() ? t1 : t1.contiguous();
+        int64_t n = p0c.numel();
+        auto out = torch::empty({}, p0c.options());
+        auto stream = at::cuda::getCurrentCUDAStream();
+        cudaMemsetAsync(out.data_ptr<float>(), 0, sizeof(float), stream);
+        int blocks = std::min((int)((n / 4 + 255) / 256), 108 * 4);
+        fused_l1_loss_b2_fwd_kernel<<<std::max(blocks, 1), 256, 0, stream>>>(
+            p0c.data_ptr<float>(), t0c.data_ptr<float>(),
+            p1c.data_ptr<float>(), t1c.data_ptr<float>(),
+            out.data_ptr<float>(), n
+        );
+        ctx->save_for_backward({p0c, t0c, p1c, t1c});
+        return out;
+    }
+    static torch::autograd::variable_list backward(
+        torch::autograd::AutogradContext* ctx,
+        torch::autograd::variable_list grad_outputs
+    ) {
+        auto saved = ctx->get_saved_variables();
+        auto go = grad_outputs[0].is_contiguous() ? grad_outputs[0] : grad_outputs[0].contiguous();
+        int64_t n = saved[0].numel();
+        auto g0 = torch::empty_like(saved[0]);
+        auto g1 = torch::empty_like(saved[2]);
+        auto stream = at::cuda::getCurrentCUDAStream();
+        int blocks = std::min((int)((n / 4 + 255) / 256), 108 * 4);
+        fused_l1_loss_b2_bwd_kernel<<<std::max(blocks, 1), 256, 0, stream>>>(
+            go.data_ptr<float>(),
+            saved[0].data_ptr<float>(), saved[1].data_ptr<float>(),
+            saved[2].data_ptr<float>(), saved[3].data_ptr<float>(),
+            g0.data_ptr<float>(), g1.data_ptr<float>(), n
+        );
+        torch::Tensor undef;
+        return {g0, undef, g1, undef};
+    }
+};
+
+torch::Tensor fused_l1_loss_b2_autograd(
+    const torch::Tensor& p0, const torch::Tensor& t0,
+    const torch::Tensor& p1, const torch::Tensor& t1
+) {
+    return FusedL1LossB2CppFn::apply(p0, t0, p1, t1);
+}
+
+// --- Batch-2 Fused Densification Stats (replaces 11 kernels with 1!) ---
+__global__ void fused_densification_stats_b2_kernel(
+    float* __restrict__ max_radii2D,
+    const int* __restrict__ radii0,
+    const int* __restrict__ radii1,
+    const float* __restrict__ g0,
+    const float* __restrict__ g1,
+    float* __restrict__ xyz_grad_accum,
+    float* __restrict__ denom,
+    int N
+) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= N) return;
+    int r0 = radii0[i], r1 = radii1[i];
+    int rmax = (r0 > r1) ? r0 : r1;
+    if (rmax > 0) {
+        float rf = (float)rmax;
+        float mr = max_radii2D[i];
+        if (rf > mr) max_radii2D[i] = rf;
+        float gx = g0[i * 3 + 0] + g1[i * 3 + 0];
+        float gy = g0[i * 3 + 1] + g1[i * 3 + 1];
+        xyz_grad_accum[i] += sqrtf(gx * gx + gy * gy);
+        denom[i] += 1.0f;
+    }
+}
+
+void fused_densification_stats_b2(
+    torch::Tensor max_radii2D,
+    const torch::Tensor& radii0,
+    const torch::Tensor& radii1,
+    const torch::Tensor& vs_grad0,
+    const torch::Tensor& vs_grad1,
+    torch::Tensor xyz_grad_accum,
+    torch::Tensor denom
+) {
+    int N = (int)max_radii2D.size(0);
+    if (N <= 0) return;
+    auto stream = at::cuda::getCurrentCUDAStream();
+    int blocks = (N + 255) / 256;
+    fused_densification_stats_b2_kernel<<<blocks, 256, 0, stream>>>(
+        max_radii2D.data_ptr<float>(),
+        radii0.data_ptr<int>(),
+        radii1.data_ptr<int>(),
+        vs_grad0.data_ptr<float>(),
+        vs_grad1.data_ptr<float>(),
+        xyz_grad_accum.data_ptr<float>(),
+        denom.data_ptr<float>(),
+        N
+    );
+}
+
 std::vector<torch::Tensor> DeformMlpPlan::forward_direct(
     const torch::Tensor& pts_base,
     const torch::Tensor& sca_base,
@@ -5375,6 +7521,13 @@ std::vector<torch::Tensor> DeformMlpPlan::forward_direct(
         && mlp[8].size(0) == 3 && mlp[10].size(0) == 3 && mlp[12].size(0) == 4) {
         return FusedHexPlaneDeformActDirectTCCppFn::apply(
             pts_base, base_pack, mlp_pack, grids_pack, t_scalar, dims_flat, use_v4_768
+        );
+    }
+    if (use_tc && use_tf32
+        && mlp[0].size(0) == 128 && mlp[0].size(1) == 48
+        && mlp[8].size(0) == 3 && mlp[10].size(0) == 3 && mlp[12].size(0) == 4) {
+        return FusedHexPlaneDeformActDirectTCW128CppFn::apply(
+            pts_base, base_pack, mlp_pack, grids_pack, t_scalar, dims_flat
         );
     }
     return FusedHexPlaneDeformActDirectCppFn::apply(
@@ -5508,6 +7661,11 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
         .def(py::init<std::vector<torch::Tensor>, std::vector<double>, std::vector<double>>())
         .def("forward_direct", &HexPlaneRegPlan::forward_direct);
 
+    m.def("fused_deform_mlp_w128_fwd_tc", &fused_deform_mlp_w128_fwd_tc, "Persistent TF32 TC MLP W=128 in=48 fwd");
+    m.def("fused_deform_mlp_w128_bwd_tc", &fused_deform_mlp_w128_bwd_tc, "Persistent TF32 TC MLP W=128 in=48 bwd");
+    m.def("fused_hexplane_deform_act_w128_eval", &fused_hexplane_deform_act_w128_eval, "Eval fused HexPlane C=16 + TC MLP W=128");
+    m.def("fused_l1_loss_b2_autograd", &fused_l1_loss_b2_autograd, "Fused batch-2 L1 loss C++ autograd");
+    m.def("fused_densification_stats_b2", &fused_densification_stats_b2, "Fused batch-2 densification stats");
     py::class_<DeformMlpPlan>(m, "DeformMlpPlan")
         .def(py::init<torch::Tensor, std::vector<torch::Tensor>, std::vector<torch::Tensor>, std::vector<int64_t>, bool, bool, bool>(),
              py::arg("aabb"), py::arg("mlp"), py::arg("grids"), py::arg("dims_flat"),

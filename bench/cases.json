@@ -1,0 +1,5 @@
+[
+  {"name": "bb_fine", "scene": "bouncingballs", "stage": "fine", "start_iter": 5001, "steps": 2, "seed": 0, "use_ckpt": true},
+  {"name": "lego_fine", "scene": "lego", "stage": "fine", "start_iter": 5001, "steps": 2, "seed": 0, "use_ckpt": true},
+  {"name": "bb_coarse", "scene": "bouncingballs", "stage": "coarse", "start_iter": 1, "steps": 2, "seed": 0, "use_ckpt": false}
+]

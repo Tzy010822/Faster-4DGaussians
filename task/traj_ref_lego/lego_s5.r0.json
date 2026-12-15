@@ -1,0 +1,51 @@
+{
+  "schema": "numerics-trajectory@1",
+  "adapter": "4dgaussians-real-train",
+  "case": {
+    "name": "lego_s5",
+    "scene": "lego",
+    "seed": 5,
+    "iterations": [
+      5400,
+      5500,
+      5600
+    ]
+  },
+  "rank": 0,
+  "world_size": 1,
+  "steps": [
+    {
+      "step": 0,
+      "losses": {
+        "test_l1": 0.013170231552794575,
+        "test_psnr": 25.032580852508545,
+        "test_ssim": 0.9320901036262512,
+        "train_eval_l1": 0.00668180116917938,
+        "train_eval_psnr": 31.319559001922606,
+        "num_gaussians": 72844.0
+      }
+    },
+    {
+      "step": 1,
+      "losses": {
+        "test_l1": 0.013093639584258198,
+        "test_psnr": 25.03886480331421,
+        "test_ssim": 0.932502755522728,
+        "train_eval_l1": 0.006440405221655965,
+        "train_eval_psnr": 31.671996212005617,
+        "num_gaussians": 73557.0
+      }
+    },
+    {
+      "step": 2,
+      "losses": {
+        "test_l1": 0.013116978108882904,
+        "test_psnr": 25.04929542541504,
+        "test_ssim": 0.9324325412511826,
+        "train_eval_l1": 0.00663571476470679,
+        "train_eval_psnr": 31.40225124359131,
+        "num_gaussians": 74055.0
+      }
+    }
+  ]
+}

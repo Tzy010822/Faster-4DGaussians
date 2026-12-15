@@ -244,15 +244,23 @@ class HexPlaneField(nn.Module):
                         grids_flat = []
                         dims_flat = []
                         ok = True
+                        c_ch = int(self.grids[0][0].shape[1]) if len(self.grids) > 0 and len(self.grids[0]) == 6 else 0
+                        if c_ch not in (16, 32):
+                            ok = False
                         for sc in self.grids:
-                            if len(sc) != 6 or sc[0].shape[1] != 32:
+                            if not ok:
+                                break
+                            if len(sc) != 6 or int(sc[0].shape[1]) != c_ch:
                                 ok = False
                                 break
                             Rx = int(sc[0].shape[3])
                             Ry = int(sc[0].shape[2])
                             Rz = int(sc[1].shape[2])
                             T_val = int(sc[2].shape[2])
-                            if (Rx + Ry + Rz) * 32 * 4 > 98304:
+                            if (Rx + Ry + Rz) * c_ch * 4 > 98304:
+                                ok = False
+                                break
+                            if c_ch == 16 and ((Rx & 31) != 0 or (Ry & 31) != 0 or (Rz & 31) != 0):
                                 ok = False
                                 break
                             dims_flat.extend((Rx, Ry, Rz, T_val))
@@ -283,6 +291,12 @@ class HexPlaneField(nn.Module):
                     return _FusedHexPlaneFn.apply(pts, self.aabb, t_scalar, T_list, *grids_flat)
         # breakpoint()
         pts = normalize_aabb(pts, self.aabb)
+        if timestamps is not None and timestamps.dim() == 2 and timestamps.shape[0] == 1 and pts.shape[0] != 1:
+            t_sc = getattr(timestamps, "_uniform_scalar", None)
+            if t_sc is not None:
+                timestamps = torch.full((pts.shape[0], 1), float(t_sc), dtype=pts.dtype, device=pts.device)
+            else:
+                timestamps = timestamps.expand(pts.shape[0], -1)
         pts = torch.cat((pts, timestamps), dim=-1)  # [n_rays, n_samples, 4]
 
         pts = pts.reshape(-1, pts.shape[-1])

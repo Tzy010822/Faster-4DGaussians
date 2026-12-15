@@ -1,0 +1,9 @@
+{
+  "endpoints": [
+    {"name": "test_psnr", "loss": "test_psnr", "steps": [0, 3]},
+    {"name": "test_ssim", "loss": "test_ssim", "steps": [0, 3]},
+    {"name": "test_l1", "loss": "test_l1", "steps": [0, 3]},
+    {"name": "train_eval_l1", "loss": "train_eval_l1", "steps": [0, 3]},
+    {"name": "num_gaussians", "loss": "num_gaussians", "steps": [0, 3]}
+  ]
+}

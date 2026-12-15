@@ -1,0 +1,143 @@
+{
+ "schema": "numerics-trajectory-frozen@2",
+ "spec": {
+  "endpoints": [
+   {
+    "name": "test_psnr",
+    "loss": "test_psnr",
+    "steps": [
+     0,
+     3
+    ]
+   },
+   {
+    "name": "test_ssim",
+    "loss": "test_ssim",
+    "steps": [
+     0,
+     3
+    ]
+   },
+   {
+    "name": "test_l1",
+    "loss": "test_l1",
+    "steps": [
+     0,
+     3
+    ]
+   },
+   {
+    "name": "train_eval_l1",
+    "loss": "train_eval_l1",
+    "steps": [
+     0,
+     3
+    ]
+   },
+   {
+    "name": "num_gaussians",
+    "loss": "num_gaussians",
+    "steps": [
+     0,
+     3
+    ]
+   }
+  ]
+ },
+ "k": 3.0,
+ "reference_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "reference_values": {
+  "0": {
+   "test_psnr": 36.776574802398684,
+   "test_ssim": 0.9907559543848038,
+   "test_l1": 0.0031166237390910585,
+   "train_eval_l1": 0.002805748513977354,
+   "num_gaussians": 23435.333333333332
+  },
+  "1": {
+   "test_psnr": 36.99844849904378,
+   "test_ssim": 0.9911385446786881,
+   "test_l1": 0.0030518284804808594,
+   "train_eval_l1": 0.0026464506925549356,
+   "num_gaussians": 23445.0
+  },
+  "2": {
+   "test_psnr": 37.12127965291341,
+   "test_ssim": 0.9912192970514297,
+   "test_l1": 0.0030313076102174816,
+   "train_eval_l1": 0.002649630041560158,
+   "num_gaussians": 23473.333333333332
+  },
+  "3": {
+   "test_psnr": 37.077049064636235,
+   "test_ssim": 0.9912186414003372,
+   "test_l1": 0.0030346654821187258,
+   "train_eval_l1": 0.002624791641331588,
+   "num_gaussians": 23366.333333333332
+  },
+  "4": {
+   "test_psnr": 37.049270375569655,
+   "test_ssim": 0.9907924612363179,
+   "test_l1": 0.0030773215228691695,
+   "train_eval_l1": 0.0026742111387041707,
+   "num_gaussians": 23436.666666666668
+  },
+  "5": {
+   "test_psnr": 37.15611012776693,
+   "test_ssim": 0.9912578026453653,
+   "test_l1": 0.0030151441072424254,
+   "train_eval_l1": 0.0026623162033502013,
+   "num_gaussians": 23430.666666666668
+  },
+  "6": {
+   "test_psnr": 37.15468317667643,
+   "test_ssim": 0.9912200788656871,
+   "test_l1": 0.0030404395734270413,
+   "train_eval_l1": 0.0026881072747831545,
+   "num_gaussians": 23404.666666666668
+  },
+  "7": {
+   "test_psnr": 36.73525136311849,
+   "test_ssim": 0.9907951374848684,
+   "test_l1": 0.0031146149655493596,
+   "train_eval_l1": 0.0027776432572864,
+   "num_gaussians": 23432.666666666668
+  }
+ },
+ "endpoints": {
+  "test_psnr": {
+   "reference_mean": 37.00858338276545,
+   "sigma_seed": 0.16509469609480076,
+   "delta": 0.4952840882844023
+  },
+  "test_ssim": {
+   "reference_mean": 0.9910497397184372,
+   "sigma_seed": 0.00022513289151426653,
+   "delta": 0.0006753986745427996
+  },
+  "test_l1": {
+   "reference_mean": 0.0030602431851245154,
+   "sigma_seed": 3.8572992948127925e-05,
+   "delta": 0.00011571897884438378
+  },
+  "train_eval_l1": {
+   "reference_mean": 0.0026911123454434953,
+   "sigma_seed": 6.531990447785297e-05,
+   "delta": 0.00019595971343355892
+  },
+  "num_gaussians": {
+   "reference_mean": 23428.083333333332,
+   "sigma_seed": 31.279969756003737,
+   "delta": 93.83990926801121
+  }
+ }
+}

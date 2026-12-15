@@ -1,0 +1,14 @@
+{
+  "scene": "bouncingballs",
+  "train_sec": 53.89,
+  "total_with_resume_eval_sec": 137.81,
+  "resume_ok": true,
+  "metrics": {
+    "SSIM": 0.9944769144058228,
+    "PSNR": 40.819419860839844,
+    "LPIPS-vgg": 0.014973471872508526,
+    "LPIPS-alex": 0.005485317669808865,
+    "MS-SSIM": 0.9956293106079102,
+    "D-SSIM": 0.002185323741286993
+  }
+}

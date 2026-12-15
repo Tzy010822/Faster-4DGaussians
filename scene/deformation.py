@@ -381,8 +381,17 @@ class Deformation(nn.Module):
                 Wp, bp, Ws, bs, Wr, br, grids_list, dims_flat, deform_plan
             ) = cache
             if self.grid.grids[0][0] is grids_list[0] and self.feature_out[0].weight is W0:
-                if deform_plan is not None and pts_base.requires_grad:
+                if deform_plan is not None and pts_base.requires_grad and torch.is_grad_enabled():
                     return deform_plan.forward_direct(pts_base, scales_base, rot_base, opa_base, t_scalar)
+                if self.W == 128:
+                    if not torch.is_grad_enabled():
+                        return _fused_hexplane_ext.fused_hexplane_deform_act_w128_eval(
+                            pts_base, scales_base, rot_base, opa_base, aabb,
+                            W0, b0, W1p, b1p, W1s, b1s, W1r, b1r,
+                            Wp, bp, Ws, bs, Wr, br,
+                            grids_list, t_scalar
+                        )
+                    return None
                 if OPT_HEXPLANE_BWD_V4:
                     return _fused_hexplane_ext.fused_hexplane_deform_act_autograd_v4(
                         pts_base, scales_base, rot_base, opa_base, aabb,
@@ -396,10 +405,12 @@ class Deformation(nn.Module):
                     Wp, bp, Ws, bs, Wr, br,
                     grids_list, t_scalar, dims_flat, OPT_MLP_TF32, OPT_FUSED_HEXPLANE_V3
                 )
+        is_w64 = (self.W == 64)
+        is_w128_tc = (self.W == 128 and OPT_FUSED_MLP_TC and OPT_MLP_TF32 and OPT_DIRECT_GRAD and OPT_FUSED_HEXPLANE_V3 and self.grid.feat_dim == 48)
         ok = (
             not self.no_grid
             and self.grid_pe <= 1
-            and self.W == 64
+            and (is_w64 or is_w128_tc)
             and len(self.feature_out) == 1
             and not self.args.static_mlp
             and not self.args.empty_voxel
@@ -417,12 +428,16 @@ class Deformation(nn.Module):
             return None
         grids_list = []
         dims_flat = []
+        expect_c = 16 if is_w128_tc else 32
         for sc in self.grid.grids:
-            if len(sc) != 6 or sc[0].shape[1] != 32:
+            if len(sc) != 6 or int(sc[0].shape[1]) != expect_c:
                 self._cpp_hp_deform_cache = False
                 return None
             Rx, Ry, Rz, Tv = int(sc[0].shape[3]), int(sc[0].shape[2]), int(sc[1].shape[2]), int(sc[2].shape[2])
-            if (Rx + Ry + Rz) * 32 * 4 > 98304:
+            if (Rx + Ry + Rz) * expect_c * 4 > 98304:
+                self._cpp_hp_deform_cache = False
+                return None
+            if expect_c == 16 and ((Rx & 31) != 0 or (Ry & 31) != 0 or (Rz & 31) != 0):
                 self._cpp_hp_deform_cache = False
                 return None
             dims_flat.extend((Rx, Ry, Rz, Tv))
@@ -457,8 +472,17 @@ class Deformation(nn.Module):
             aabb, W0, b0, W1p, b1p, W1s, b1s, W1r, b1r,
             Wp, bp, Ws, bs, Wr, br, grids_list, dims_flat, deform_plan
         )
-        if deform_plan is not None and pts_base.requires_grad:
+        if deform_plan is not None and pts_base.requires_grad and torch.is_grad_enabled():
             return deform_plan.forward_direct(pts_base, scales_base, rot_base, opa_base, t_scalar)
+        if self.W == 128:
+            if not torch.is_grad_enabled():
+                return _fused_hexplane_ext.fused_hexplane_deform_act_w128_eval(
+                    pts_base, scales_base, rot_base, opa_base, aabb,
+                    W0, b0, W1p, b1p, W1s, b1s, W1r, b1r,
+                    Wp, bp, Ws, bs, Wr, br,
+                    grids_list, t_scalar
+                )
+            return None
         if OPT_HEXPLANE_BWD_V4:
             return _fused_hexplane_ext.fused_hexplane_deform_act_autograd_v4(
                 pts_base, scales_base, rot_base, opa_base, aabb,

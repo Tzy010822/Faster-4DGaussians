@@ -1,0 +1,47 @@
+{
+  "scenes": {
+    "bouncingballs": {
+      "run1": {
+        "wall_sec": 35.3942,
+        "steady_sec": 14.155,
+        "steps_seen": 700,
+        "expected_steps": 700,
+        "peak_vram_mb": 358.51,
+        "ms_per_step": 23.5917
+      },
+      "run2": {
+        "wall_sec": 35.7417,
+        "steady_sec": 14.4803,
+        "steps_seen": 700,
+        "expected_steps": 700,
+        "peak_vram_mb": 359.86,
+        "ms_per_step": 24.1338
+      },
+      "steady_sec_mean": 14.3177,
+      "ms_per_step_mean": 23.8627,
+      "spread": 0.0227
+    },
+    "lego": {
+      "run1": {
+        "wall_sec": 32.8381,
+        "steady_sec": 16.935,
+        "steps_seen": 700,
+        "expected_steps": 700,
+        "peak_vram_mb": 696.65,
+        "ms_per_step": 28.225
+      },
+      "run2": {
+        "wall_sec": 32.8912,
+        "steady_sec": 16.9936,
+        "steps_seen": 700,
+        "expected_steps": 700,
+        "peak_vram_mb": 695.44,
+        "ms_per_step": 28.3227
+      },
+      "steady_sec_mean": 16.9643,
+      "ms_per_step_mean": 28.2738,
+      "spread": 0.0035
+    }
+  },
+  "max_ref_spread": 0.0227
+}

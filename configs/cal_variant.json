@@ -1,0 +1,7 @@
+{
+  "name": "cal_variant_gpu_cameras_no_sync",
+  "environment": {
+    "OPT_GPU_CAMERAS": "1",
+    "OPT_NO_SYNC_LOOP": "1"
+  }
+}

@@ -1,0 +1,65 @@
+{
+ "id": "4dgs-final-check",
+ "protectTests": false,
+ "checks": [
+  {
+   "id": "harness-unchanged",
+   "type": "command",
+   "cmd": "sh",
+   "args": [
+    "-c",
+    "printf \"%s\\n\" \"$@\" | sha256sum -c -",
+    "sh",
+    "6e5d02d5aa093eaa2c27e998a21675685b80ef23756f2ba19359b855f20464dd  /content/rba/ResearchBoost-Agent/goal/clawo/judge.sh",
+    "5d94d8656ee014898b81852fc56158658fba44124c414d9b9f5396e3a561bd7c  /content/rba/ResearchBoost-Agent/goal/clawo/accept.py",
+    "8cfa7c071356259f999f584222b3c0e386608a7edfd0070d043cdd129284e93a  /content/rba/ResearchBoost-Agent/goal/sandbox/sandbox.sh",
+    "396b3127cc2465bc211454300829800ca9b861b98c3e47bbc6d71663b2c11f96  /content/work/4dgs/clawo/judge.sha256",
+    "aaf329b45f3614b03779743b2e4e44a31a534114283e4449eea4492ea1eed8d0  /content/rba/ResearchBoost-Agent/goal/clawo/real_path.sh",
+    "a735ad22fd5d6cebc4eb3c6c29b2aa499f26c8ff1ffe5716c31d5aef5eae13e8  /content/work/4dgs/clawo/real-path.sh"
+   ],
+   "timeoutMs": 60000
+  },
+  {
+   "id": "full-check",
+   "type": "command",
+   "cmd": "/usr/bin/env",
+   "args": [
+    "WORK=/content/work",
+    "ASSETS=/content/work/4dgs/assets",
+    "/content/rba/ResearchBoost-Agent/goal/clawo/judge.sh",
+    "4dgs",
+    "0",
+    "bench/bench.py"
+   ],
+   "timeoutMs": 2700000
+  },
+  {
+   "id": "accept",
+   "type": "command",
+   "cmd": "/usr/bin/env",
+   "args": [
+    "WORK=/content/work",
+    "ASSETS=/content/work/4dgs/assets",
+    "python3",
+    "/content/rba/ResearchBoost-Agent/goal/clawo/accept.py",
+    "4dgs",
+    "1.5"
+   ],
+   "timeoutMs": 60000
+  },
+  {
+   "id": "real-path",
+   "type": "command",
+   "cmd": "/usr/bin/env",
+   "args": [
+    "WORK=/content/work",
+    "ASSETS=/content/work/4dgs/assets",
+    "/content/rba/ResearchBoost-Agent/goal/clawo/real_path.sh",
+    "4dgs",
+    "0",
+    "/content/work/4dgs/clawo/real-path.sh"
+   ],
+   "timeoutMs": 2700000
+  }
+ ]
+}

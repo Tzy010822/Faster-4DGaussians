@@ -1,0 +1,55 @@
+# Kernel utilization (trace_s5_broom2.json)
+
+- device 0 (NVIDIA A100-SXM4-80GB), SMs: 108, peak bandwidth used for ratios: 2.04 TB/s
+- window 33.021 ms, 402 kernels (12 per ms), 30 kernel classes, 1 streams
+- GPU busy (union of kernels): 28.655 ms = 86.8% of the window; sum of kernel durations 28.655 ms
+- kernel time in `short` classes: 0.368 ms (1.3%), 90 launches
+- kernel time in `under-filled` classes: 0.178 ms (0.6%), 54 launches
+
+## Kernel classes (by total time)
+
+| kernel | calls | total ms | % | median us | p90 us | blocks | SM cov | waves | regs | smem KB | GB/s | % peak BW | flags |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `void (anonymous namespace)::fast_render_bwd_v5_kernel<false, true>(unsigned int const*, uint2...` | 12 | 7.348 | 25.6 | 601.1 | 646.4 | 4080 | 1.00 | 37.78 | 64 | 0.0 |  |  |  |
+| `void (anonymous namespace)::fused_deform_heads_act_w128_bwd_tc_kernel<true>(float const*, flo...` | 6 | 3.028 | 10.6 | 504.4 | 505.4 | 108 | 1.00 | 1.00 | 187 | 140.0 |  |  |  |
+| `(anonymous namespace)::hexplane_bwd_scale_c16_kernel(float const*, float const*, float const*...` | 36 | 3.021 | 10.5 | 83.0 | 94.3 | 216 | 1.00 | 2.00 | 64 | 12.0 |  |  |  |
+| `void (anonymous namespace)::fused_deform_heads_act_w128_bwd_tc_kernel<false>(float const*, fl...` | 6 | 2.934 | 10.2 | 489.0 | 489.5 | 108 | 1.00 | 1.00 | 187 | 140.0 |  |  |  |
+| `(anonymous namespace)::fused_deform_heads_act_w128_fwd_tc_kernel(float const*, float const*, ...` | 12 | 2.267 | 7.9 | 188.9 | 189.8 | 108 | 1.00 | 1.00 | 138 | 132.5 |  |  |  |
+| `void (anonymous namespace)::fast_render_fwd_v5_kernel<true>(unsigned int const*, uint2 const*...` | 12 | 1.774 | 6.2 | 144.7 | 155.3 | 4080 | 1.00 | 37.78 | 48 | 0.0 |  |  |  |
+| `(anonymous namespace)::fused_deform_l0_w128_in48_bwd_tc_kernel(float const*, float const*, fl...` | 12 | 1.748 | 6.1 | 145.6 | 146.6 | 108 | 1.00 | 1.00 | 125 | 80.5 |  |  |  |
+| `(anonymous namespace)::mega_adam_step_kernel((anonymous namespace)::MegaAdamDesc)` | 6 | 1.057 | 3.7 | 175.7 | 180.2 | 864 | 1.00 | 8.00 | 40 | 0.0 |  |  |  |
+| `void cub::CUB_300001_SM_800::detail::radix_sort::DeviceRadixSortOnesweepKernel<cub::CUB_30000...` | 60 | 0.807 | 2.8 | 13.4 | 14.2 | 57 | 0.54 | 0.53 | 56 | 31.0 |  |  |  |
+| `(anonymous namespace)::hexplane_fwd_3scales_c16_kernel(float const*, float const*, float cons...` | 12 | 0.745 | 2.6 | 62.1 | 62.4 | 4321 | 1.00 | 40.01 | 48 | 0.0 |  |  |  |
+| `(anonymous namespace)::fast_duplicate_with_keys_v5_kernel(int, (anonymous namespace)::RenderG...` | 12 | 0.507 | 1.8 | 40.7 | 47.0 | 271 | 1.00 | 2.51 | 32 | 0.0 |  |  |  |
+| `(anonymous namespace)::fast_preprocess_fwd_v5_kernel(int, int, int, float const*, float const...` | 12 | 0.470 | 1.6 | 40.0 | 43.4 | 271 | 1.00 | 2.51 | 54 | 0.0 |  |  |  |
+| `(anonymous namespace)::fused_deform_l0_w128_in48_fwd_tc_kernel(float const*, float const*, fl...` | 12 | 0.446 | 1.6 | 37.3 | 38.1 | 216 | 1.00 | 2.00 | 125 | 48.5 |  |  |  |
+| `void (anonymous namespace)::finish_hexplane_bwd_tiled_c16_kernel<true>((anonymous namespace):...` | 12 | 0.435 | 1.5 | 36.2 | 36.5 | 864 | 1.00 | 8.00 | 32 | 2.1 |  |  |  |
+| `(anonymous namespace)::fast_sh_bwd_v3_kernel(int, int, int, int, float const*, int const*, fl...` | 12 | 0.379 | 1.3 | 31.6 | 32.5 | 4321 | 1.00 | 40.01 | 28 | 0.0 |  |  |  |
+| `(anonymous namespace)::prepare_hexplane_tiled_c16_kernel((anonymous namespace)::HexPlaneTileD...` | 12 | 0.336 | 1.2 | 27.9 | 29.1 | 864 | 1.00 | 8.00 | 29 | 2.1 |  |  |  |
+| `void (anonymous namespace)::fused_reg_bwd_v3_kernel<false>((anonymous namespace)::RegV3Desc, ...` | 6 | 0.246 | 0.9 | 41.0 | 41.2 | 432 | 1.00 | 4.00 | 40 | 0.0 |  |  |  |
+| `void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::ar...` | 36 | 0.219 | 0.8 | 4.0 | 18.8 | 203 | 0.83 | 1.88 | 32 | 0.0 |  |  | short |
+| `(anonymous namespace)::fused_reg_fwd_v3_kernel((anonymous namespace)::RegV3Desc, float*)` | 6 | 0.193 | 0.7 | 32.2 | 32.4 | 432 | 1.00 | 4.00 | 27 | 0.0 |  |  |  |
+| `(anonymous namespace)::fused_l1_loss_b2_bwd_kernel(float const*, float const*, float const*, ...` | 6 | 0.146 | 0.5 | 24.4 | 24.6 | 432 | 1.00 | 4.00 | 44 | 0.0 |  |  |  |
+| `(anonymous namespace)::fast_cov2d_scale_rot_bwd_v3_kernel(int, float const*, int const*, floa...` | 12 | 0.114 | 0.4 | 9.5 | 9.7 | 271 | 1.00 | 2.51 | 72 | 0.0 |  |  |  |
+| `(anonymous namespace)::fused_l1_loss_b2_fwd_kernel(float const*, float const*, float const*, ...` | 6 | 0.107 | 0.4 | 17.9 | 18.0 | 432 | 1.00 | 4.00 | 45 | 0.0 |  |  |  |
+| `void cub::CUB_300001_SM_800::detail::radix_sort::DeviceRadixSortHistogramKernel<cub::CUB_3000...` | 12 | 0.077 | 0.3 | 6.4 | 6.7 | 972 | 1.00 | 9.00 | 55 | 8.0 |  |  |  |
+| `(anonymous namespace)::sort_tiles_by_work_kernel(uint2 const*, int, unsigned int*)` | 12 | 0.067 | 0.2 | 5.6 | 5.7 | 1 | 0.01 | 0.01 | 32 | 0.5 |  |  | under-filled |
+| `void cub::CUB_300001_SM_800::detail::scan::DeviceScanKernel<cub::CUB_300001_SM_800::detail::s...` | 12 | 0.054 | 0.2 | 4.5 | 4.5 | 19 | 0.18 | 0.18 | 47 | 15.0 |  |  | short under-filled |
+
+## Repeated kernel chains (fusion candidates)
+
+Back-to-back kernels on one stream (each shorter than 20 us, gaps at most 10 us) that recur as the same sequence. `span` runs from the first kernel's start to the last kernel's end; `gap share` is the part of the span between kernels (negative: the members overlap in time, e.g. programmatic dependent launch); `SM cov` is the mean grid coverage of the members; `flagged` counts members in short or under-filled classes.
+
+| # | stream | kernels | occurrences | span us | kernel us | gap share | SM cov | flagged | total ms | % of kernel time | members |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | 7 | 9 | 11 | 110.2 | 84.6 | 23% | 0.53 | 3/9 | 1.212 | 4.2 | `void cub::CUB_300001_SM_800::detail::...` -> `void cub::CUB_300001_SM_800::detail::...` -> `void cub::CUB_300001_SM_800::detail::...` -> `void cub::CUB_300001_SM_800::detail::...` -> `void cub::CUB_300001_SM_800::detail::...` -> `void cub::CUB_300001_SM_800::detail::...` -> `void cub::CUB_300001_SM_800::detail::...` -> `(anonymous namespace)::fast_identify_...` -> `(anonymous namespace)::sort_tiles_by_...` |
+| 2 | 7 | 3 | 6 | 15.8 | 13.5 | 15% | 0.89 | 2/3 | 0.095 | 0.3 | `void at::native::vectorized_elementwi...` -> `void at::native::vectorized_elementwi...` -> `(anonymous namespace)::fused_densific...` |
+
+## Streams
+
+| stream | kernels | busy ms | gaps ms | gaps > 1 us | median gap us |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 402 | 28.655 | 4.366 | 396 | 1.3 |
+
+Flags: `short` median < 5 us; `under-filled` grid covers < 50% of the SMs; `tail` 1-1.5 waves at one block per SM; `skewed` mean > 2x median (waiting inside the kernel, e.g. a collective on a lagging rank or a PDL wait; use the median); `bw-poor` < 30% of peak bandwidth (bytes model).
+SM coverage and waves assume one resident block per SM; persistent kernels launch one grid per SM by design.

@@ -1,0 +1,32 @@
+{
+  "bouncingballs": {
+    "N": 28099,
+    "ref_ms": 24.5822,
+    "opt_ms": 1.444,
+    "steady_speedup": 17.02,
+    "default_off_ok": true,
+    "default_off_ms": 25.7708
+  },
+  "lego": {
+    "N": 95348,
+    "ref_ms": 30.3637,
+    "opt_ms": 2.2477,
+    "steady_speedup": 13.51,
+    "default_off_ok": true,
+    "default_off_ms": 32.4107
+  },
+  "broom2": {
+    "N": 69124,
+    "ref_ms": 57.048,
+    "opt_ms": 5.372,
+    "steady_speedup": 10.62,
+    "default_off_ok": true
+  },
+  "vrig-3dprinter": {
+    "N": 142021,
+    "ref_ms": 78.481,
+    "opt_ms": 8.615,
+    "steady_speedup": 9.11,
+    "default_off_ok": true
+  }
+}

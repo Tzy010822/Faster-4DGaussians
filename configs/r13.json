@@ -1,0 +1,27 @@
+{
+  "environment": {
+    "OPT_GPU_CAMERAS": "1",
+    "OPT_NO_SYNC_LOOP": "1",
+    "OPT_CLEAN_DEFORM": "1",
+    "OPT_FUSED_ADAM": "1",
+    "OPT_FUSED_HEXPLANE": "1",
+    "OPT_FUSED_REGULATION": "1",
+    "OPT_MEGA_ADAM": "1",
+    "OPT_DEFORM_MLP": "1",
+    "OPT_MLP_TF32": "1",
+    "OPT_FAST_RASTER": "1",
+    "OPT_FUSED_TAIL": "1",
+    "OPT_ZERO_COPY_SH": "1",
+    "OPT_FAST_RASTER_V2": "1",
+    "OPT_RASTER_FAST_EXP": "1",
+    "OPT_FAST_RASTER_V3": "1",
+    "OPT_FUSED_PIPELINE": "1",
+    "OPT_FUSED_HEXPLANE_V3": "1",
+    "OPT_CPP_AUTOGRAD": "1",
+    "OPT_FAST_RASTER_V4": "1",
+    "OPT_HEXPLANE_BWD_V4": "1",
+    "OPT_DIRECT_GRAD": "1",
+    "OPT_FAST_RASTER_V5": "1",
+    "OPT_FUSED_MLP_TC": "1"
+  }
+}

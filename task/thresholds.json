@@ -1,0 +1,5417 @@
+{
+ "gates": {
+  "bb_coarse|r0|s0|buffer/gaussians.deformation.opacity_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|buffer/gaussians.deformation.pos_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|buffer/gaussians.deformation.rotation_scaling_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|buffer/gaussians.deformation.time_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians._features_dc": {
+   "env": 9.956882059299747e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.181898533167808e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians._features_rest": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 1.8618241124062481e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians._opacity": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 8.168547674117607e-07
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians._rotation": {
+   "env": 9.202078933473423e-08,
+   "gate": 4.5340554024033704e-05,
+   "pooled_env": 1.5113518008011234e-05
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians._scaling": {
+   "env": 0.0,
+   "gate": 0.0001175232400792706,
+   "pooled_env": 3.9174413359756866e-05
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians._xyz": {
+   "env": 5.930594221578346e-09,
+   "gate": 1.3924279218808933e-05,
+   "pooled_env": 4.641426406269644e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 0.0,
+   "gate": 2.39223066965237e-05,
+   "pooled_env": 7.974102232174566e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 1.8551097192007787e-08,
+   "gate": 1.5615725417737448e-05,
+   "pooled_env": 5.205241805912482e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.aabb": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 7.703477297785871e-07,
+   "gate": 2.353872857958529e-05,
+   "pooled_env": 7.846242859861764e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 0.005520283541932994,
+   "gate": 0.016560850625798984,
+   "pooled_env": 0.005520283541932994
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 0.0,
+   "gate": 1.7099578930476007e-05,
+   "pooled_env": 5.699859643492003e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 1.196337756044585e-07,
+   "gate": 1.0345567541567308e-05,
+   "pooled_env": 3.448522513855769e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 0.0,
+   "gate": 1.5746400426869795e-05,
+   "pooled_env": 5.248800142289931e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 0.0,
+   "gate": 1.3098538797328828e-05,
+   "pooled_env": 4.3661795991096095e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 3.689885195130753e-06,
+   "gate": 2.5805041197801495e-05,
+   "pooled_env": 8.601680399267165e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 3.122898966655289e-06,
+   "gate": 1.1165560941219852e-05,
+   "pooled_env": 3.721853647073284e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 0.0,
+   "gate": 1.871626527141462e-05,
+   "pooled_env": 6.2387550904715405e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 6.621104476367045e-06,
+   "gate": 1.9863313429101137e-05,
+   "pooled_env": 6.621104476367045e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 0.0,
+   "gate": 2.6248576037783892e-05,
+   "pooled_env": 8.749525345927964e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 8.416361885521337e-08,
+   "gate": 1.0409238903540795e-05,
+   "pooled_env": 3.469746301180265e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 4.6471441994527706e-08,
+   "gate": 1e-05,
+   "pooled_env": 4.6471441994527706e-08
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 1.551918194871619e-08,
+   "gate": 1.8560432453663142e-05,
+   "pooled_env": 6.186810817887715e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 3.1238316688933645e-08
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 0.0,
+   "gate": 2.078467237084912e-05,
+   "pooled_env": 6.9282241236163735e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 5.401133335617269e-08,
+   "gate": 5.0877482624578615e-05,
+   "pooled_env": 1.6959160874859537e-05
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 2.4796886081126927e-08,
+   "gate": 7.858385497501635e-05,
+   "pooled_env": 2.6194618325005452e-05
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 1.0850984036149196e-08,
+   "gate": 5.7643151277831255e-05,
+   "pooled_env": 1.9214383759277085e-05
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 1.98285109883162e-07,
+   "gate": 0.00010701380618697537,
+   "pooled_env": 3.567126872899179e-05
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1.1752638095172502e-05,
+   "pooled_env": 3.917546031724167e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1.1067144570790273e-05,
+   "pooled_env": 3.689048190263424e-06
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.timenet.0.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.timenet.0.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.timenet.2.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|delta/main#0/gaussians.deformation.timenet.2.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians._features_dc": {
+   "env": 3.6500663049259304e-06,
+   "gate": 1.0950198914777792e-05,
+   "pooled_env": 3.6500663049259304e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians._features_rest": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 2.314857328035117e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians._opacity": {
+   "env": 4.160133281667041e-06,
+   "gate": 1.2480399845001122e-05,
+   "pooled_env": 4.160133281667041e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians._rotation": {
+   "env": 4.2091726198189286e-06,
+   "gate": 0.000208117993625895,
+   "pooled_env": 6.937266454196501e-05
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians._scaling": {
+   "env": 3.1503066692508036e-06,
+   "gate": 0.0005284394224991165,
+   "pooled_env": 0.0001761464741663722
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians._xyz": {
+   "env": 3.6159625271878735e-06,
+   "gate": 3.477022048885178e-05,
+   "pooled_env": 1.1590073496283926e-05
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 1.6991067718297575e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.6991067718297575e-07
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 2.2128826166095694e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.400205282302599e-07
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 3.0988879788899135e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.0988879788899135e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 3.140169906949754e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.140169906949754e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 1.338119128587662e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.338119128587662e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 3.1095809477522786e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.1095809477522786e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 1.200849428693592e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.200849428693592e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 1.4295812894988268e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.4295812894988268e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 3.144601360790089e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.2447958043159597e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 3.194382683484516e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.194382683484516e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 1.7338418745738003e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.7832767032923393e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 3.189181296627316e-06,
+   "gate": 1.0324869318317264e-05,
+   "pooled_env": 3.4416231061057546e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 1.5071166412471605e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.6116531590620608e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 1.8814531493256671e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.9587694417291118e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 2.779349854143588e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.779349854143588e-07
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 3.151363163946266e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.151363163946266e-07
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 1.9659987696511156e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.9659987696511156e-07
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 2.5151192453146193e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.5151192453146193e-07
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 7.404821079938948e-08,
+   "gate": 1.1534578993552631e-05,
+   "pooled_env": 3.8448596645175435e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 1.1576005622341156e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.2875197417207825e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 3.0228665590583745e-08,
+   "gate": 1.1287478778193077e-05,
+   "pooled_env": 3.7624929260643588e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 1.9148349442043914e-07,
+   "gate": 1.005162043599894e-05,
+   "pooled_env": 3.3505401453329803e-06
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 5.43407755152927e-08,
+   "gate": 4.920590776410059e-05,
+   "pooled_env": 1.6401969254700197e-05
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 9.050010513755023e-08,
+   "gate": 4.8795214840784915e-05,
+   "pooled_env": 1.6265071613594972e-05
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 4.1084299458769236e-08,
+   "gate": 4.655869351607044e-05,
+   "pooled_env": 1.5519564505356815e-05
+  },
+  "bb_coarse|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 1.1002900241531917e-07,
+   "gate": 5.002503364389375e-05,
+   "pooled_env": 1.667501121463125e-05
+  },
+  "bb_coarse|r0|s0|loss/l1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|loss/total": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|loss/tv": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._features_dc/exp_avg": {
+   "env": 3.5728819418683678e-06,
+   "gate": 1.0718645825605103e-05,
+   "pooled_env": 3.5728819418683678e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._features_dc/exp_avg_sq": {
+   "env": 7.81302050988528e-06,
+   "gate": 2.343906152965584e-05,
+   "pooled_env": 7.81302050988528e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._features_dc/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._features_rest/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 7.535479969272328e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._features_rest/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 1.863831096085813e-08
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._features_rest/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._opacity/exp_avg": {
+   "env": 4.154246764023554e-06,
+   "gate": 1.2462740292070663e-05,
+   "pooled_env": 4.154246764023554e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._opacity/exp_avg_sq": {
+   "env": 1.0829436105693078e-05,
+   "gate": 3.2488308317079236e-05,
+   "pooled_env": 1.0829436105693078e-05
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._opacity/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._rotation/exp_avg": {
+   "env": 4.138915231307948e-06,
+   "gate": 8.14786674311413e-05,
+   "pooled_env": 2.7159555810380433e-05
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._rotation/exp_avg_sq": {
+   "env": 8.363884630319916e-06,
+   "gate": 2.5091653890959748e-05,
+   "pooled_env": 8.363884630319916e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._rotation/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._scaling/exp_avg": {
+   "env": 3.2119299328575555e-06,
+   "gate": 0.00023536669267110738,
+   "pooled_env": 7.845556422370246e-05
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._scaling/exp_avg_sq": {
+   "env": 7.576852685624423e-06,
+   "gate": 2.273055805687327e-05,
+   "pooled_env": 7.576852685624423e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._scaling/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._xyz/exp_avg": {
+   "env": 3.6614010439539415e-06,
+   "gate": 1.541466070665959e-05,
+   "pooled_env": 5.1382202355531955e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._xyz/exp_avg_sq": {
+   "env": 5.817627433176968e-06,
+   "gate": 1.7452882299530902e-05,
+   "pooled_env": 5.817627433176968e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians._xyz/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+   "env": 1.6648361967194498e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.6648361967194498e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+   "env": 1.52961797560759e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.52961797560759e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+   "env": 2.245111389906947e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.245111389906947e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+   "env": 2.592081703188441e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.592081703188441e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+   "env": 2.967639581179983e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.967639581179983e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+   "env": 5.037514434214022e-06,
+   "gate": 1.5112543302642066e-05,
+   "pooled_env": 5.037514434214022e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+   "env": 3.105455403417873e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.105455403417873e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+   "env": 4.484565933230807e-06,
+   "gate": 1.3453697799692423e-05,
+   "pooled_env": 4.484565933230807e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+   "env": 1.297446897015157e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.297446897015157e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+   "env": 1.9497022188169425e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.9497022188169425e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+   "env": 3.0833136963393493e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.0833136963393493e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+   "env": 3.965943838093591e-06,
+   "gate": 1.1897831514280772e-05,
+   "pooled_env": 3.965943838093591e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+   "env": 1.1990028445912879e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.1990028445912879e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+   "env": 1.6478085455264355e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.6478085455264355e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+   "env": 1.4323313031735303e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.4323313031735303e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+   "env": 1.9967212988712067e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.9967212988712067e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+   "env": 3.148618981428754e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.148618981428754e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+   "env": 5.0133917292967945e-06,
+   "gate": 1.5040175187890384e-05,
+   "pooled_env": 5.0133917292967945e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+   "env": 3.24580658236318e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.24580658236318e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+   "env": 5.574846834404941e-06,
+   "gate": 1.6724540503214822e-05,
+   "pooled_env": 5.574846834404941e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+   "env": 1.761957015884885e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.761957015884885e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+   "env": 2.609502208544917e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.609502208544917e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+   "env": 3.1628911304457715e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.1628911304457715e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+   "env": 4.986017085483724e-06,
+   "gate": 1.4958051256451172e-05,
+   "pooled_env": 4.986017085483724e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+   "env": 1.5106179511206704e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.5106179511206704e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+   "env": 1.7756159887888439e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.7756159887888439e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+   "env": 1.8783483155851214e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.8783483155851214e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+   "env": 2.985721528859216e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.985721528859216e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+   "env": 2.813521325386519e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.813521325386519e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+   "env": 3.274632308715472e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.274632308715472e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+   "env": 3.1547284970598467e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.1547284970598467e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+   "env": 4.485297556359428e-07,
+   "gate": 1e-05,
+   "pooled_env": 4.485297556359428e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+   "env": 2.4574983661127295e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.4574983661127295e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+   "env": 4.4892696271942053e-07,
+   "gate": 1e-05,
+   "pooled_env": 4.4892696271942053e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+   "env": 2.640328559905483e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.640328559905483e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+   "env": 5.252118355014645e-07,
+   "gate": 1e-05,
+   "pooled_env": 5.252118355014645e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+   "env": 8.351371396292613e-08,
+   "gate": 1.3587094217207426e-05,
+   "pooled_env": 4.529031405735809e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+   "env": 1.1244221884090296e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.1244221884090296e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+   "env": 1.1684318009583443e-07,
+   "gate": 1.0518712303160067e-05,
+   "pooled_env": 3.5062374343866892e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+   "env": 2.235026913577046e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.235026913577046e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+   "env": 3.070676387969208e-08,
+   "gate": 1.4347568802495207e-05,
+   "pooled_env": 4.782522934165069e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+   "env": 8.625696882616932e-10,
+   "gate": 1e-05,
+   "pooled_env": 6.522885385963921e-08
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+   "env": 1.8804558193449419e-07,
+   "gate": 1.223816352402836e-05,
+   "pooled_env": 4.079387841342787e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+   "env": 3.785955263863246e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.785955263863246e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+   "env": 4.2967358450999263e-08,
+   "gate": 2.420435702904358e-05,
+   "pooled_env": 8.068119009681194e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+   "env": 1.0355725742727055e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.0355725742727055e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+   "env": 9.979471581876731e-08,
+   "gate": 2.271467275914327e-05,
+   "pooled_env": 7.571557586381089e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+   "env": 1.5310470891812534e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.5310470891812534e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+   "env": 3.6313731500595e-08,
+   "gate": 2.3147478203638658e-05,
+   "pooled_env": 7.715826067879553e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+   "env": 5.845281947652457e-08,
+   "gate": 1e-05,
+   "pooled_env": 5.845281947652457e-08
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+   "env": 1.1523883594161183e-07,
+   "gate": 2.471681904802369e-05,
+   "pooled_env": 8.238939682674564e-06
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+   "env": 2.0651653878189742e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.0651653878189742e-07
+  },
+  "bb_coarse|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|buffer/gaussians.deformation.opacity_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|buffer/gaussians.deformation.pos_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|buffer/gaussians.deformation.rotation_scaling_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|buffer/gaussians.deformation.time_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians._features_dc": {
+   "env": 1.300813380460927e-05,
+   "gate": 0.0010882114429247604,
+   "pooled_env": 0.0003627371476415868
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians._features_rest": {
+   "env": 0.0,
+   "gate": 0.0009663290771605965,
+   "pooled_env": 0.0003221096923868655
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians._opacity": {
+   "env": 1.7345472608318768e-06,
+   "gate": 0.00036824660875012103,
+   "pooled_env": 0.00012274886958337368
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians._rotation": {
+   "env": 2.1948656333905885e-05,
+   "gate": 0.0006004563387676518,
+   "pooled_env": 0.00020015211292255061
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians._scaling": {
+   "env": 3.22382463033826e-06,
+   "gate": 0.0008077322663242684,
+   "pooled_env": 0.00026924408877475613
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians._xyz": {
+   "env": 3.285217373633229e-05,
+   "gate": 0.0006020138072552543,
+   "pooled_env": 0.00020067126908508476
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 5.5627175109106626e-05,
+   "gate": 0.00016688152532731988,
+   "pooled_env": 5.5627175109106626e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 7.440667828460816e-05,
+   "gate": 0.00022322003485382446,
+   "pooled_env": 7.440667828460816e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.aabb": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 1.9023250255585678e-05,
+   "gate": 0.0006296647129071487,
+   "pooled_env": 0.00020988823763571623
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 2.173813601614934e-05,
+   "gate": 0.016560850625798984,
+   "pooled_env": 0.005520283541932994
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 2.7431079328529082e-05,
+   "gate": 0.00017666362093558789,
+   "pooled_env": 5.888787364519596e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 1.9934860547642398e-05,
+   "gate": 0.0004511593592731228,
+   "pooled_env": 0.00015038645309104092
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 4.448880392039225e-06,
+   "gate": 0.00032810647333779387,
+   "pooled_env": 0.0001093688244459313
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 7.062164840674132e-06,
+   "gate": 0.000156845552671021,
+   "pooled_env": 5.2281850890340334e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 1.0971250753004358e-05,
+   "gate": 0.0005841811910037116,
+   "pooled_env": 0.00019472706366790386
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 1.5286511018361086e-05,
+   "gate": 0.0004165439595059609,
+   "pooled_env": 0.00013884798650198697
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 5.205919774633517e-06,
+   "gate": 0.00026610010131282284,
+   "pooled_env": 8.870003377094095e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 1.7769482151817182e-05,
+   "gate": 0.0005635928399510318,
+   "pooled_env": 0.0001878642799836773
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 1.4333275756499061e-05,
+   "gate": 0.00034039237671448195,
+   "pooled_env": 0.00011346412557149398
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 2.5026629207121414e-05,
+   "gate": 0.000242610295087763,
+   "pooled_env": 8.087009836258766e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 7.747500852976894e-06,
+   "gate": 8.96026279098135e-05,
+   "pooled_env": 2.98675426366045e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 0.0010897123977768115,
+   "gate": 0.0032691371933304346,
+   "pooled_env": 0.0010897123977768115
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 2.698720445365155e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.698720445365155e-06
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 1.1910560322215517e-05,
+   "gate": 0.0001814363386313461,
+   "pooled_env": 6.047877954378203e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 4.487499496649699e-06,
+   "gate": 0.00022374147922426217,
+   "pooled_env": 7.458049307475406e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 0.0003733413913031212,
+   "gate": 0.0011200241739093638,
+   "pooled_env": 0.0003733413913031212
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 0.0,
+   "gate": 0.0004226724019100381,
+   "pooled_env": 0.00014089080063667937
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 3.294247308372425e-05,
+   "gate": 0.00027362879715471576,
+   "pooled_env": 9.120959905157191e-05
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 2.6897861500649073e-06,
+   "gate": 0.0005648087789846034,
+   "pooled_env": 0.0001882695929948678
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 5.623628447041154e-05,
+   "gate": 0.00045813846619597145,
+   "pooled_env": 0.00015271282206532382
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 8.866001297219178e-08,
+   "gate": 0.0005288292883205892,
+   "pooled_env": 0.0001762764294401964
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 8.477988465537882e-07,
+   "gate": 0.0005837393293155018,
+   "pooled_env": 0.0001945797764385006
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.timenet.0.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.timenet.0.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.timenet.2.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|delta/main#1/gaussians.deformation.timenet.2.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians._features_dc": {
+   "env": 3.100342886746292e-05,
+   "gate": 0.002720257868491052,
+   "pooled_env": 0.0009067526228303507
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians._features_rest": {
+   "env": 0.0,
+   "gate": 0.002713529974598492,
+   "pooled_env": 0.0009045099915328306
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians._opacity": {
+   "env": 1.6239945096997822e-05,
+   "gate": 0.0034142119011802254,
+   "pooled_env": 0.0011380706337267418
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians._rotation": {
+   "env": 3.5547044587038614e-05,
+   "gate": 0.0017352659067873906,
+   "pooled_env": 0.0005784219689291302
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians._scaling": {
+   "env": 1.648312998153912e-05,
+   "gate": 0.0038655602861455843,
+   "pooled_env": 0.0012885200953818615
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians._xyz": {
+   "env": 0.00020491585703780123,
+   "gate": 0.001181539956989242,
+   "pooled_env": 0.00039384665232974734
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 5.038481188257106e-06,
+   "gate": 0.00010505903658358773,
+   "pooled_env": 3.5019678861195913e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 1.1314238893021747e-05,
+   "gate": 0.00020334815721165226,
+   "pooled_env": 6.778271907055075e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 0.0006136451861595856,
+   "gate": 0.0018409355584787569,
+   "pooled_env": 0.0006136451861595856
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 1.375346915556701e-05,
+   "gate": 0.00036969995291219514,
+   "pooled_env": 0.0001232333176373984
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 0.00014825562901643434,
+   "gate": 0.000444766887049303,
+   "pooled_env": 0.00014825562901643434
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 0.00023237673790876487,
+   "gate": 0.0006971302137262946,
+   "pooled_env": 0.00023237673790876487
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 0.00017635029407384972,
+   "gate": 0.0005290508822215492,
+   "pooled_env": 0.00017635029407384972
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 0.00013516917125262892,
+   "gate": 0.00040550751375788676,
+   "pooled_env": 0.00013516917125262892
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 2.8067441453616464e-05,
+   "gate": 0.0005859930371234467,
+   "pooled_env": 0.00019533101237448225
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 2.1597712729360255e-05,
+   "gate": 0.000328670274959085,
+   "pooled_env": 0.00010955675831969501
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 1.81131454262308e-05,
+   "gate": 0.0003071797452260216,
+   "pooled_env": 0.00010239324840867386
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 2.398957816967831e-05,
+   "gate": 0.0004543962492628772,
+   "pooled_env": 0.00015146541642095906
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 2.0222892021072652e-05,
+   "gate": 0.00023440237388107094,
+   "pooled_env": 7.813412462702365e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 1.4921073775021982e-05,
+   "gate": 0.0001713660297960554,
+   "pooled_env": 5.712200993201847e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 8.819186994504562e-06,
+   "gate": 6.294422238967571e-05,
+   "pooled_env": 2.0981407463225237e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 9.932429577894555e-06,
+   "gate": 7.363039248862614e-05,
+   "pooled_env": 2.4543464162875377e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 7.683978713525453e-06,
+   "gate": 5.946744042208959e-05,
+   "pooled_env": 1.982248014069653e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 8.306376692253865e-06,
+   "gate": 6.562789563112489e-05,
+   "pooled_env": 2.187596521037496e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 1.667561297895917e-06,
+   "gate": 0.00023691507094236055,
+   "pooled_env": 7.897169031412018e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 2.8152586810704815e-06,
+   "gate": 0.0002577378839736301,
+   "pooled_env": 8.591262799121003e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 1.6308785231234329e-06,
+   "gate": 0.000245599205370925,
+   "pooled_env": 8.186640179030835e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 2.433167880899201e-06,
+   "gate": 0.0002638194630937365,
+   "pooled_env": 8.793982103124551e-05
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 7.748364482937349e-07,
+   "gate": 0.0028083695957650924,
+   "pooled_env": 0.0009361231985883641
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 1.8917464051728582e-06,
+   "gate": 0.002341427638095729,
+   "pooled_env": 0.000780475879365243
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 8.775294624109933e-07,
+   "gate": 0.0028211445970935532,
+   "pooled_env": 0.0009403815323645177
+  },
+  "bb_coarse|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 1.3861294315727504e-06,
+   "gate": 0.0026755387280074684,
+   "pooled_env": 0.0008918462426691561
+  },
+  "bb_coarse|r0|s1|loss/l1": {
+   "env": 2.0749968892338302e-07,
+   "gate": 1e-06,
+   "pooled_env": 4.102871572461088e-07
+  },
+  "bb_coarse|r0|s1|loss/total": {
+   "env": 2.074777900212727e-07,
+   "gate": 1e-06,
+   "pooled_env": 4.0514630339448456e-07
+  },
+  "bb_coarse|r0|s1|loss/tv": {
+   "env": 9.600461590193257e-07,
+   "gate": 1.9200923180386513e-06,
+   "pooled_env": 9.600461590193257e-07
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._features_dc/exp_avg": {
+   "env": 2.2087594449576478e-05,
+   "gate": 0.0014906278563595438,
+   "pooled_env": 0.0004968759521198479
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._features_dc/exp_avg_sq": {
+   "env": 8.151920116631579e-06,
+   "gate": 2.4455760349894736e-05,
+   "pooled_env": 8.151920116631579e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._features_dc/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._features_rest/exp_avg": {
+   "env": 0.0,
+   "gate": 0.00135010454876672,
+   "pooled_env": 0.0004500348495889067
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._features_rest/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 9.027298116995212e-07
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._features_rest/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._opacity/exp_avg": {
+   "env": 1.067532015127572e-05,
+   "gate": 0.0018073294182768024,
+   "pooled_env": 0.0006024431394256008
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._opacity/exp_avg_sq": {
+   "env": 1.3038399656763126e-05,
+   "gate": 3.9115198970289376e-05,
+   "pooled_env": 1.3038399656763126e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._opacity/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._rotation/exp_avg": {
+   "env": 2.6379511610090697e-05,
+   "gate": 0.0006383660687747103,
+   "pooled_env": 0.00021278868959157012
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._rotation/exp_avg_sq": {
+   "env": 2.0612237028809535e-05,
+   "gate": 6.18367110864286e-05,
+   "pooled_env": 2.0612237028809535e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._rotation/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._scaling/exp_avg": {
+   "env": 1.1027753905180044e-05,
+   "gate": 0.0018161202404312746,
+   "pooled_env": 0.0006053734134770915
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._scaling/exp_avg_sq": {
+   "env": 1.6460426529004575e-05,
+   "gate": 4.9381279587013724e-05,
+   "pooled_env": 1.6460426529004575e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._scaling/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._xyz/exp_avg": {
+   "env": 0.00014878119255198278,
+   "gate": 0.000532718137817653,
+   "pooled_env": 0.00017757271260588432
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._xyz/exp_avg_sq": {
+   "env": 0.00011306333325597319,
+   "gate": 0.00033918999976791954,
+   "pooled_env": 0.00011306333325597319
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians._xyz/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+   "env": 2.640074535254694e-06,
+   "gate": 1.3373457407926206e-05,
+   "pooled_env": 4.457819135975402e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+   "env": 1.821359978937224e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.821359978937224e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+   "env": 6.098347507777898e-06,
+   "gate": 4.652281958340027e-05,
+   "pooled_env": 1.550760652780009e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+   "env": 4.64618921600623e-06,
+   "gate": 1.393856764801869e-05,
+   "pooled_env": 4.64618921600623e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+   "env": 0.00042991740702122167,
+   "gate": 0.0012897522210636651,
+   "pooled_env": 0.00042991740702122167
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+   "env": 0.0007525168017296848,
+   "gate": 0.0022575504051890543,
+   "pooled_env": 0.0007525168017296848
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+   "env": 1.0158422794702973e-05,
+   "gate": 6.479221890993804e-05,
+   "pooled_env": 2.159740630331268e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+   "env": 7.3073159030579736e-06,
+   "gate": 2.192194770917392e-05,
+   "pooled_env": 7.3073159030579736e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+   "env": 9.265063776020847e-05,
+   "gate": 0.0002779519132806254,
+   "pooled_env": 9.265063776020847e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+   "env": 2.304511448436336e-05,
+   "gate": 6.913534345309007e-05,
+   "pooled_env": 2.304511448436336e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+   "env": 0.0001644640776514579,
+   "gate": 0.0004933922329543737,
+   "pooled_env": 0.0001644640776514579
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+   "env": 0.00011488361117078724,
+   "gate": 0.0003446508335123617,
+   "pooled_env": 0.00011488361117078724
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+   "env": 9.830705394357903e-05,
+   "gate": 0.0002949211618307371,
+   "pooled_env": 9.830705394357903e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+   "env": 1.2829931575594812e-05,
+   "gate": 3.848979472678444e-05,
+   "pooled_env": 1.2829931575594812e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+   "env": 9.067784130449815e-05,
+   "gate": 0.0002720335239134945,
+   "pooled_env": 9.067784130449815e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+   "env": 5.89339718904053e-05,
+   "gate": 0.0001768019156712159,
+   "pooled_env": 5.89339718904053e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+   "env": 1.9109461383092674e-05,
+   "gate": 0.0001923259732672143,
+   "pooled_env": 6.41086577557381e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+   "env": 1.3531772454040824e-05,
+   "gate": 4.059531736212247e-05,
+   "pooled_env": 1.3531772454040824e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+   "env": 1.5277218285979908e-05,
+   "gate": 0.00012296384182810117,
+   "pooled_env": 4.098794727603372e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+   "env": 1.0292553969251213e-05,
+   "gate": 3.087766190775364e-05,
+   "pooled_env": 1.0292553969251213e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+   "env": 1.0919973762272178e-05,
+   "gate": 0.00010175672910310655,
+   "pooled_env": 3.391890970103552e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+   "env": 7.920652293725548e-06,
+   "gate": 2.3761956881176642e-05,
+   "pooled_env": 7.920652293725548e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+   "env": 1.643799450244907e-05,
+   "gate": 0.00014652305112844397,
+   "pooled_env": 4.884101704281466e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+   "env": 1.0794608175533628e-05,
+   "gate": 3.2383824526600884e-05,
+   "pooled_env": 1.0794608175533628e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+   "env": 1.0725772973844017e-05,
+   "gate": 9.633480711431809e-05,
+   "pooled_env": 3.211160237143936e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+   "env": 2.8889570064576425e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.8889570064576425e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+   "env": 9.372818993528192e-06,
+   "gate": 7.574950763920905e-05,
+   "pooled_env": 2.5249835879736353e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+   "env": 5.3794575296376594e-06,
+   "gate": 1.6138372588912977e-05,
+   "pooled_env": 5.3794575296376594e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+   "env": 5.965230276403791e-06,
+   "gate": 1.7895690829211372e-05,
+   "pooled_env": 5.965230276403791e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+   "env": 7.298034296723439e-06,
+   "gate": 2.189410289017032e-05,
+   "pooled_env": 7.298034296723439e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+   "env": 6.783713118133774e-06,
+   "gate": 2.0351139354401322e-05,
+   "pooled_env": 6.783713118133774e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+   "env": 7.295324424108072e-06,
+   "gate": 2.1885973272324216e-05,
+   "pooled_env": 7.295324424108072e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+   "env": 4.8644171379327164e-06,
+   "gate": 1.459325141379815e-05,
+   "pooled_env": 4.8644171379327164e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+   "env": 3.861743855678286e-06,
+   "gate": 1.158523156703486e-05,
+   "pooled_env": 3.861743855678286e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+   "env": 5.3845271900322555e-06,
+   "gate": 1.6153581570096767e-05,
+   "pooled_env": 5.3845271900322555e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+   "env": 4.3208701926698894e-06,
+   "gate": 1.2962610578009668e-05,
+   "pooled_env": 4.3208701926698894e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+   "env": 1.5697769044872193e-06,
+   "gate": 0.00026957171602145304,
+   "pooled_env": 8.985723867381768e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+   "env": 9.555276438346159e-07,
+   "gate": 1e-05,
+   "pooled_env": 9.555276438346159e-07
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+   "env": 2.6019867499072578e-06,
+   "gate": 0.00018614932236471176,
+   "pooled_env": 6.204977412157059e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+   "env": 1.6018372013778515e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.6018372013778515e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+   "env": 1.5787112600955504e-06,
+   "gate": 0.0002883321732335333,
+   "pooled_env": 9.611072441117776e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+   "env": 1.0341166600135308e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.0341166600135308e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+   "env": 2.353541679888963e-06,
+   "gate": 0.00026994955874704506,
+   "pooled_env": 8.998318624901503e-05
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+   "env": 1.233980211226314e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.233980211226314e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+   "env": 4.3823874056335703e-07,
+   "gate": 0.0005534454255369819,
+   "pooled_env": 0.0001844818085123273
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+   "env": 7.507172365673785e-07,
+   "gate": 1e-05,
+   "pooled_env": 7.507172365673785e-07
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+   "env": 1.0881946100078352e-06,
+   "gate": 0.000593291565391583,
+   "pooled_env": 0.00019776385513052766
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+   "env": 1.4573109990035222e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.4573109990035222e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+   "env": 4.875503377102425e-07,
+   "gate": 0.0005796458544143437,
+   "pooled_env": 0.0001932152848047812
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+   "env": 8.187582088044733e-07,
+   "gate": 1e-05,
+   "pooled_env": 8.187582088044733e-07
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+   "env": 7.852930051651139e-07,
+   "gate": 0.000607909557313424,
+   "pooled_env": 0.00020263651910447467
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+   "env": 1.0553113243233217e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.0553113243233217e-06
+  },
+  "bb_coarse|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|buffer/gaussians.deformation.opacity_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|buffer/gaussians.deformation.pos_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|buffer/gaussians.deformation.rotation_scaling_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|buffer/gaussians.deformation.time_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians._features_dc": {
+   "env": 2.181898533167808e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.181898533167808e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians._features_rest": {
+   "env": 1.8618241124062481e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.8618241124062481e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians._opacity": {
+   "env": 8.168547674117607e-07,
+   "gate": 1e-05,
+   "pooled_env": 8.168547674117607e-07
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians._rotation": {
+   "env": 8.430051509993213e-06,
+   "gate": 4.5340554024033704e-05,
+   "pooled_env": 1.5113518008011234e-05
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians._scaling": {
+   "env": 1.194946132663857e-05,
+   "gate": 0.0001175232400792706,
+   "pooled_env": 3.9174413359756866e-05
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians._xyz": {
+   "env": 3.700306440069467e-06,
+   "gate": 1.3924279218808933e-05,
+   "pooled_env": 4.641426406269644e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 0.0,
+   "gate": 2.39223066965237e-05,
+   "pooled_env": 7.974102232174566e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 3.408619378531556e-06,
+   "gate": 1.5615725417737448e-05,
+   "pooled_env": 5.205241805912482e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.aabb": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 3.234292357846484e-06,
+   "gate": 2.353872857958529e-05,
+   "pooled_env": 7.846242859861764e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 2.2433914642799367e-06,
+   "gate": 0.016560850625798984,
+   "pooled_env": 0.005520283541932994
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 2.2101539205733026e-06,
+   "gate": 1.7099578930476007e-05,
+   "pooled_env": 5.699859643492003e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 2.3185315754140244e-06,
+   "gate": 1.0345567541567308e-05,
+   "pooled_env": 3.448522513855769e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 3.057611475300296e-06,
+   "gate": 1.5746400426869795e-05,
+   "pooled_env": 5.248800142289931e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 2.7734896926875202e-06,
+   "gate": 1.3098538797328828e-05,
+   "pooled_env": 4.3661795991096095e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 3.434696552534252e-06,
+   "gate": 2.5805041197801495e-05,
+   "pooled_env": 8.601680399267165e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 2.1839914797109163e-06,
+   "gate": 1.1165560941219852e-05,
+   "pooled_env": 3.721853647073284e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 1.9807877062741416e-06,
+   "gate": 1.871626527141462e-05,
+   "pooled_env": 6.2387550904715405e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 2.2987628031074662e-06,
+   "gate": 1.9863313429101137e-05,
+   "pooled_env": 6.621104476367045e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 2.5935815158310727e-06,
+   "gate": 2.6248576037783892e-05,
+   "pooled_env": 8.749525345927964e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 1.7693541647142706e-06,
+   "gate": 1.0409238903540795e-05,
+   "pooled_env": 3.469746301180265e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 4.6471441994527706e-08
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 5.034023233633992e-06,
+   "gate": 1.8560432453663142e-05,
+   "pooled_env": 6.186810817887715e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 3.1238316688933645e-08
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 6.9282241236163735e-06,
+   "gate": 2.078467237084912e-05,
+   "pooled_env": 6.9282241236163735e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 1.4216622856634215e-05,
+   "gate": 5.0877482624578615e-05,
+   "pooled_env": 1.6959160874859537e-05
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 2.6194618325005452e-05,
+   "gate": 7.858385497501635e-05,
+   "pooled_env": 2.6194618325005452e-05
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 0.0,
+   "gate": 5.7643151277831255e-05,
+   "pooled_env": 1.9214383759277085e-05
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 8.366209754539129e-06,
+   "gate": 0.00010701380618697537,
+   "pooled_env": 3.567126872899179e-05
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1.1752638095172502e-05,
+   "pooled_env": 3.917546031724167e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1.1067144570790273e-05,
+   "pooled_env": 3.689048190263424e-06
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.0.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.0.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.2.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.2.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians._features_dc": {
+   "env": 2.316215406354578e-06,
+   "gate": 1.0950198914777792e-05,
+   "pooled_env": 3.6500663049259304e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians._features_rest": {
+   "env": 2.314857328035117e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.314857328035117e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians._opacity": {
+   "env": 9.049177560689915e-07,
+   "gate": 1.2480399845001122e-05,
+   "pooled_env": 4.160133281667041e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians._rotation": {
+   "env": 1.9862611695318168e-05,
+   "gate": 0.000208117993625895,
+   "pooled_env": 6.937266454196501e-05
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians._scaling": {
+   "env": 8.425021500608077e-06,
+   "gate": 0.0005284394224991165,
+   "pooled_env": 0.0001761464741663722
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians._xyz": {
+   "env": 2.558671392731143e-06,
+   "gate": 3.477022048885178e-05,
+   "pooled_env": 1.1590073496283926e-05
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 1.1352917557935576e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.6991067718297575e-07
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 1.5106900033607558e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.400205282302599e-07
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 6.077453472141566e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.0988879788899135e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 4.6386686215445056e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.140169906949754e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 5.123913560660778e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.338119128587662e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 5.269234869342598e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.1095809477522786e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 6.464624735406105e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.200849428693592e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 5.358299945318891e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.4295812894988268e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 1.0751655288286144e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.2447958043159597e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 6.855530815192166e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.194382683484516e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 7.379826780734018e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.7832767032923393e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 9.759976509682592e-07,
+   "gate": 1.0324869318317264e-05,
+   "pooled_env": 3.4416231061057546e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 8.515194725264732e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.6116531590620608e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 6.172383329460648e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.9587694417291118e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 4.0825502393429484e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.779349854143588e-07
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 8.606068387608036e-08,
+   "gate": 1e-05,
+   "pooled_env": 3.151363163946266e-07
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 9.09556404850457e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.9659987696511156e-07
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 5.790624475179005e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.5151192453146193e-07
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 1.3759477359610424e-06,
+   "gate": 1.1534578993552631e-05,
+   "pooled_env": 3.8448596645175435e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 1.0404527493055934e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.2875197417207825e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 1.258195134962702e-06,
+   "gate": 1.1287478778193077e-05,
+   "pooled_env": 3.7624929260643588e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 1.0406373140414158e-06,
+   "gate": 1.005162043599894e-05,
+   "pooled_env": 3.3505401453329803e-06
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 3.323864051279361e-07,
+   "gate": 4.920590776410059e-05,
+   "pooled_env": 1.6401969254700197e-05
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 3.383651170008633e-07,
+   "gate": 4.8795214840784915e-05,
+   "pooled_env": 1.6265071613594972e-05
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 2.5898333492807937e-07,
+   "gate": 4.655869351607044e-05,
+   "pooled_env": 1.5519564505356815e-05
+  },
+  "bb_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 2.7102785759837755e-07,
+   "gate": 5.002503364389375e-05,
+   "pooled_env": 1.667501121463125e-05
+  },
+  "bb_fine|r0|s0|loss/l1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|loss/total": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|loss/tv": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._features_dc/exp_avg": {
+   "env": 8.754903856202761e-07,
+   "gate": 1.0718645825605103e-05,
+   "pooled_env": 3.5728819418683678e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._features_dc/exp_avg_sq": {
+   "env": 7.647424052346702e-09,
+   "gate": 2.343906152965584e-05,
+   "pooled_env": 7.81302050988528e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._features_dc/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._features_rest/exp_avg": {
+   "env": 7.535479969272328e-07,
+   "gate": 1e-05,
+   "pooled_env": 7.535479969272328e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._features_rest/exp_avg_sq": {
+   "env": 1.863831096085813e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.863831096085813e-08
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._features_rest/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._opacity/exp_avg": {
+   "env": 5.242239008956153e-07,
+   "gate": 1.2462740292070663e-05,
+   "pooled_env": 4.154246764023554e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._opacity/exp_avg_sq": {
+   "env": 1.1200411341301823e-08,
+   "gate": 3.2488308317079236e-05,
+   "pooled_env": 1.0829436105693078e-05
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._opacity/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._rotation/exp_avg": {
+   "env": 1.06896986950394e-05,
+   "gate": 8.14786674311413e-05,
+   "pooled_env": 2.7159555810380433e-05
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._rotation/exp_avg_sq": {
+   "env": 4.713451011754028e-08,
+   "gate": 2.5091653890959748e-05,
+   "pooled_env": 8.363884630319916e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._rotation/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._scaling/exp_avg": {
+   "env": 4.30084141449452e-06,
+   "gate": 0.00023536669267110738,
+   "pooled_env": 7.845556422370246e-05
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._scaling/exp_avg_sq": {
+   "env": 1.5392676256896226e-08,
+   "gate": 2.273055805687327e-05,
+   "pooled_env": 7.576852685624423e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._scaling/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._xyz/exp_avg": {
+   "env": 1.0201436472402207e-06,
+   "gate": 1.541466070665959e-05,
+   "pooled_env": 5.1382202355531955e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._xyz/exp_avg_sq": {
+   "env": 5.1321142942244555e-09,
+   "gate": 1.7452882299530902e-05,
+   "pooled_env": 5.817627433176968e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians._xyz/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+   "env": 1.1918564804777908e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.6648361967194498e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 1.52961797560759e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+   "env": 9.89004903139358e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.245111389906947e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+   "env": 1.7123129736617797e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.592081703188441e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+   "env": 2.2818521150413357e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.967639581179983e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+   "env": 9.126099282123249e-10,
+   "gate": 1.5112543302642066e-05,
+   "pooled_env": 5.037514434214022e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+   "env": 2.0296832557205488e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.105455403417873e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+   "env": 2.132856335867354e-09,
+   "gate": 1.3453697799692423e-05,
+   "pooled_env": 4.484565933230807e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+   "env": 2.3183775849812659e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.297446897015157e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+   "env": 8.052633826370415e-09,
+   "gate": 1e-05,
+   "pooled_env": 1.9497022188169425e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+   "env": 1.7966834793966387e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.0833136963393493e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+   "env": 2.2479410995663253e-09,
+   "gate": 1.1897831514280772e-05,
+   "pooled_env": 3.965943838093591e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+   "env": 2.427811389762623e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.1990028445912879e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+   "env": 7.887209748098866e-09,
+   "gate": 1e-05,
+   "pooled_env": 1.6478085455264355e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+   "env": 1.9944390647410745e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.4323313031735303e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+   "env": 6.034029127059623e-09,
+   "gate": 1e-05,
+   "pooled_env": 1.9967212988712067e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+   "env": 4.532900207799521e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.148618981428754e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+   "env": 2.8338448543938094e-09,
+   "gate": 1.5040175187890384e-05,
+   "pooled_env": 5.0133917292967945e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+   "env": 3.764912603641644e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.24580658236318e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+   "env": 2.691129360380298e-09,
+   "gate": 1.6724540503214822e-05,
+   "pooled_env": 5.574846834404941e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+   "env": 3.5959318519210185e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.761957015884885e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+   "env": 5.5675488997197635e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.609502208544917e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+   "env": 4.005293556398441e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.1628911304457715e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+   "env": 9.627058701696004e-10,
+   "gate": 1.4958051256451172e-05,
+   "pooled_env": 4.986017085483724e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+   "env": 3.75214248696385e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.5106179511206704e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+   "env": 3.717139722395849e-09,
+   "gate": 1e-05,
+   "pooled_env": 1.7756159887888439e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+   "env": 2.700880072544114e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.8783483155851214e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+   "env": 1.680403278270819e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.985721528859216e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+   "env": 4.5220716297773004e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.813521325386519e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 3.274632308715472e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+   "env": 8.134419075288687e-08,
+   "gate": 1e-05,
+   "pooled_env": 3.1547284970598467e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+   "env": 1.4110811290167775e-08,
+   "gate": 1e-05,
+   "pooled_env": 4.485297556359428e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+   "env": 1.0119125239334033e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.4574983661127295e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 4.4892696271942053e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+   "env": 5.6041852700564035e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.640328559905483e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 5.252118355014645e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+   "env": 3.2459258315596536e-06,
+   "gate": 1.3587094217207426e-05,
+   "pooled_env": 4.529031405735809e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+   "env": 1.5387705685123933e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.1244221884090296e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+   "env": 2.0723781237080456e-06,
+   "gate": 1.0518712303160067e-05,
+   "pooled_env": 3.5062374343866892e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+   "env": 3.143250832182983e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.235026913577046e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+   "env": 3.1451319797300554e-06,
+   "gate": 1.4347568802495207e-05,
+   "pooled_env": 4.782522934165069e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 6.522885385963921e-08
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+   "env": 2.6697793975346133e-06,
+   "gate": 1.223816352402836e-05,
+   "pooled_env": 4.079387841342787e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+   "env": 2.177026072196694e-09,
+   "gate": 1e-05,
+   "pooled_env": 3.785955263863246e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+   "env": 8.010962917792538e-07,
+   "gate": 2.420435702904358e-05,
+   "pooled_env": 8.068119009681194e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 1.0355725742727055e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+   "env": 3.986239535579e-07,
+   "gate": 2.271467275914327e-05,
+   "pooled_env": 7.571557586381089e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+   "env": 1.1034785114927977e-09,
+   "gate": 1e-05,
+   "pooled_env": 1.5310470891812534e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+   "env": 7.714188377375504e-07,
+   "gate": 2.3147478203638658e-05,
+   "pooled_env": 7.715826067879553e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 5.845281947652457e-08
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+   "env": 4.059600791977532e-07,
+   "gate": 2.471681904802369e-05,
+   "pooled_env": 8.238939682674564e-06
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+   "env": 6.917519782892752e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.0651653878189742e-07
+  },
+  "bb_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|buffer/gaussians.deformation.opacity_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|buffer/gaussians.deformation.pos_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|buffer/gaussians.deformation.rotation_scaling_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|buffer/gaussians.deformation.time_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians._features_dc": {
+   "env": 6.5269840764444735e-06,
+   "gate": 0.0010882114429247604,
+   "pooled_env": 0.0003627371476415868
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians._features_rest": {
+   "env": 8.171917387704665e-06,
+   "gate": 0.0009663290771605965,
+   "pooled_env": 0.0003221096923868655
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians._opacity": {
+   "env": 4.771208134150768e-06,
+   "gate": 0.00036824660875012103,
+   "pooled_env": 0.00012274886958337368
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians._rotation": {
+   "env": 3.540424601036269e-05,
+   "gate": 0.0006004563387676518,
+   "pooled_env": 0.00020015211292255061
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians._scaling": {
+   "env": 4.856722466184852e-05,
+   "gate": 0.0008077322663242684,
+   "pooled_env": 0.00026924408877475613
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians._xyz": {
+   "env": 1.8111458822139428e-05,
+   "gate": 0.0006020138072552543,
+   "pooled_env": 0.00020067126908508476
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 3.548737818944466e-06,
+   "gate": 0.00016688152532731988,
+   "pooled_env": 5.5627175109106626e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 1.4995510716120508e-05,
+   "gate": 0.00022322003485382446,
+   "pooled_env": 7.440667828460816e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.aabb": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 6.701976900451758e-05,
+   "gate": 0.0006296647129071487,
+   "pooled_env": 0.00020988823763571623
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 2.0743684045885573e-05,
+   "gate": 0.016560850625798984,
+   "pooled_env": 0.005520283541932994
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 7.600452432560684e-06,
+   "gate": 0.00017666362093558789,
+   "pooled_env": 5.888787364519596e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 2.5941945224532073e-05,
+   "gate": 0.0004511593592731228,
+   "pooled_env": 0.00015038645309104092
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 8.94189271408792e-06,
+   "gate": 0.00032810647333779387,
+   "pooled_env": 0.0001093688244459313
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 1.1099428797043693e-05,
+   "gate": 0.000156845552671021,
+   "pooled_env": 5.2281850890340334e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 6.461526004868833e-05,
+   "gate": 0.0005841811910037116,
+   "pooled_env": 0.00019472706366790386
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 3.284740648843955e-05,
+   "gate": 0.0004165439595059609,
+   "pooled_env": 0.00013884798650198697
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 1.1594874200963338e-05,
+   "gate": 0.00026610010131282284,
+   "pooled_env": 8.870003377094095e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 2.9852814465695687e-05,
+   "gate": 0.0005635928399510318,
+   "pooled_env": 0.0001878642799836773
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 1.0348619446386305e-05,
+   "gate": 0.00034039237671448195,
+   "pooled_env": 0.00011346412557149398
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 1.229466636943953e-05,
+   "gate": 0.000242610295087763,
+   "pooled_env": 8.087009836258766e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 1.2786926748560346e-06,
+   "gate": 8.96026279098135e-05,
+   "pooled_env": 2.98675426366045e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 1.5939950972013865e-05,
+   "gate": 0.0032691371933304346,
+   "pooled_env": 0.0010897123977768115
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 2.698720445365155e-06
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 2.066951387108405e-05,
+   "gate": 0.0001814363386313461,
+   "pooled_env": 6.047877954378203e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 1.697952424983175e-05,
+   "gate": 0.00022374147922426217,
+   "pooled_env": 7.458049307475406e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 2.959853599045183e-05,
+   "gate": 0.0011200241739093638,
+   "pooled_env": 0.0003733413913031212
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 0.0,
+   "gate": 0.0004226724019100381,
+   "pooled_env": 0.00014089080063667937
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 1.2409141335181115e-05,
+   "gate": 0.00027362879715471576,
+   "pooled_env": 9.120959905157191e-05
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 3.0806904919675295e-05,
+   "gate": 0.0005648087789846034,
+   "pooled_env": 0.0001882695929948678
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 2.420398869273666e-05,
+   "gate": 0.00045813846619597145,
+   "pooled_env": 0.00015271282206532382
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 0.0,
+   "gate": 0.0005288292883205892,
+   "pooled_env": 0.0001762764294401964
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 2.4572062262074932e-05,
+   "gate": 0.0005837393293155018,
+   "pooled_env": 0.0001945797764385006
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.0.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.0.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.2.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.2.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians._features_dc": {
+   "env": 1.4776855077212551e-05,
+   "gate": 0.002720257868491052,
+   "pooled_env": 0.0009067526228303507
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians._features_rest": {
+   "env": 1.4596595411704162e-05,
+   "gate": 0.002713529974598492,
+   "pooled_env": 0.0009045099915328306
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians._opacity": {
+   "env": 3.604754834621719e-05,
+   "gate": 0.0034142119011802254,
+   "pooled_env": 0.0011380706337267418
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians._rotation": {
+   "env": 6.746710609974957e-05,
+   "gate": 0.0017352659067873906,
+   "pooled_env": 0.0005784219689291302
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians._scaling": {
+   "env": 3.623810986148151e-05,
+   "gate": 0.0038655602861455843,
+   "pooled_env": 0.0012885200953818615
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians._xyz": {
+   "env": 2.135382295779105e-05,
+   "gate": 0.001181539956989242,
+   "pooled_env": 0.00039384665232974734
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 2.0249817846950635e-06,
+   "gate": 0.00010505903658358773,
+   "pooled_env": 3.5019678861195913e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 3.6121435062174475e-06,
+   "gate": 0.00020334815721165226,
+   "pooled_env": 6.778271907055075e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 6.38969876774575e-06,
+   "gate": 0.0018409355584787569,
+   "pooled_env": 0.0006136451861595856
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 6.249143164072877e-06,
+   "gate": 0.00036969995291219514,
+   "pooled_env": 0.0001232333176373984
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 6.354461608216681e-06,
+   "gate": 0.000444766887049303,
+   "pooled_env": 0.00014825562901643434
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 1.1718715971040932e-05,
+   "gate": 0.0006971302137262946,
+   "pooled_env": 0.00023237673790876487
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 4.887368331635617e-06,
+   "gate": 0.0005290508822215492,
+   "pooled_env": 0.00017635029407384972
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 5.444106770142587e-06,
+   "gate": 0.00040550751375788676,
+   "pooled_env": 0.00013516917125262892
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 1.3018987701644393e-05,
+   "gate": 0.0005859930371234467,
+   "pooled_env": 0.00019533101237448225
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 1.5823920878992707e-05,
+   "gate": 0.000328670274959085,
+   "pooled_env": 0.00010955675831969501
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 8.998497382303403e-06,
+   "gate": 0.0003071797452260216,
+   "pooled_env": 0.00010239324840867386
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 1.2648778355903666e-05,
+   "gate": 0.0004543962492628772,
+   "pooled_env": 0.00015146541642095906
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 8.710616162444902e-06,
+   "gate": 0.00023440237388107094,
+   "pooled_env": 7.813412462702365e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 6.452178493867553e-06,
+   "gate": 0.0001713660297960554,
+   "pooled_env": 5.712200993201847e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 9.447585327201861e-07,
+   "gate": 6.294422238967571e-05,
+   "pooled_env": 2.0981407463225237e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 1.7510779532053867e-06,
+   "gate": 7.363039248862614e-05,
+   "pooled_env": 2.4543464162875377e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 4.623481481992783e-07,
+   "gate": 5.946744042208959e-05,
+   "pooled_env": 1.982248014069653e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 7.461482763071359e-07,
+   "gate": 6.562789563112489e-05,
+   "pooled_env": 2.187596521037496e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 5.565293896963344e-06,
+   "gate": 0.00023691507094236055,
+   "pooled_env": 7.897169031412018e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 7.706656232650611e-06,
+   "gate": 0.0002577378839736301,
+   "pooled_env": 8.591262799121003e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 5.671423646716831e-06,
+   "gate": 0.000245599205370925,
+   "pooled_env": 8.186640179030835e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 6.546918803027996e-06,
+   "gate": 0.0002638194630937365,
+   "pooled_env": 8.793982103124551e-05
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 5.450905822616545e-06,
+   "gate": 0.0028083695957650924,
+   "pooled_env": 0.0009361231985883641
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 9.556128581878316e-06,
+   "gate": 0.002341427638095729,
+   "pooled_env": 0.000780475879365243
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 5.4741361229494166e-06,
+   "gate": 0.0028211445970935532,
+   "pooled_env": 0.0009403815323645177
+  },
+  "bb_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 8.630592008003887e-06,
+   "gate": 0.0026755387280074684,
+   "pooled_env": 0.0008918462426691561
+  },
+  "bb_fine|r0|s1|loss/l1": {
+   "env": 7.475033202228725e-08,
+   "gate": 1e-06,
+   "pooled_env": 4.102871572461088e-07
+  },
+  "bb_fine|r0|s1|loss/total": {
+   "env": 7.243620561480555e-08,
+   "gate": 1e-06,
+   "pooled_env": 4.0514630339448456e-07
+  },
+  "bb_fine|r0|s1|loss/tv": {
+   "env": 0.0,
+   "gate": 1.9200923180386513e-06,
+   "pooled_env": 9.600461590193257e-07
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._features_dc/exp_avg": {
+   "env": 8.57584560455742e-06,
+   "gate": 0.0014906278563595438,
+   "pooled_env": 0.0004968759521198479
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._features_dc/exp_avg_sq": {
+   "env": 4.965771724022721e-08,
+   "gate": 2.4455760349894736e-05,
+   "pooled_env": 8.151920116631579e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._features_dc/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._features_rest/exp_avg": {
+   "env": 8.072316014028583e-06,
+   "gate": 0.00135010454876672,
+   "pooled_env": 0.0004500348495889067
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._features_rest/exp_avg_sq": {
+   "env": 5.8648253536163274e-08,
+   "gate": 1e-05,
+   "pooled_env": 9.027298116995212e-07
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._features_rest/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._opacity/exp_avg": {
+   "env": 1.614061259969877e-05,
+   "gate": 0.0018073294182768024,
+   "pooled_env": 0.0006024431394256008
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._opacity/exp_avg_sq": {
+   "env": 4.4532412125042e-08,
+   "gate": 3.9115198970289376e-05,
+   "pooled_env": 1.3038399656763126e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._opacity/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._rotation/exp_avg": {
+   "env": 3.3730512121759764e-05,
+   "gate": 0.0006383660687747103,
+   "pooled_env": 0.00021278868959157012
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._rotation/exp_avg_sq": {
+   "env": 1.1826444736246555e-07,
+   "gate": 6.18367110864286e-05,
+   "pooled_env": 2.0612237028809535e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._rotation/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._scaling/exp_avg": {
+   "env": 1.7051713603898293e-05,
+   "gate": 0.0018161202404312746,
+   "pooled_env": 0.0006053734134770915
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._scaling/exp_avg_sq": {
+   "env": 8.649291956126092e-08,
+   "gate": 4.9381279587013724e-05,
+   "pooled_env": 1.6460426529004575e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._scaling/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._xyz/exp_avg": {
+   "env": 8.360057857469012e-06,
+   "gate": 0.000532718137817653,
+   "pooled_env": 0.00017757271260588432
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._xyz/exp_avg_sq": {
+   "env": 8.294217982597195e-08,
+   "gate": 0.00033918999976791954,
+   "pooled_env": 0.00011306333325597319
+  },
+  "bb_fine|r0|s1|optim/main/gaussians._xyz/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+   "env": 6.943751295778794e-07,
+   "gate": 1.3373457407926206e-05,
+   "pooled_env": 4.457819135975402e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+   "env": 6.816681255865235e-11,
+   "gate": 1e-05,
+   "pooled_env": 1.821359978937224e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+   "env": 1.5502683285893044e-06,
+   "gate": 4.652281958340027e-05,
+   "pooled_env": 1.550760652780009e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+   "env": 7.466777472957166e-09,
+   "gate": 1.393856764801869e-05,
+   "pooled_env": 4.64618921600623e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+   "env": 2.9315152862184595e-06,
+   "gate": 0.0012897522210636651,
+   "pooled_env": 0.00042991740702122167
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+   "env": 6.257944808412186e-09,
+   "gate": 0.0022575504051890543,
+   "pooled_env": 0.0007525168017296848
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+   "env": 2.4071764545126963e-06,
+   "gate": 6.479221890993804e-05,
+   "pooled_env": 2.159740630331268e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+   "env": 3.1498272584497095e-09,
+   "gate": 2.192194770917392e-05,
+   "pooled_env": 7.3073159030579736e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+   "env": 2.71426705270005e-06,
+   "gate": 0.0002779519132806254,
+   "pooled_env": 9.265063776020847e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+   "env": 2.20704220075807e-08,
+   "gate": 6.913534345309007e-05,
+   "pooled_env": 2.304511448436336e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+   "env": 5.237786481020565e-06,
+   "gate": 0.0004933922329543737,
+   "pooled_env": 0.0001644640776514579
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+   "env": 4.804982705070305e-09,
+   "gate": 0.0003446508335123617,
+   "pooled_env": 0.00011488361117078724
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+   "env": 2.1801903911279522e-06,
+   "gate": 0.0002949211618307371,
+   "pooled_env": 9.830705394357903e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+   "env": 1.729799183099319e-08,
+   "gate": 3.848979472678444e-05,
+   "pooled_env": 1.2829931575594812e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+   "env": 1.8111763520482026e-06,
+   "gate": 0.0002720335239134945,
+   "pooled_env": 9.067784130449815e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+   "env": 1.1823934734092136e-08,
+   "gate": 0.0001768019156712159,
+   "pooled_env": 5.89339718904053e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+   "env": 5.480839648037464e-06,
+   "gate": 0.0001923259732672143,
+   "pooled_env": 6.41086577557381e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+   "env": 1.096939395845033e-08,
+   "gate": 4.059531736212247e-05,
+   "pooled_env": 1.3531772454040824e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+   "env": 6.2562697251632985e-06,
+   "gate": 0.00012296384182810117,
+   "pooled_env": 4.098794727603372e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+   "env": 5.6998986523448806e-09,
+   "gate": 3.087766190775364e-05,
+   "pooled_env": 1.0292553969251213e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+   "env": 3.672228823427518e-06,
+   "gate": 0.00010175672910310655,
+   "pooled_env": 3.391890970103552e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+   "env": 2.696871985454875e-08,
+   "gate": 2.3761956881176642e-05,
+   "pooled_env": 7.920652293725548e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+   "env": 5.614828489340999e-06,
+   "gate": 0.00014652305112844397,
+   "pooled_env": 4.884101704281466e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+   "env": 6.22866177457165e-09,
+   "gate": 3.2383824526600884e-05,
+   "pooled_env": 1.0794608175533628e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+   "env": 3.6036374358671814e-06,
+   "gate": 9.633480711431809e-05,
+   "pooled_env": 3.211160237143936e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+   "env": 1.8262587407698087e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.8889570064576425e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+   "env": 2.356150502245936e-06,
+   "gate": 7.574950763920905e-05,
+   "pooled_env": 2.5249835879736353e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+   "env": 1.0209293753228022e-08,
+   "gate": 1.6138372588912977e-05,
+   "pooled_env": 5.3794575296376594e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+   "env": 2.446851992454406e-07,
+   "gate": 1.7895690829211372e-05,
+   "pooled_env": 5.965230276403791e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+   "env": 4.6512914312136136e-10,
+   "gate": 2.189410289017032e-05,
+   "pooled_env": 7.298034296723439e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+   "env": 4.80122970502903e-07,
+   "gate": 2.0351139354401322e-05,
+   "pooled_env": 6.783713118133774e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+   "env": 1.4238167689951905e-08,
+   "gate": 2.1885973272324216e-05,
+   "pooled_env": 7.295324424108072e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+   "env": 8.390378960913686e-08,
+   "gate": 1.459325141379815e-05,
+   "pooled_env": 4.8644171379327164e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1.158523156703486e-05,
+   "pooled_env": 3.861743855678286e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+   "env": 2.456947109412603e-07,
+   "gate": 1.6153581570096767e-05,
+   "pooled_env": 5.3845271900322555e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+   "env": 9.274587455048037e-09,
+   "gate": 1.2962610578009668e-05,
+   "pooled_env": 4.3208701926698894e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+   "env": 5.062934550514183e-06,
+   "gate": 0.00026957171602145304,
+   "pooled_env": 8.985723867381768e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+   "env": 8.741400134538186e-08,
+   "gate": 1e-05,
+   "pooled_env": 9.555276438346159e-07
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+   "env": 6.627748404073341e-06,
+   "gate": 0.00018614932236471176,
+   "pooled_env": 6.204977412157059e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+   "env": 8.897616680757197e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.6018372013778515e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+   "env": 5.173322579082416e-06,
+   "gate": 0.0002883321732335333,
+   "pooled_env": 9.611072441117776e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+   "env": 7.048306776293733e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.0341166600135308e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+   "env": 5.841640952331422e-06,
+   "gate": 0.00026994955874704506,
+   "pooled_env": 8.998318624901503e-05
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+   "env": 7.257231224991989e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.233980211226314e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+   "env": 3.7262037697113302e-06,
+   "gate": 0.0005534454255369819,
+   "pooled_env": 0.0001844818085123273
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+   "env": 2.9307069255072035e-08,
+   "gate": 1e-05,
+   "pooled_env": 7.507172365673785e-07
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+   "env": 4.6648501398018095e-06,
+   "gate": 0.000593291565391583,
+   "pooled_env": 0.00019776385513052766
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+   "env": 2.9056839334877793e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.4573109990035222e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+   "env": 3.6881023356657357e-06,
+   "gate": 0.0005796458544143437,
+   "pooled_env": 0.0001932152848047812
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 8.187582088044733e-07
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+   "env": 4.353359304050563e-06,
+   "gate": 0.000607909557313424,
+   "pooled_env": 0.00020263651910447467
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+   "env": 3.7306150852146636e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.0553113243233217e-06
+  },
+  "bb_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|buffer/gaussians.deformation.opacity_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|buffer/gaussians.deformation.pos_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|buffer/gaussians.deformation.rotation_scaling_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|buffer/gaussians.deformation.time_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians._features_dc": {
+   "env": 1.303301200963546e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.181898533167808e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians._features_rest": {
+   "env": 7.836231075403802e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.8618241124062481e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians._opacity": {
+   "env": 3.2085096618554895e-07,
+   "gate": 1e-05,
+   "pooled_env": 8.168547674117607e-07
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians._rotation": {
+   "env": 1.5113518008011234e-05,
+   "gate": 4.5340554024033704e-05,
+   "pooled_env": 1.5113518008011234e-05
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians._scaling": {
+   "env": 3.9174413359756866e-05,
+   "gate": 0.0001175232400792706,
+   "pooled_env": 3.9174413359756866e-05
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians._xyz": {
+   "env": 4.641426406269644e-06,
+   "gate": 1.3924279218808933e-05,
+   "pooled_env": 4.641426406269644e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 7.974102232174566e-06,
+   "gate": 2.39223066965237e-05,
+   "pooled_env": 7.974102232174566e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 5.205241805912482e-06,
+   "gate": 1.5615725417737448e-05,
+   "pooled_env": 5.205241805912482e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.aabb": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 7.846242859861764e-06,
+   "gate": 2.353872857958529e-05,
+   "pooled_env": 7.846242859861764e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 3.031685340861919e-06,
+   "gate": 0.016560850625798984,
+   "pooled_env": 0.005520283541932994
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 5.699859643492003e-06,
+   "gate": 1.7099578930476007e-05,
+   "pooled_env": 5.699859643492003e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 3.448522513855769e-06,
+   "gate": 1.0345567541567308e-05,
+   "pooled_env": 3.448522513855769e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 5.248800142289931e-06,
+   "gate": 1.5746400426869795e-05,
+   "pooled_env": 5.248800142289931e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 4.3661795991096095e-06,
+   "gate": 1.3098538797328828e-05,
+   "pooled_env": 4.3661795991096095e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 8.601680399267165e-06,
+   "gate": 2.5805041197801495e-05,
+   "pooled_env": 8.601680399267165e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 3.721853647073284e-06,
+   "gate": 1.1165560941219852e-05,
+   "pooled_env": 3.721853647073284e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 6.2387550904715405e-06,
+   "gate": 1.871626527141462e-05,
+   "pooled_env": 6.2387550904715405e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 5.803157197090161e-06,
+   "gate": 1.9863313429101137e-05,
+   "pooled_env": 6.621104476367045e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 8.749525345927964e-06,
+   "gate": 2.6248576037783892e-05,
+   "pooled_env": 8.749525345927964e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 3.469746301180265e-06,
+   "gate": 1.0409238903540795e-05,
+   "pooled_env": 3.469746301180265e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 4.6471441994527706e-08
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 6.186810817887715e-06,
+   "gate": 1.8560432453663142e-05,
+   "pooled_env": 6.186810817887715e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 3.1238316688933645e-08,
+   "gate": 1e-05,
+   "pooled_env": 3.1238316688933645e-08
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 5.995066806731665e-06,
+   "gate": 2.078467237084912e-05,
+   "pooled_env": 6.9282241236163735e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 1.6959160874859537e-05,
+   "gate": 5.0877482624578615e-05,
+   "pooled_env": 1.6959160874859537e-05
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 1.098420958600713e-05,
+   "gate": 7.858385497501635e-05,
+   "pooled_env": 2.6194618325005452e-05
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 1.9214383759277085e-05,
+   "gate": 5.7643151277831255e-05,
+   "pooled_env": 1.9214383759277085e-05
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 3.567126872899179e-05,
+   "gate": 0.00010701380618697537,
+   "pooled_env": 3.567126872899179e-05
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 3.917546031724167e-06,
+   "gate": 1.1752638095172502e-05,
+   "pooled_env": 3.917546031724167e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 3.689048190263424e-06,
+   "gate": 1.1067144570790273e-05,
+   "pooled_env": 3.689048190263424e-06
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.0.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.0.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.2.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|delta/main#0/gaussians.deformation.timenet.2.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians._features_dc": {
+   "env": 9.013982183978421e-07,
+   "gate": 1.0950198914777792e-05,
+   "pooled_env": 3.6500663049259304e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians._features_rest": {
+   "env": 8.905714889583309e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.314857328035117e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians._opacity": {
+   "env": 1.4025745849346164e-06,
+   "gate": 1.2480399845001122e-05,
+   "pooled_env": 4.160133281667041e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians._rotation": {
+   "env": 6.937266454196501e-05,
+   "gate": 0.000208117993625895,
+   "pooled_env": 6.937266454196501e-05
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians._scaling": {
+   "env": 0.0001761464741663722,
+   "gate": 0.0005284394224991165,
+   "pooled_env": 0.0001761464741663722
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians._xyz": {
+   "env": 1.1590073496283926e-05,
+   "gate": 3.477022048885178e-05,
+   "pooled_env": 1.1590073496283926e-05
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 1.6177575509911447e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.6991067718297575e-07
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 2.400205282302599e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.400205282302599e-07
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 5.322677838140821e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.0988879788899135e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 8.034939022125768e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.140169906949754e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 5.832041390877824e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.338119128587662e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 7.499311723020279e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.1095809477522786e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 5.056194502620491e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.200849428693592e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 5.517147095486894e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.4295812894988268e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 3.2447958043159597e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.2447958043159597e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 3.044865447436862e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.194382683484516e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 1.7832767032923393e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.7832767032923393e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 3.4416231061057546e-06,
+   "gate": 1.0324869318317264e-05,
+   "pooled_env": 3.4416231061057546e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 2.6116531590620608e-06,
+   "gate": 1e-05,
+   "pooled_env": 2.6116531590620608e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 1.9587694417291118e-06,
+   "gate": 1e-05,
+   "pooled_env": 1.9587694417291118e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 3.660427959262503e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.779349854143588e-07
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 7.278902532006416e-08,
+   "gate": 1e-05,
+   "pooled_env": 3.151363163946266e-07
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 1.9659987696511156e-07
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 7.784507365626521e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.5151192453146193e-07
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 3.8448596645175435e-06,
+   "gate": 1.1534578993552631e-05,
+   "pooled_env": 3.8448596645175435e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 3.2875197417207825e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.2875197417207825e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 3.7624929260643588e-06,
+   "gate": 1.1287478778193077e-05,
+   "pooled_env": 3.7624929260643588e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 3.3505401453329803e-06,
+   "gate": 1.005162043599894e-05,
+   "pooled_env": 3.3505401453329803e-06
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 1.6401969254700197e-05,
+   "gate": 4.920590776410059e-05,
+   "pooled_env": 1.6401969254700197e-05
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 1.6265071613594972e-05,
+   "gate": 4.8795214840784915e-05,
+   "pooled_env": 1.6265071613594972e-05
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 1.5519564505356815e-05,
+   "gate": 4.655869351607044e-05,
+   "pooled_env": 1.5519564505356815e-05
+  },
+  "lego_fine|r0|s0|grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 1.667501121463125e-05,
+   "gate": 5.002503364389375e-05,
+   "pooled_env": 1.667501121463125e-05
+  },
+  "lego_fine|r0|s0|loss/l1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|loss/total": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|loss/tv": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._features_dc/exp_avg": {
+   "env": 3.950426163451029e-07,
+   "gate": 1.0718645825605103e-05,
+   "pooled_env": 3.5728819418683678e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._features_dc/exp_avg_sq": {
+   "env": 1.5588496296842355e-08,
+   "gate": 2.343906152965584e-05,
+   "pooled_env": 7.81302050988528e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._features_dc/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._features_rest/exp_avg": {
+   "env": 3.662874849563503e-07,
+   "gate": 1e-05,
+   "pooled_env": 7.535479969272328e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._features_rest/exp_avg_sq": {
+   "env": 9.80346953846972e-09,
+   "gate": 1e-05,
+   "pooled_env": 1.863831096085813e-08
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._features_rest/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._opacity/exp_avg": {
+   "env": 5.712617752412002e-07,
+   "gate": 1.2462740292070663e-05,
+   "pooled_env": 4.154246764023554e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._opacity/exp_avg_sq": {
+   "env": 8.741473364694293e-09,
+   "gate": 3.2488308317079236e-05,
+   "pooled_env": 1.0829436105693078e-05
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._opacity/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._rotation/exp_avg": {
+   "env": 2.7159555810380433e-05,
+   "gate": 8.14786674311413e-05,
+   "pooled_env": 2.7159555810380433e-05
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._rotation/exp_avg_sq": {
+   "env": 1.0519119373576024e-07,
+   "gate": 2.5091653890959748e-05,
+   "pooled_env": 8.363884630319916e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._rotation/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._scaling/exp_avg": {
+   "env": 7.845556422370246e-05,
+   "gate": 0.00023536669267110738,
+   "pooled_env": 7.845556422370246e-05
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._scaling/exp_avg_sq": {
+   "env": 5.8253075589559614e-08,
+   "gate": 2.273055805687327e-05,
+   "pooled_env": 7.576852685624423e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._scaling/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._xyz/exp_avg": {
+   "env": 5.1382202355531955e-06,
+   "gate": 1.541466070665959e-05,
+   "pooled_env": 5.1382202355531955e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._xyz/exp_avg_sq": {
+   "env": 8.624691716336247e-09,
+   "gate": 1.7452882299530902e-05,
+   "pooled_env": 5.817627433176968e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians._xyz/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+   "env": 1.0518255909313492e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.6648361967194498e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 1.52961797560759e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+   "env": 2.2258605201437223e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.245111389906947e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+   "env": 1.3464027409772912e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.592081703188441e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+   "env": 3.557998474546196e-07,
+   "gate": 1e-05,
+   "pooled_env": 2.967639581179983e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+   "env": 2.1836569811185575e-09,
+   "gate": 1.5112543302642066e-05,
+   "pooled_env": 5.037514434214022e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+   "env": 5.373971544280895e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.105455403417873e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+   "env": 2.1238029225816624e-09,
+   "gate": 1.3453697799692423e-05,
+   "pooled_env": 4.484565933230807e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+   "env": 3.80809117203098e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.297446897015157e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+   "env": 1.0118182579165825e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.9497022188169425e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+   "env": 4.574150908740846e-07,
+   "gate": 1e-05,
+   "pooled_env": 3.0833136963393493e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+   "env": 7.27886711283351e-10,
+   "gate": 1.1897831514280772e-05,
+   "pooled_env": 3.965943838093591e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+   "env": 3.044001451269026e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.1990028445912879e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+   "env": 8.373669885940186e-09,
+   "gate": 1e-05,
+   "pooled_env": 1.6478085455264355e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+   "env": 3.5932550266276905e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.4323313031735303e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+   "env": 2.2016582743860344e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.9967212988712067e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+   "env": 1.7653707182248506e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.148618981428754e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+   "env": 8.906562623023712e-09,
+   "gate": 1.5040175187890384e-05,
+   "pooled_env": 5.0133917292967945e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+   "env": 1.341477981078763e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.24580658236318e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+   "env": 1.0350421776721525e-08,
+   "gate": 1.6724540503214822e-05,
+   "pooled_env": 5.574846834404941e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+   "env": 8.910785609421238e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.761957015884885e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+   "env": 1.0290605570819134e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.609502208544917e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+   "env": 1.1293359608928114e-06,
+   "gate": 1e-05,
+   "pooled_env": 3.1628911304457715e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+   "env": 2.8346980125014344e-10,
+   "gate": 1.4958051256451172e-05,
+   "pooled_env": 4.986017085483724e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+   "env": 8.759485245765143e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.5106179511206704e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+   "env": 6.460895624003437e-10,
+   "gate": 1e-05,
+   "pooled_env": 1.7756159887888439e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+   "env": 7.918032338755449e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.8783483155851214e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+   "env": 1.0381901666864558e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.985721528859216e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+   "env": 2.910444343423183e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.813521325386519e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 3.274632308715472e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+   "env": 4.700120645213052e-08,
+   "gate": 1e-05,
+   "pooled_env": 3.1547284970598467e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+   "env": 1.4375990735159096e-11,
+   "gate": 1e-05,
+   "pooled_env": 4.485297556359428e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 2.4574983661127295e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 4.4892696271942053e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+   "env": 5.1384349877032155e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.640328559905483e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 5.252118355014645e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+   "env": 4.529031405735809e-06,
+   "gate": 1.3587094217207426e-05,
+   "pooled_env": 4.529031405735809e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+   "env": 4.263677292560015e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.1244221884090296e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+   "env": 3.5062374343866892e-06,
+   "gate": 1.0518712303160067e-05,
+   "pooled_env": 3.5062374343866892e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+   "env": 4.4671974340244674e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.235026913577046e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+   "env": 4.782522934165069e-06,
+   "gate": 1.4347568802495207e-05,
+   "pooled_env": 4.782522934165069e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+   "env": 6.522885385963921e-08,
+   "gate": 1e-05,
+   "pooled_env": 6.522885385963921e-08
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+   "env": 4.079387841342787e-06,
+   "gate": 1.223816352402836e-05,
+   "pooled_env": 4.079387841342787e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+   "env": 5.256919987979774e-08,
+   "gate": 1e-05,
+   "pooled_env": 3.785955263863246e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+   "env": 8.068119009681194e-06,
+   "gate": 2.420435702904358e-05,
+   "pooled_env": 8.068119009681194e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+   "env": 1.8090407435931107e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.0355725742727055e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+   "env": 7.571557586381089e-06,
+   "gate": 2.271467275914327e-05,
+   "pooled_env": 7.571557586381089e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+   "env": 2.2290140816506907e-08,
+   "gate": 1e-05,
+   "pooled_env": 1.5310470891812534e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+   "env": 7.715826067879553e-06,
+   "gate": 2.3147478203638658e-05,
+   "pooled_env": 7.715826067879553e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 5.845281947652457e-08
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+   "env": 8.238939682674564e-06,
+   "gate": 2.471681904802369e-05,
+   "pooled_env": 8.238939682674564e-06
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+   "env": 1.7514704209054193e-08,
+   "gate": 1e-05,
+   "pooled_env": 2.0651653878189742e-07
+  },
+  "lego_fine|r0|s0|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|buffer/gaussians.deformation.opacity_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|buffer/gaussians.deformation.pos_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|buffer/gaussians.deformation.rotation_scaling_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|buffer/gaussians.deformation.time_poc": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians._features_dc": {
+   "env": 0.0003627371476415868,
+   "gate": 0.0010882114429247604,
+   "pooled_env": 0.0003627371476415868
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians._features_rest": {
+   "env": 0.0003221096923868655,
+   "gate": 0.0009663290771605965,
+   "pooled_env": 0.0003221096923868655
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians._opacity": {
+   "env": 0.00012274886958337368,
+   "gate": 0.00036824660875012103,
+   "pooled_env": 0.00012274886958337368
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians._rotation": {
+   "env": 0.00020015211292255061,
+   "gate": 0.0006004563387676518,
+   "pooled_env": 0.00020015211292255061
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians._scaling": {
+   "env": 0.00026924408877475613,
+   "gate": 0.0008077322663242684,
+   "pooled_env": 0.00026924408877475613
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians._xyz": {
+   "env": 0.00020067126908508476,
+   "gate": 0.0006020138072552543,
+   "pooled_env": 0.00020067126908508476
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 2.7857908874434878e-05,
+   "gate": 0.00016688152532731988,
+   "pooled_env": 5.5627175109106626e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 6.722312365685868e-05,
+   "gate": 0.00022322003485382446,
+   "pooled_env": 7.440667828460816e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.aabb": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 0.00020988823763571623,
+   "gate": 0.0006296647129071487,
+   "pooled_env": 0.00020988823763571623
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 0.00013500093504556455,
+   "gate": 0.016560850625798984,
+   "pooled_env": 0.005520283541932994
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 5.888787364519596e-05,
+   "gate": 0.00017666362093558789,
+   "pooled_env": 5.888787364519596e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 0.00015038645309104092,
+   "gate": 0.0004511593592731228,
+   "pooled_env": 0.00015038645309104092
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 0.0001093688244459313,
+   "gate": 0.00032810647333779387,
+   "pooled_env": 0.0001093688244459313
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 5.2281850890340334e-05,
+   "gate": 0.000156845552671021,
+   "pooled_env": 5.2281850890340334e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 0.00019472706366790386,
+   "gate": 0.0005841811910037116,
+   "pooled_env": 0.00019472706366790386
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 0.00013884798650198697,
+   "gate": 0.0004165439595059609,
+   "pooled_env": 0.00013884798650198697
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 8.870003377094095e-05,
+   "gate": 0.00026610010131282284,
+   "pooled_env": 8.870003377094095e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 0.0001878642799836773,
+   "gate": 0.0005635928399510318,
+   "pooled_env": 0.0001878642799836773
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 0.00011346412557149398,
+   "gate": 0.00034039237671448195,
+   "pooled_env": 0.00011346412557149398
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 8.087009836258766e-05,
+   "gate": 0.000242610295087763,
+   "pooled_env": 8.087009836258766e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 2.98675426366045e-05,
+   "gate": 8.96026279098135e-05,
+   "pooled_env": 2.98675426366045e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 3.1246737360697733e-05,
+   "gate": 0.0032691371933304346,
+   "pooled_env": 0.0010897123977768115
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 2.698720445365155e-06
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 6.047877954378203e-05,
+   "gate": 0.0001814363386313461,
+   "pooled_env": 6.047877954378203e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 7.458049307475406e-05,
+   "gate": 0.00022374147922426217,
+   "pooled_env": 7.458049307475406e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 5.5208561697715023e-05,
+   "gate": 0.0011200241739093638,
+   "pooled_env": 0.0003733413913031212
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 0.00014089080063667937,
+   "gate": 0.0004226724019100381,
+   "pooled_env": 0.00014089080063667937
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 9.120959905157191e-05,
+   "gate": 0.00027362879715471576,
+   "pooled_env": 9.120959905157191e-05
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 0.0001882695929948678,
+   "gate": 0.0005648087789846034,
+   "pooled_env": 0.0001882695929948678
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 0.00015271282206532382,
+   "gate": 0.00045813846619597145,
+   "pooled_env": 0.00015271282206532382
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 0.0001762764294401964,
+   "gate": 0.0005288292883205892,
+   "pooled_env": 0.0001762764294401964
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 0.0001945797764385006,
+   "gate": 0.0005837393293155018,
+   "pooled_env": 0.0001945797764385006
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.0.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.0.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.2.bias": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|delta/main#1/gaussians.deformation.timenet.2.weight": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians._features_dc": {
+   "env": 0.0009067526228303507,
+   "gate": 0.002720257868491052,
+   "pooled_env": 0.0009067526228303507
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians._features_rest": {
+   "env": 0.0009045099915328306,
+   "gate": 0.002713529974598492,
+   "pooled_env": 0.0009045099915328306
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians._opacity": {
+   "env": 0.0011380706337267418,
+   "gate": 0.0034142119011802254,
+   "pooled_env": 0.0011380706337267418
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians._rotation": {
+   "env": 0.0005784219689291302,
+   "gate": 0.0017352659067873906,
+   "pooled_env": 0.0005784219689291302
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians._scaling": {
+   "env": 0.0012885200953818615,
+   "gate": 0.0038655602861455843,
+   "pooled_env": 0.0012885200953818615
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians._xyz": {
+   "env": 0.00039384665232974734,
+   "gate": 0.001181539956989242,
+   "pooled_env": 0.00039384665232974734
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+   "env": 3.5019678861195913e-05,
+   "gate": 0.00010505903658358773,
+   "pooled_env": 3.5019678861195913e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+   "env": 6.778271907055075e-05,
+   "gate": 0.00020334815721165226,
+   "pooled_env": 6.778271907055075e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+   "env": 0.0001311977751825763,
+   "gate": 0.0018409355584787569,
+   "pooled_env": 0.0006136451861595856
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+   "env": 0.0001232333176373984,
+   "gate": 0.00036969995291219514,
+   "pooled_env": 0.0001232333176373984
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+   "env": 8.661471510631011e-05,
+   "gate": 0.000444766887049303,
+   "pooled_env": 0.00014825562901643434
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+   "env": 0.00011678520684504435,
+   "gate": 0.0006971302137262946,
+   "pooled_env": 0.00023237673790876487
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+   "env": 5.063634607714378e-05,
+   "gate": 0.0005290508822215492,
+   "pooled_env": 0.00017635029407384972
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+   "env": 5.932466858816944e-05,
+   "gate": 0.00040550751375788676,
+   "pooled_env": 0.00013516917125262892
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+   "env": 0.00019533101237448225,
+   "gate": 0.0005859930371234467,
+   "pooled_env": 0.00019533101237448225
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+   "env": 0.00010955675831969501,
+   "gate": 0.000328670274959085,
+   "pooled_env": 0.00010955675831969501
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+   "env": 0.00010239324840867386,
+   "gate": 0.0003071797452260216,
+   "pooled_env": 0.00010239324840867386
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+   "env": 0.00015146541642095906,
+   "gate": 0.0004543962492628772,
+   "pooled_env": 0.00015146541642095906
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+   "env": 7.813412462702365e-05,
+   "gate": 0.00023440237388107094,
+   "pooled_env": 7.813412462702365e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+   "env": 5.712200993201847e-05,
+   "gate": 0.0001713660297960554,
+   "pooled_env": 5.712200993201847e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+   "env": 2.0981407463225237e-05,
+   "gate": 6.294422238967571e-05,
+   "pooled_env": 2.0981407463225237e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+   "env": 2.4543464162875377e-05,
+   "gate": 7.363039248862614e-05,
+   "pooled_env": 2.4543464162875377e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+   "env": 1.982248014069653e-05,
+   "gate": 5.946744042208959e-05,
+   "pooled_env": 1.982248014069653e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+   "env": 2.187596521037496e-05,
+   "gate": 6.562789563112489e-05,
+   "pooled_env": 2.187596521037496e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+   "env": 7.897169031412018e-05,
+   "gate": 0.00023691507094236055,
+   "pooled_env": 7.897169031412018e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+   "env": 8.591262799121003e-05,
+   "gate": 0.0002577378839736301,
+   "pooled_env": 8.591262799121003e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+   "env": 8.186640179030835e-05,
+   "gate": 0.000245599205370925,
+   "pooled_env": 8.186640179030835e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+   "env": 8.793982103124551e-05,
+   "gate": 0.0002638194630937365,
+   "pooled_env": 8.793982103124551e-05
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+   "env": 0.0009361231985883641,
+   "gate": 0.0028083695957650924,
+   "pooled_env": 0.0009361231985883641
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+   "env": 0.000780475879365243,
+   "gate": 0.002341427638095729,
+   "pooled_env": 0.000780475879365243
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+   "env": 0.0009403815323645177,
+   "gate": 0.0028211445970935532,
+   "pooled_env": 0.0009403815323645177
+  },
+  "lego_fine|r0|s1|grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+   "env": 0.0008918462426691561,
+   "gate": 0.0026755387280074684,
+   "pooled_env": 0.0008918462426691561
+  },
+  "lego_fine|r0|s1|loss/l1": {
+   "env": 4.102871572461088e-07,
+   "gate": 1e-06,
+   "pooled_env": 4.102871572461088e-07
+  },
+  "lego_fine|r0|s1|loss/total": {
+   "env": 4.0514630339448456e-07,
+   "gate": 1e-06,
+   "pooled_env": 4.0514630339448456e-07
+  },
+  "lego_fine|r0|s1|loss/tv": {
+   "env": 0.0,
+   "gate": 1.9200923180386513e-06,
+   "pooled_env": 9.600461590193257e-07
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._features_dc/exp_avg": {
+   "env": 0.0004968759521198479,
+   "gate": 0.0014906278563595438,
+   "pooled_env": 0.0004968759521198479
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._features_dc/exp_avg_sq": {
+   "env": 6.658534382661496e-07,
+   "gate": 2.4455760349894736e-05,
+   "pooled_env": 8.151920116631579e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._features_dc/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._features_rest/exp_avg": {
+   "env": 0.0004500348495889067,
+   "gate": 0.00135010454876672,
+   "pooled_env": 0.0004500348495889067
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._features_rest/exp_avg_sq": {
+   "env": 9.027298116995212e-07,
+   "gate": 1e-05,
+   "pooled_env": 9.027298116995212e-07
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._features_rest/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._opacity/exp_avg": {
+   "env": 0.0006024431394256008,
+   "gate": 0.0018073294182768024,
+   "pooled_env": 0.0006024431394256008
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._opacity/exp_avg_sq": {
+   "env": 2.382900398244934e-06,
+   "gate": 3.9115198970289376e-05,
+   "pooled_env": 1.3038399656763126e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._opacity/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._rotation/exp_avg": {
+   "env": 0.00021278868959157012,
+   "gate": 0.0006383660687747103,
+   "pooled_env": 0.00021278868959157012
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._rotation/exp_avg_sq": {
+   "env": 3.687098346484678e-07,
+   "gate": 6.18367110864286e-05,
+   "pooled_env": 2.0612237028809535e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._rotation/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._scaling/exp_avg": {
+   "env": 0.0006053734134770915,
+   "gate": 0.0018161202404312746,
+   "pooled_env": 0.0006053734134770915
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._scaling/exp_avg_sq": {
+   "env": 8.203574660661689e-07,
+   "gate": 4.9381279587013724e-05,
+   "pooled_env": 1.6460426529004575e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._scaling/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._xyz/exp_avg": {
+   "env": 0.00017757271260588432,
+   "gate": 0.000532718137817653,
+   "pooled_env": 0.00017757271260588432
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._xyz/exp_avg_sq": {
+   "env": 1.5388081621925543e-07,
+   "gate": 0.00033918999976791954,
+   "pooled_env": 0.00011306333325597319
+  },
+  "lego_fine|r0|s1|optim/main/gaussians._xyz/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+   "env": 4.457819135975402e-06,
+   "gate": 1.3373457407926206e-05,
+   "pooled_env": 4.457819135975402e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+   "env": 6.927059957736514e-11,
+   "gate": 1e-05,
+   "pooled_env": 1.821359978937224e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+   "env": 1.550760652780009e-05,
+   "gate": 4.652281958340027e-05,
+   "pooled_env": 1.550760652780009e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+   "env": 1.0158947639157777e-08,
+   "gate": 1.393856764801869e-05,
+   "pooled_env": 4.64618921600623e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+   "env": 1.8908514430507604e-05,
+   "gate": 0.0012897522210636651,
+   "pooled_env": 0.00042991740702122167
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+   "env": 2.284147297720483e-09,
+   "gate": 0.0022575504051890543,
+   "pooled_env": 0.0007525168017296848
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+   "env": 2.159740630331268e-05,
+   "gate": 6.479221890993804e-05,
+   "pooled_env": 2.159740630331268e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+   "env": 1.0972108588595552e-08,
+   "gate": 2.192194770917392e-05,
+   "pooled_env": 7.3073159030579736e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+   "env": 1.2291401189799946e-05,
+   "gate": 0.0002779519132806254,
+   "pooled_env": 9.265063776020847e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+   "env": 1.3378461717904118e-08,
+   "gate": 6.913534345309007e-05,
+   "pooled_env": 2.304511448436336e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+   "env": 1.8634954510258998e-05,
+   "gate": 0.0004933922329543737,
+   "pooled_env": 0.0001644640776514579
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+   "env": 1.2223142378888704e-09,
+   "gate": 0.0003446508335123617,
+   "pooled_env": 0.00011488361117078724
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+   "env": 9.80763560950895e-06,
+   "gate": 0.0002949211618307371,
+   "pooled_env": 9.830705394357903e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+   "env": 8.719776390451156e-09,
+   "gate": 3.848979472678444e-05,
+   "pooled_env": 1.2829931575594812e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+   "env": 9.73223120591065e-06,
+   "gate": 0.0002720335239134945,
+   "pooled_env": 9.067784130449815e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+   "env": 2.48750108504642e-08,
+   "gate": 0.0001768019156712159,
+   "pooled_env": 5.89339718904053e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+   "env": 6.41086577557381e-05,
+   "gate": 0.0001923259732672143,
+   "pooled_env": 6.41086577557381e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+   "env": 9.757286151579164e-09,
+   "gate": 4.059531736212247e-05,
+   "pooled_env": 1.3531772454040824e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+   "env": 4.098794727603372e-05,
+   "gate": 0.00012296384182810117,
+   "pooled_env": 4.098794727603372e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+   "env": 3.4479290683337134e-08,
+   "gate": 3.087766190775364e-05,
+   "pooled_env": 1.0292553969251213e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+   "env": 3.391890970103552e-05,
+   "gate": 0.00010175672910310655,
+   "pooled_env": 3.391890970103552e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+   "env": 1.605541818828976e-08,
+   "gate": 2.3761956881176642e-05,
+   "pooled_env": 7.920652293725548e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+   "env": 4.884101704281466e-05,
+   "gate": 0.00014652305112844397,
+   "pooled_env": 4.884101704281466e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+   "env": 6.375616196715787e-09,
+   "gate": 3.2383824526600884e-05,
+   "pooled_env": 1.0794608175533628e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+   "env": 3.211160237143936e-05,
+   "gate": 9.633480711431809e-05,
+   "pooled_env": 3.211160237143936e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+   "env": 5.926444753262867e-09,
+   "gate": 1e-05,
+   "pooled_env": 2.8889570064576425e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+   "env": 2.5249835879736353e-05,
+   "gate": 7.574950763920905e-05,
+   "pooled_env": 2.5249835879736353e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+   "env": 1.0869718841898417e-08,
+   "gate": 1.6138372588912977e-05,
+   "pooled_env": 5.3794575296376594e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+   "env": 2.5971236631543303e-06,
+   "gate": 1.7895690829211372e-05,
+   "pooled_env": 5.965230276403791e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+   "env": 3.5744825758476758e-12,
+   "gate": 2.189410289017032e-05,
+   "pooled_env": 7.298034296723439e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+   "env": 3.0794685897811086e-06,
+   "gate": 2.0351139354401322e-05,
+   "pooled_env": 6.783713118133774e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+   "env": 8.534676872275265e-09,
+   "gate": 2.1885973272324216e-05,
+   "pooled_env": 7.295324424108072e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+   "env": 2.7566995237713767e-06,
+   "gate": 1.459325141379815e-05,
+   "pooled_env": 4.8644171379327164e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1.158523156703486e-05,
+   "pooled_env": 3.861743855678286e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+   "env": 3.0674340505152227e-06,
+   "gate": 1.6153581570096767e-05,
+   "pooled_env": 5.3845271900322555e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+   "env": 5.002887783339629e-12,
+   "gate": 1.2962610578009668e-05,
+   "pooled_env": 4.3208701926698894e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+   "env": 8.985723867381768e-05,
+   "gate": 0.00026957171602145304,
+   "pooled_env": 8.985723867381768e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+   "env": 1.9318073922200661e-07,
+   "gate": 1e-05,
+   "pooled_env": 9.555276438346159e-07
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+   "env": 6.204977412157059e-05,
+   "gate": 0.00018614932236471176,
+   "pooled_env": 6.204977412157059e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+   "env": 1.6213028915049584e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.6018372013778515e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+   "env": 9.611072441117776e-05,
+   "gate": 0.0002883321732335333,
+   "pooled_env": 9.611072441117776e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+   "env": 1.4956215597380049e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.0341166600135308e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+   "env": 8.998318624901503e-05,
+   "gate": 0.00026994955874704506,
+   "pooled_env": 8.998318624901503e-05
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+   "env": 1.433871367256441e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.233980211226314e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+   "env": 0.0001844818085123273,
+   "gate": 0.0005534454255369819,
+   "pooled_env": 0.0001844818085123273
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+   "env": 1.9893366612756844e-07,
+   "gate": 1e-05,
+   "pooled_env": 7.507172365673785e-07
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+   "env": 0.00019776385513052766,
+   "gate": 0.000593291565391583,
+   "pooled_env": 0.00019776385513052766
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+   "env": 1.2476775859571736e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.4573109990035222e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+   "env": 0.0001932152848047812,
+   "gate": 0.0005796458544143437,
+   "pooled_env": 0.0001932152848047812
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+   "env": 2.5529941299308144e-07,
+   "gate": 1e-05,
+   "pooled_env": 8.187582088044733e-07
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+   "env": 0.00020263651910447467,
+   "gate": 0.000607909557313424,
+   "pooled_env": 0.00020263651910447467
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+   "env": 2.3482866114528172e-07,
+   "gate": 1e-05,
+   "pooled_env": 1.0553113243233217e-06
+  },
+  "lego_fine|r0|s1|optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  }
+ },
+ "meta": {
+  "floor_bwd": 1e-05,
+  "floor_fwd": 1e-06,
+  "golden": null,
+  "k_bwd": 3.0,
+  "k_fwd": 2.0,
+  "pooling": "tensor family (call indices dropped) x all cases and ranks x steps up to this one",
+  "reference": "/content/4dgs_verify/ws/task/ref_numerics",
+  "variants": [
+   "/content/4dgs_verify/ws/runs/baseline/ref_numerics_repeat"
+  ]
+ },
+ "ref_to_fp64": {}
+}

@@ -1,0 +1,134 @@
+{
+  "bouncingballs": {
+    "ref_train_s": 530.876,
+    "opt_train_s": 56.64,
+    "e2e_speedup": 9.37,
+    "steady_N": 28099,
+    "ref_steady_ms": 24.5822,
+    "opt_steady_ms": 1.444,
+    "steady_speedup": 17.02,
+    "default_off_ok": true,
+    "ref_final_N": 28099,
+    "opt_final_N": 27785,
+    "ref_metrics": {
+      "PSNR": 40.633493,
+      "MS-SSIM": 0.995514,
+      "SSIM": 0.994347,
+      "LPIPS-vgg": 0.014984,
+      "LPIPS-alex": 0.005983
+    },
+    "opt_metrics": {
+      "PSNR": 40.804952,
+      "MS-SSIM": 0.995484,
+      "SSIM": 0.994518,
+      "LPIPS-vgg": 0.014579,
+      "LPIPS-alex": 0.005431
+    },
+    "delta_metrics": {
+      "PSNR": 0.171459,
+      "MS-SSIM": -3e-05,
+      "SSIM": 0.000171,
+      "LPIPS-vgg": -0.000405,
+      "LPIPS-alex": -0.000552
+    }
+  },
+  "lego": {
+    "ref_train_s": 656.349,
+    "opt_train_s": 64.024,
+    "e2e_speedup": 10.25,
+    "steady_N": 95348,
+    "ref_steady_ms": 30.3637,
+    "opt_steady_ms": 2.2477,
+    "steady_speedup": 13.51,
+    "default_off_ok": true,
+    "ref_final_N": 95348,
+    "opt_final_N": 94171,
+    "ref_metrics": {
+      "PSNR": 25.040949,
+      "MS-SSIM": 0.953431,
+      "SSIM": 0.937855,
+      "LPIPS-vgg": 0.056181,
+      "LPIPS-alex": 0.037742
+    },
+    "opt_metrics": {
+      "PSNR": 25.034608,
+      "MS-SSIM": 0.95343,
+      "SSIM": 0.938051,
+      "LPIPS-vgg": 0.056183,
+      "LPIPS-alex": 0.038025
+    },
+    "delta_metrics": {
+      "PSNR": -0.006341,
+      "MS-SSIM": -1e-06,
+      "SSIM": 0.000196,
+      "LPIPS-vgg": 2e-06,
+      "LPIPS-alex": 0.000283
+    }
+  },
+  "broom2": {
+    "ref_train_s": 973.94,
+    "opt_train_s": 106.2,
+    "e2e_speedup": 9.17,
+    "steady_N": 67972,
+    "ref_steady_ms": 57.901,
+    "opt_steady_ms": 5.11,
+    "steady_speedup": 11.33,
+    "default_off_ok": true,
+    "ref_final_N": 94222,
+    "opt_final_N": 90488,
+    "ref_metrics": {
+      "PSNR": 22.04479,
+      "MS-SSIM": 0.69034,
+      "SSIM": 0.367685,
+      "LPIPS-vgg": 0.554755,
+      "LPIPS-alex": 0.544764
+    },
+    "opt_metrics": {
+      "PSNR": 22.018935,
+      "MS-SSIM": 0.690721,
+      "SSIM": 0.367405,
+      "LPIPS-vgg": 0.555296,
+      "LPIPS-alex": 0.545276
+    },
+    "delta_metrics": {
+      "PSNR": -0.025855,
+      "MS-SSIM": 0.000381,
+      "SSIM": -0.00028,
+      "LPIPS-vgg": 0.000541,
+      "LPIPS-alex": 0.000512
+    }
+  },
+  "vrig-3dprinter": {
+    "ref_train_s": 1285.328,
+    "opt_train_s": 165.449,
+    "e2e_speedup": 7.77,
+    "steady_N": 142021,
+    "ref_steady_ms": 78.481,
+    "opt_steady_ms": 8.615,
+    "steady_speedup": 9.11,
+    "default_off_ok": true,
+    "ref_final_N": 173977,
+    "opt_final_N": 173096,
+    "ref_metrics": {
+      "PSNR": 22.013357,
+      "MS-SSIM": 0.807889,
+      "SSIM": 0.705696,
+      "LPIPS-vgg": 0.32275,
+      "LPIPS-alex": 0.267194
+    },
+    "opt_metrics": {
+      "PSNR": 22.032118,
+      "MS-SSIM": 0.808415,
+      "SSIM": 0.705999,
+      "LPIPS-vgg": 0.322699,
+      "LPIPS-alex": 0.266522
+    },
+    "delta_metrics": {
+      "PSNR": 0.018761,
+      "MS-SSIM": 0.000526,
+      "SSIM": 0.000303,
+      "LPIPS-vgg": -5.1e-05,
+      "LPIPS-alex": -0.000672
+    }
+  }
+}

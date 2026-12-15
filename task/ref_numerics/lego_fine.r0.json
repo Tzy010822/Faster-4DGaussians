@@ -1,0 +1,4401 @@
+{
+ "schema": "numerics-record@1",
+ "adapter": "4dgaussians",
+ "case": {
+  "name": "lego_fine",
+  "scene": "lego",
+  "stage": "fine",
+  "start_iter": 5001,
+  "steps": 2,
+  "seed": 0,
+  "use_ckpt": true
+ },
+ "golden": false,
+ "rank": 0,
+ "world_size": 1,
+ "torch": "2.14.1+cu130",
+ "sync": {
+  "gaussians": "replicated"
+ },
+ "sketch_dim": 4096,
+ "steps": [
+  {
+   "step": 0,
+   "phase": "fine",
+   "rng_before": "0a248f05d77de00776e6611a",
+   "rng_after": "0a248f05d77de00776e6611a",
+   "counters": {
+    "optimizer_step/main": 1
+   },
+   "invariants": {
+    "active_sh_degree": 3,
+    "iteration": 5001,
+    "num_gaussians": 70620,
+    "stage_is_fine": 1,
+    "lr/main#0/group0": 0.0002568998312283219,
+    "lr/main#0/group1": 0.0002568998312283219,
+    "lr/main#0/group2": 0.0025689980881183575,
+    "lr/main#0/group3": 0.0025,
+    "lr/main#0/group4": 0.000125,
+    "lr/main#0/group5": 0.05,
+    "lr/main#0/group6": 0.005,
+    "lr/main#0/group7": 0.001
+   },
+   "math_mode": {
+    "matmul.allow_tf32": false,
+    "cudnn.allow_tf32": true,
+    "float32_matmul_precision": "highest",
+    "matmul.fp16_reduced_precision_reduction": true,
+    "matmul.bf16_reduced_precision_reduction": true,
+    "sdp.flash": true,
+    "sdp.mem_efficient": true,
+    "sdp.math": true,
+    "cudnn.deterministic": false,
+    "deterministic_algorithms": false
+   },
+   "dtype_traced": true,
+   "tensors": {
+    "buffer/gaussians.deformation.opacity_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      2
+     ],
+     "sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37",
+     "norm": 2.23606797749979,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/gaussians.deformation.pos_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      10
+     ],
+     "sha256": "45128f706b910588ce57d78f623e86fac34220d4ab5ab3d841360f279fc3b281",
+     "norm": 591.2063937407985,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/gaussians.deformation.rotation_scaling_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      2
+     ],
+     "sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37",
+     "norm": 2.23606797749979,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/gaussians.deformation.time_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "4f3a50d9b70450b2bebc6bdcbdba0393aa974594cd83129aaeabb766f435aa3c",
+     "norm": 9.219544457292887,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians._features_dc": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "74805a9520fcb0c353f038e4b1f87521451d71cc2dd4222292335c0546f7ae96",
+     "norm": 0.3974880389276156,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians._features_rest": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "a41b386415439b7e3b195ebd6f780ce8005a1618419240993d8d85ccf8b8c30c",
+     "norm": 0.07788160501952171,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians._opacity": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "41d472ce5ac3938dea40e4327c10bf76f5bdd2fa12d4b508080e10756a4b3273",
+     "norm": 4.435980655213297,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians._rotation": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "d5eea1f2f1ce868626a3e1adc383f9e9e4257741a33e3a739f5bc20b6d9661f8",
+     "norm": 0.1798807264537201,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians._scaling": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "7e835c5bac6a25df70028c4b81715b4fbb4063b3c6134acb356bcdac507085b5",
+     "norm": 0.7424704730350695,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians._xyz": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "708938aebb131ccff2a28891979f2a56c78196d4bd1cc16b0cc710c61aa48454",
+     "norm": 0.04078129634751979,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "59ef64e6b3179a0cb983b1306549db0c404fb4e3e0cf80940daf6bb0b0c76764",
+     "norm": 0.000336731821804534,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "c3dbd76e31d86c0b6e0be66718bc38646d0a3699bd3642a3eae344d449f7e3e8",
+     "norm": 0.0027454585041730697,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.aabb": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      2,
+      3
+     ],
+     "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "ddd782e7e11f2e2cd7d409b3a405e9484140af7eb33b97a8f0189dba43e7df96",
+     "norm": 0.12147353481883029,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "6df8869e815d14f394556c4db396818e83a9e8ba643b536bcb3a2b5e11203a2f",
+     "norm": 0.08623307137902413,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "aa9baa0008f43689b5b1421a91792bf448b886b1d555eb02fe5f5bbca4c18e3a",
+     "norm": 0.0761296577489983,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "1590c34a20f6099a84c6b95ba0f7f7e60aea5d866de6e04fd95df0db55e093e0",
+     "norm": 0.11459870214857247,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "8480602087e2155c16270f87e6ae251df9f5ae38de00907aaef8ac8ddc131ac6",
+     "norm": 0.0879621209852289,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "df7c7bdef296fa1e216390e6418bc101ab9e400b82a0d421152029ebd621c146",
+     "norm": 0.07600800871939381,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "6cca92bf0657ca4caf4ada00c9526a3af71d2f94a00a3b974e36641d502e4269",
+     "norm": 0.25409285029517226,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "c5953bd6980f3c51e3f47c635aafa7bd66d1b7d44a42f5b37de8a9cc512b5550",
+     "norm": 0.15009574984584656,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "769c33a6bbdd526062d74af80cec8c99572a22ae2ad468e1418e9a2e5f9ee751",
+     "norm": 0.11573673374415051,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "6053efa5ca7a84e79755c8a8bbdb0d485fbdecff1a036cc9b2dda60f17262676",
+     "norm": 0.19366767970389995,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "6825f1563ba8f592996c008b52082d346c2ef83948ba17527fd2b11d2b157489",
+     "norm": 0.13955023850128753,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "4cc58e74c19aadcd8c111b2f34d1f7e5075f3b915a112e4236606dfabe892594",
+     "norm": 0.1131567210974753,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1
+     ],
+     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "9a0ebc1811a25aac836b22f35f5999a98f521917a49137a71a9c0bcb5c1f72b2",
+     "norm": 0.0002871360481439058,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "ccc9d5c741d7eb5fbcdc1fd33a590d065af78b57a8ddecba15528856892816a7",
+     "norm": 0.002427318111929765,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "f37992d13db0c3636446eef5b367891f07396845a7ea5eb407fc19adddc512f5",
+     "norm": 6.778846013094009e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "d922eacc1edee6f175865ddeedd7a70b41a84d0ef2d87760e5cd2f1744dfa6f3",
+     "norm": 0.00048017218836607237,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "726f0ae9d5883c89ea69d5c6c5677f5f659128acb39349940f10493f9a999732",
+     "norm": 0.00035168434618256444,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "ccf75fdcbc91ad1a74175e48461c8b88ffabf7f230d14c9db589c8ec7e4d2bb8",
+     "norm": 0.0037143966190484237,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "bb84d464703f4df4f0affd9e51672c805a1ba1348887504b1fbe6627569474c7",
+     "norm": 8.19789913043066e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "5a60299875d56ab1c87696e9e37159c875b91a06ee2b27f7dd48b266a3acb257",
+     "norm": 0.0008187969290255493,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "26822378d1ae056612a7ff2d682dc175e494e6017aa0cce48e026626506c33bb",
+     "norm": 0.0003307438783762779,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "cbc2b04a3cf44c7036a84ef79a1a46647a0420ce9a34ab5bc62a1d0560105a4c",
+     "norm": 0.002505040132339848,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "d0b36714d4ccc78223beaf6e4ac4115eb46019717f0eb48c9d135cdbe4b54f21",
+     "norm": 5.943277801164663e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "d364374a8a4c3ad42c77b53299b195e96a3ec8c2c87982351be3db50ff777101",
+     "norm": 0.0005058973171378127,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      48
+     ],
+     "sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      48,
+      64
+     ],
+     "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.timenet.0.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.timenet.0.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      9
+     ],
+     "sha256": "cfc335996cfae29fdf14fd2db7ea853366d350a5d387aa3c322616e81dacd56b",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.timenet.2.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      32
+     ],
+     "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#0/gaussians.deformation.timenet.2.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      32,
+      64
+     ],
+     "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians._features_dc": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "354684d163e025e0a022be3728a704e2428fb10457105b4d673c00cc5234f749",
+     "norm": 0.00014123466827991498,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians._features_rest": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "3bf8fc086cd92f04aa5c8b57387329401d853c31466faf7175e588b9f48d2453",
+     "norm": 0.0005469994942416846,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians._opacity": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "ef0ea8c3e7df1fc9bfc1859652b71729bf32d78e38b19a97a0fb16af71135e4a",
+     "norm": 3.95891511415341e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians._rotation": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "61a4cd784848de90f518f6e511165460011caca1329c876c6b02ef1658fd8a55",
+     "norm": 0.00037691487838339364,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians._scaling": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "f87f345c7e251f3e57493f24803ce4bf4ea542852c10904550e7623d9f957857",
+     "norm": 0.00011969306726939584,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians._xyz": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "f28b6fd8aca9bf2605a6166f438f0205bab2c8523084cdfc47dc8da7fca9fed4",
+     "norm": 0.01147652723801678,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.feature_out.0.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "7fa943c78ae18dbc3d5e6adb30fa16c40c8f7358274195411225b04db4ed06a5",
+     "norm": 0.21395036498025416,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.feature_out.0.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "c36ca4762a45191aec105386a38b7bfc99bb8b04971f80e1f270f627db920cbe",
+     "norm": 0.025757643189122253,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.0": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "f61340dfe66d873cb52c858b6298e2ddead0cd304b010397fceb7d278800deb5",
+     "norm": 0.0010703197957781126,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.1": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "5e0a7f3d06af619131e822e713a1ffc4458c69e8edf37faf4e37798fd4b1dd50",
+     "norm": 0.001165388907617711,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.2": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "bf0ef4b0318e5793380ef1e687904ffdcae3a69639cf1a10d90f6d2a1c59c248",
+     "norm": 0.0006659663703726217,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.3": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "631c40871da6117c4f3f331035896892c620dee5615c08b1ffc07725d440df98",
+     "norm": 0.0011365542238840618,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.4": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "51f1bf6ddf08e9cc38981c5f06f8dbbbea7c17511118fa8fd3638a19db92aa86",
+     "norm": 0.0006712433079773544,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.0.5": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "56f3a9be5c41be3912cabbb35224975a9ef43bbf0ed6e7b68e349c119c2d3778",
+     "norm": 0.0008341668475300986,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.0": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "60f2e8bfd123a9b56ac21809d051681e1b9ce2966aad79a3e7f9dc6605af2520",
+     "norm": 0.00047960177199499616,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.1": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "b74c9af2e874e81575b4e340fc9e8f94ebf0729e2e14038fcee9e5be4d1d494e",
+     "norm": 0.0006179397829696693,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.2": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "22ba7e149110206a9b2b63474618b3e4d054e3d401b50cebc0fe7555b2552c62",
+     "norm": 0.0003276892694033173,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.3": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "2da4990f2a9277535c7c4e172648acfdf2e2be218edbe86bee7c407cfff0bf52",
+     "norm": 0.0004646840734175358,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.4": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "a5b43b5fc2bad1a6cded5a471bce5011f83c3174c10af36c3a414126e2cbbbc6",
+     "norm": 0.00022514118305624027,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.grid.grids.1.5": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "3388fe15ecb674675ad440c36087bf32799a50e2af07eb9d4312987fc9295c38",
+     "norm": 0.0003219858787254598,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5405980e1cdf1e996e3d777953ccd3d9c0da53229faf79fcc92441af028529eb",
+     "norm": 0.3727533142786453,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "1414f5fb699b92906b0cdb7f209fafdb79ff268c176989fd3cc70523f55f7ebe",
+     "norm": 0.1372003876160677,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "929f600d99d0de7d55502a85b560d145b733b3e8007bd8c1a6f331bcbb8774a7",
+     "norm": 0.5993610638268938,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "d2fc544f19163ba267b70cf7064b9388bf04e100a72a8abfb59b5dee5944ea0d",
+     "norm": 0.23582096577267492,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "d5ca1c45368335a5fdbcbc6e8ae6e274dbdc1ceaf215506c94655f685242d853",
+     "norm": 0.0037745471337954912,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "349f7090832f25303841bc770a9d71f52ce8cdf8ab15168f438edcd1c17f4d84",
+     "norm": 0.0015206590122245555,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "30e3f17cfaac749d8957c7a399aee350a18d857dd93c058ec809009f633eb8c8",
+     "norm": 0.005432748024826912,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "1a03b177028a1fe4b2d5f138d8570904a891188abaf24d063d004489ad6ab27d",
+     "norm": 0.0023734902748775585,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "0fa695757c8119c9b8067990f0dbdb067ff7d0471b66fc498566a9c713d1b568",
+     "norm": 0.0015143800475682717,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "825b1f1e2d4b2df8a3d34c31ab5c102e2bd8bb52aedeb8a2f5ec2389e68955dd",
+     "norm": 0.0005039159185177273,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "7572a8d12043204004581578d94b32115f3471f9162160cf706ae902a15d9876",
+     "norm": 0.0012256441178228757,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#0/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "786d23a1dc0166df30ad804eb1c4876629991349d1bed4018c226dbca380d720",
+     "norm": 0.0008177738247838833,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/l1": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "755fa29032cdcab570f0f3c6aae92957bf032e5089a7049395639aadf54a727c",
+     "norm": 0.006674377713352442,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/total": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "236b2dfe926341afa3322dde73de634cd3b257f532b218a550d7abc4e1071eaa",
+     "norm": 0.006760783493518829,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/tv": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "cbea9c7920d31c38affdbd89b1a7da9c6d3800cd31bb5d4601b6adbeb355b4b9",
+     "norm": 8.640562009532005e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._features_dc/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "473114488a9f9b49a94bfcca45700c98a2fb248b93c2dbe709d177e9782b80a1",
+     "norm": 3.256449401596924e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_dc/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "2f50a9d57dc0883f1040efeadda700e69539d9c4d49214ddba07fed1aef73f18",
+     "norm": 7.321691717989418e-10,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_dc/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "503c5c1d54271cff45c9bd88e304c49f93b3cd063a140782ed680c1263e88706",
+     "norm": 4956.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._features_rest/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "c787c8b83232b98e0ba53d03441b847249d8b6cfcda8e294f7905346ed511c4f",
+     "norm": 0.0001319794067434054,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_rest/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "ad0809795359bceff9b9206ba0a9716104078b28a1a1cb8e03d1be10a2487514",
+     "norm": 3.2918064153084878e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_rest/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "503c5c1d54271cff45c9bd88e304c49f93b3cd063a140782ed680c1263e88706",
+     "norm": 4956.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._opacity/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "8a276b2f8e396628e2a57b4b03ce295a2f2f84eebbd23702f2c9bd6d8d364fe5",
+     "norm": 9.701110575096826e-06,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._opacity/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "47c542582001c42f012313d99a017bef5ffe20745f2611f33aed8894e228afd5",
+     "norm": 4.083023295867991e-10,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._opacity/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "503c5c1d54271cff45c9bd88e304c49f93b3cd063a140782ed680c1263e88706",
+     "norm": 4956.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._rotation/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "6f606624ec742cca0b7aaa20361c5d96adf2a2e7070e4234c56f55bb312c523a",
+     "norm": 9.68223938606848e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._rotation/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "e1d6768820632f22e655ab1a753b7e293c7db37f33b95c2ac33bdcef77cff8e5",
+     "norm": 4.198318045082081e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._rotation/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "503c5c1d54271cff45c9bd88e304c49f93b3cd063a140782ed680c1263e88706",
+     "norm": 4956.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._scaling/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "9694268e3fc484b75ce0111fd64a2beabf683c35b19e5651990bd8dc4f8f454c",
+     "norm": 2.6899584894511873e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._scaling/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "d3191ca28d91d8e5d98aa4d657d22264ea3ab4e565ac0956df37809ca52534b3",
+     "norm": 1.3196306023350036e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._scaling/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "503c5c1d54271cff45c9bd88e304c49f93b3cd063a140782ed680c1263e88706",
+     "norm": 4956.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._xyz/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "4413824b7489e9b30a3785a31ad02de7e19f80dce6ac06c19c4aa661aa317a7e",
+     "norm": 0.0025886220878032426,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._xyz/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "7231299ec5ce3a471c184bbb0e67e2af9f0598b1b1e14b449571acb301e38439",
+     "norm": 1.7113021809508996e-06,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._xyz/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "503c5c1d54271cff45c9bd88e304c49f93b3cd063a140782ed680c1263e88706",
+     "norm": 4956.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "a7fc32f3b5a10a4f9836f77087c21173f4dc98a1f77c73223d534b2cee7ffddf",
+     "norm": 0.03528479623643972,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "19e9f0dcbeecc498fc15fd7b7416b0a5ce28be6ffb75383f014b0d82d081ec15",
+     "norm": 0.013155153493266816,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "46e99e2317fec8c5d91312fba35f7a1d8ed55935a07cadd72c86e65681f669ea",
+     "norm": 0.002804016545020127,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "b5a4886cbb8c91d30f3ddfd786717ede5722e6fc4a17ed4bd79846008369371b",
+     "norm": 2.2313325134078282e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "c350837f5698e846288474ab84fcf969946241f71d00b963562831151a4e9776",
+     "norm": 0.00016200657973819432,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "919752ee3924c2efa00bc2fdd9204a95ff34e5ce9abcd30b3090852350dfc9bc",
+     "norm": 5.233703415550343e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "a49a44d32a7f41bd0fd9000359ef05d3c302a2482e330301bee735b179b6feb6",
+     "norm": 0.00017678070966936762,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "e28435ee29a39cf519c17f733066a22b8eed49f33efa805b6ba4c17dcb83de26",
+     "norm": 6.097742975350129e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "481a36d40e2333000c87ed2f2c716e077239f8831e28c65621cfb22dd9b29ed4",
+     "norm": 0.00010069963169849495,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "8c11618c48c373bf834dd66330785c54031e7cae8d275dce27cbb5632f4a7f49",
+     "norm": 1.7964566420085054e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "d6a67e2d0d07e1de423751956aafdf084310085518e2b30e8b24159ddfadbbfe",
+     "norm": 0.00018584483933261085,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "1e10805ff5148f577e8a65ef56b691fa0e8effa862396ac24507c4f44584e4e0",
+     "norm": 1.1389458440007514e-07,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "dc28e554a2be3d8dc1ceaeda0aaff066023fd64a6d9405c013e660a4a03aa596",
+     "norm": 0.00012107995371115199,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "23c62724e8e27344e0218121937ba37403bf43959690bded10f77b7e8aee23e6",
+     "norm": 2.7195602871197794e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "3e173d9e4c2abc4ce59dd7b642bc7333940a9427af909f309f7018ec5609f409",
+     "norm": 0.00012651307343136377,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "fd807a7edc3a42f761fa57e051a5fb35fa0789917d83008564cef137b80e0fac",
+     "norm": 4.07094936030532e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "2c088d16b0e7d2d6fb66f07411a47c7dcfec7d171ee96312c4da10f27a4a7021",
+     "norm": 8.85723499389957e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "3aee5689272a8a4dc20f7d415a353230867a388c2e9fa3902de57824d829b76b",
+     "norm": 1.7639820214290488e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "c111ec121d6e9c69dc6d5fb8b2117e925a839303c981d84d4532bf5c15050641",
+     "norm": 0.00013749579207944499,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "9eb0bddfcd44bf9f61c1ad790fb2816ec940cfa5e361064d730294290ec3a36a",
+     "norm": 3.071979180727821e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "9164697c864013105bf83e7c58624e86a7945ae4d354de11131590dfb1cac078",
+     "norm": 6.544568446286931e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "527a0f9b4d3bf3d4eaaece087b9294fd35f6b617db93f3d9372f004d5810bb6e",
+     "norm": 8.408609624107639e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "9fef87de65c89a4638ab1f55a2c6e65f53a7b446b99917227c0d0722bfd81159",
+     "norm": 0.00014257015195970126,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "1f1e1c8c3ae053994138f2ce7ec10fd8c6be348a3aae6f5fe7dbbff1bfbd6e5c",
+     "norm": 3.539813754284629e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "7f90d6ab4b81e90c96179b8990b666ac44b81a9843b0a8d8542e15c2a7bfccfb",
+     "norm": 6.717364098909319e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "b0c96515198193aa9aa5119bfac066461b57026010ade0e4c712671031ddd15e",
+     "norm": 1.2525834195335476e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "5e155a94ace08548f1a16d3bcaf883d45eeef3ac30cdcefb29ee3efa515f0906",
+     "norm": 8.474547175992537e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "e8a7a8c4d44d5b9924fbf6529d627ffd1a4f3cad5955fbccb4ae6768ee2db864",
+     "norm": 3.318133590660165e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5a7b6aa1d431c2eaf526373860ba5cbdf3ecf84c4816c8ce85bb28b00c74b84e",
+     "norm": 0.07232561690026126,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "fa5aaf6005897e654e7706e0ac9ab90147bb8ab2f746c48f2680fb2ddd5891c0",
+     "norm": 0.06367249550453974,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "8a6f9c4c690a625e0a81742a55caabb77a63b6e1ddd8a532889f2a44586d0f9e",
+     "norm": 0.025433419632069618,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "b7498ad24c243e3726e7e45b8c262f60859185f4cfbc046702b8e0e45f118cc1",
+     "norm": 0.002101743406176973,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "c134a95f3604e9572e462fe5862d36bd7d62e620717bd4ada6ca34e4fa680f56",
+     "norm": 0.10873774588689751,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "d484d8657d747d6a6b778beb29af050cf187368cb2562093bf16d51bc6c04ca6",
+     "norm": 0.3529333129980127,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "d1a214a53c94655de2db20f5d499801f43560d81444615ac826430faaca0915f",
+     "norm": 0.04253934325219466,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "bfb91dd90ca5ac4a5a7eae3e7daf77d4b3bb6304fed6288c6742fd2bdc5560ea",
+     "norm": 0.01611849471717907,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "e129284cabf2b9227689896547fccc28a14e4a2c93561c96edc2372cece386a2",
+     "norm": 0.00031980726728615076,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "b7dabec34db0ff9d2116dfefca9a7c3e682b6aab1a47fb9322a98787bfcb909e",
+     "norm": 1.5721836055324698e-06,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "db26da8b2e17aa3a66ced6e60fbe240307da7eed356c424dbccac26f87d4f155",
+     "norm": 0.00014269004728163315,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "9f90e1fa04c9de043fc1951f44fcaf0bf5e40cc23d634238d54d396ac111183b",
+     "norm": 6.204653582514569e-08,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "1cf5baaf386d24768eb713f04d572dc51fc6c1fe1fb3625c98b00edcc81e91f0",
+     "norm": 0.00042733605510729904,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "eadd8f501bf96c5b8be027fc080c3fdb62333009507814655343ebf82074ac65",
+     "norm": 6.971567396615597e-06,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "2ddb3a46d132bf9746ddde7548e882bcd2f56d1cab0d95270b763a1221f6aa69",
+     "norm": 0.00019499198693301154,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "9cf42f89568f7d5d590772c5397b9b089ce101141125f88cda13aa927c46c1c7",
+     "norm": 4.448759885237901e-07,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5d402bf7f1f181407ccc2d5858edde397a8528f249e054a6b76746590a203335",
+     "norm": 0.0003076387347080684,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "19bca44feb60b758364f300dddd182e1415c7dc4b5d7fb005377ede2b52d4840",
+     "norm": 7.810325207189152e-07,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "ba91920f01780c6f7e24ea89c14e0af36deba803ea030742f33c9ff3c28b9b1d",
+     "norm": 0.00010825533360252839,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "d3143f2d78e3fad347a392b4e7a368310fb6f4a291f720f81b071a0ebec47251",
+     "norm": 3.740516334520715e-08,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "f7720f13c6881c690684268e8e0a7f511ec8141436f047b91e9b29da61ad7ec3",
+     "norm": 0.00024585324808183,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "b85a672a296a1072ab3e4068f1c56f3cf313a3e31b4608bf5f73f70c62bd98e6",
+     "norm": 1.782825051606915e-06,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "206fd4188b63a8a631af0643bc2c99854369d7857a8132d27de3405e873cf8e6",
+     "norm": 0.00016555933158150741,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "c1ff37eee36e8ce6872d09ab94b1f2f444a196c5feca37b56feedf5631c1077b",
+     "norm": 2.2151837968311358e-07,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "8894c65262f29d789d8a8edd57197d3909daba8a60e794fcfc1acc0672cf722b",
+     "norm": 5000.0,
+     "finite": true,
+     "stored": "full"
+    }
+   }
+  },
+  {
+   "step": 1,
+   "phase": "fine",
+   "rng_before": "0a248f05d77de00776e6611a",
+   "rng_after": "0a248f05d77de00776e6611a",
+   "counters": {
+    "optimizer_step/main": 1
+   },
+   "invariants": {
+    "active_sh_degree": 3,
+    "iteration": 5002,
+    "num_gaussians": 70620,
+    "stage_is_fine": 1,
+    "lr/main#1/group0": 0.0002568406846712069,
+    "lr/main#1/group1": 0.0002568406846712069,
+    "lr/main#1/group2": 0.002568406622537586,
+    "lr/main#1/group3": 0.0025,
+    "lr/main#1/group4": 0.000125,
+    "lr/main#1/group5": 0.05,
+    "lr/main#1/group6": 0.005,
+    "lr/main#1/group7": 0.001
+   },
+   "math_mode": {
+    "matmul.allow_tf32": false,
+    "cudnn.allow_tf32": true,
+    "float32_matmul_precision": "highest",
+    "matmul.fp16_reduced_precision_reduction": true,
+    "matmul.bf16_reduced_precision_reduction": true,
+    "sdp.flash": true,
+    "sdp.mem_efficient": true,
+    "sdp.math": true,
+    "cudnn.deterministic": false,
+    "deterministic_algorithms": false
+   },
+   "dtype_traced": false,
+   "tensors": {
+    "buffer/gaussians.deformation.opacity_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      2
+     ],
+     "sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37",
+     "norm": 2.23606797749979,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/gaussians.deformation.pos_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      10
+     ],
+     "sha256": "45128f706b910588ce57d78f623e86fac34220d4ab5ab3d841360f279fc3b281",
+     "norm": 591.2063937407985,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/gaussians.deformation.rotation_scaling_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      2
+     ],
+     "sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37",
+     "norm": 2.23606797749979,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/gaussians.deformation.time_poc": {
+     "kind": "buffer",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "4f3a50d9b70450b2bebc6bdcbdba0393aa974594cd83129aaeabb766f435aa3c",
+     "norm": 9.219544457292887,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians._features_dc": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "0a20abaafca018111175c214f0fdf5079e94659d507c8cc35ea524ed0b7de658",
+     "norm": 0.41850767009651546,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians._features_rest": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "a0eb957ed08c50cd39c4a4cef1fa87a999256de856364d48978fc29f74014e19",
+     "norm": 0.07930103205693743,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians._opacity": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "9c2b6b76d34cd4d352112564969d9c354d53d53c001959e808b739ea587db203",
+     "norm": 4.881243617397993,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians._rotation": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "4f92d563e8ab7c7c7fe3b09597378ae75e4e0fe534e5f7d0090c890f7c15b9c1",
+     "norm": 0.18679732034752952,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians._scaling": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "49def76ad0e2a4e361ab0fd1b5900f52f6c00a7c15d23e19ab2073cf78307a1f",
+     "norm": 0.8021265111802252,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians._xyz": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "610e92b4b44961910d8e6df2b8aca7d69d0c0d89a9033d3e0486c22d3a9a55a7",
+     "norm": 0.04166584034121142,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "49a9d15a0649f635013dc2c06dad4f451ebcac029eb4d09c47171a29a973a3c2",
+     "norm": 0.00031693563210536443,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "b39e39cef52b66a40978fa5b422ff52b63542eed54e242038c05d081b208475c",
+     "norm": 0.002566851066212373,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.aabb": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      2,
+      3
+     ],
+     "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "55746a2edf248a0d32528a02eea39cfcaacbc2b7cc521fd6d424dd62c36f418f",
+     "norm": 0.11643040625790457,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "5194f11c60840b81967672ef38ddc58e5f7d521322c8225acdb313d4cfdb4843",
+     "norm": 0.08430338890585459,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "6b175780021e1b43fb31a487f445103f3b9caadf79788ecfc0be595bc0397490",
+     "norm": 0.07437439796537136,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "0a70f7354136c177e161a94b12513d2c59d880f9a97fad919d8eb3a06e0c028a",
+     "norm": 0.1107177626939066,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "7c2e9f3aa63e2775f58c2fe1897e69474a32840a55d862c9c635ce247afa9f4a",
+     "norm": 0.08493782883804925,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "2615a3026786df99f30f075e3e42419f446bace690d274e386722396500ab79e",
+     "norm": 0.0744923199523197,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "f1e8ba0352999b674e8767aba9be398ca016ac0f0e828012d72e3202a6c23eed",
+     "norm": 0.244280157005483,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "34320a89e037c74719b3c35637df22280147d604428e2a24b0cd4c06f7d8a07b",
+     "norm": 0.1461694679103987,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "07ed8209d4a794fce6f8eec0303197923c985d6e288254330aa83ff131ddeb61",
+     "norm": 0.11341419343746112,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "cdf88947d4248d97d36ae030a502c8179629aec29182f3d8bbba42b409fb0621",
+     "norm": 0.18741656416350383,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "7e2c83f181b983de1be798a0e065bfe3e978d7f1134f69dff430df5d0eba1379",
+     "norm": 0.13567944087689096,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "af82eda4dbd9a24d3d7e2be80ef921aae10d9d1443aa1a51faf6883870dc6ee6",
+     "norm": 0.11080360681443302,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.opacity_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1
+     ],
+     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.opacity_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1,
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "0adfd234c02a2b3bad7097a21eb96255ac0dbede4e449ac75878a716521aa262",
+     "norm": 0.0002645931926504344,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "143d6ce8af711e232aaa5df9ca722ebce2ecadf3dae7505bdecfbb537893aab7",
+     "norm": 0.002247943333701911,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "188933022bb3a0a086183403a98ee4b1224a6e93800572a8caf19e999c452627",
+     "norm": 6.235850472678741e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "4c717b71647b9fc3b7e010289818abc7d555ad1db1e21c34b621397dcf1b8bed",
+     "norm": 0.00044420069282113814,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "7ce2579d8faa7a59e59d6901c1b4f78663f7b3ace62ce61e3ff76f1eb0e059d2",
+     "norm": 0.00032379155641166086,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "d5c577574c45933a9a7bf5526e9d7da98fb62b31677b3dc4b280ff814d111483",
+     "norm": 0.0033850379683074876,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "228457c846552c298f272fd0dc8aca5633fc2f8b083de86f4f49ce2da60ce17b",
+     "norm": 7.594592194574953e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "7d99c36407274ceb80c791fbad1bb5dbf22be6886ac56c79330e151ae555b9da",
+     "norm": 0.0007495742502154003,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "8be84cf5c766398a949d995c1dff7e829d98456ac4e4af19208682f059a334a5",
+     "norm": 0.00033282290079430176,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "f4594056f0d6ad6a08b829bacc86d3b8a4445926a859502c43157888620733cc",
+     "norm": 0.0023869574968720135,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "65fe525656311f525115ee0955bd223ac7e3851e76e507c27358183dc8b50209",
+     "norm": 5.977380050858244e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "9ba895e83bde4be8c2b57ee87aa888bbba4d7beae88bcd82fb520b4a068dddd1",
+     "norm": 0.0004902734348109616,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.shs_deform.1.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      48
+     ],
+     "sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.deformation_net.shs_deform.3.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      48,
+      64
+     ],
+     "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.timenet.0.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.timenet.0.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      64,
+      9
+     ],
+     "sha256": "cfc335996cfae29fdf14fd2db7ea853366d350a5d387aa3c322616e81dacd56b",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.timenet.2.bias": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      32
+     ],
+     "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/main#1/gaussians.deformation.timenet.2.weight": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      32,
+      64
+     ],
+     "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians._features_dc": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "03828bca11134fd0a634d95bec0f9947ad603b344ec0a0e4cf8766ffa543695e",
+     "norm": 0.00016901242822000905,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians._features_rest": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "f9d6e8cf53336029ccb61286bc2039ecd5721f3fd75c6f67af6b30657379bf9f",
+     "norm": 0.0006545822964472165,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians._opacity": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "0056e0299b395125c4046ca9f46df2326c75f3ffd64dbcbabc88a5b242d37bcd",
+     "norm": 4.9473944593858846e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians._rotation": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "df4cc93bde0d5c5e20456bcc7e71d8a76e89d2eb785378b38910f07f194181ba",
+     "norm": 0.0003356932778030405,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians._scaling": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "ef59bc4c8bf21f5915e021f7ef7af5cde17f73f021c4deee188429a9969c5bbd",
+     "norm": 0.00012680253614207534,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians._xyz": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "cf22a335e2c20c37904bf2a866c367a70c8a634d5c6c0e7c20c29f2546e0e0e0",
+     "norm": 0.011747726674424511,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.feature_out.0.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "a55e7565cecadb7a37c2b1050177f4740d85c6e45a22c58d3be991ac1cb7aca6",
+     "norm": 0.04146218583906326,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.feature_out.0.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "4cdf2559412a16d9199aaaac83e11d8a493c0d12dab52cf7d43adea6d7f70305",
+     "norm": 0.005908082410778034,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.0": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "d25baadeab9027f7dda1a9e497a527d83bb0961aacaa8dc5e4e27201642ce33d",
+     "norm": 0.0002149196918868494,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.1": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "39c373bdb23ab8d0ef9d81ab6982b7595af44550d4223b355daefbad955e22dd",
+     "norm": 0.00028586213249558954,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.2": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "dd71aa66fece36d99cb3fa4160bd046ca2c4ccfe82faa113adb3dc92d58b4e6d",
+     "norm": 0.00013208616046189446,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.3": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "ac91d250f214b7fc62f07bc49beefa70fc5b51112089c88fcf0facaece9fbc7f",
+     "norm": 0.00027880305819552337,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.4": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "847f78cacdf55132af168bc5705e9d4f4f7f207a1daf808c51e40e11274396c1",
+     "norm": 0.00020990142175451184,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.0.5": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "75221d23154e72a8d030438d5a74b1838988b2e4cef3ea05dade5fcc10fef0d2",
+     "norm": 0.0001861294464657393,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.0": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "2d1415ff497334156999865447f7b63b53c3e85b2f640e0a13e322d9bbc1724c",
+     "norm": 0.0002814187331639925,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.1": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "7979f76c48f593aacdc86993a2410d550bda7f7b5f3632549999ad1e977fffe3",
+     "norm": 0.0005312181444112806,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.2": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "f391bd2f518cef252db7826b2aa41d7ecb70f11bc7e459749ff5a68b2ba62e69",
+     "norm": 0.00020220061764609546,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.3": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "e9484071999cc5e164285625e511b16918e9bdfd409d7bdc86bfea88d07a1399",
+     "norm": 0.00044252885293780136,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.4": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "be4c1fcbffcf5a75961d130e55ef46cc800acbefc64940213b5a363a77d87437",
+     "norm": 0.00025048142959587904,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.grid.grids.1.5": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "f0b38b3718e3d7f2b44adf3f0668d922812f1c918e8f27863067d3f1664097df",
+     "norm": 0.00035585446890166263,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "f60d1c4628d05decd77d58f6f25cf188d4f807efcc54bf9970fa815acdc74a5d",
+     "norm": 0.08318051653121313,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.pos_deform.1.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "de52b384a24f89414a1087abc7609a74435e8ded051c84479d65a87b819608e0",
+     "norm": 0.029630954704308723,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "b8c0cf26a1851f7d061590cbb1f44a078a909b269afbd9735d80e9911e4b92fe",
+     "norm": 0.14214762965032993,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.pos_deform.3.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "289b8cbadc0cf5abd04d6e17a2476b9ef04ba0ab9ae29b880d9c8730908f25bd",
+     "norm": 0.05625378775452401,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "c37b01f44f20df3275a4bad1039adfc5eb216b1be46211678ecbaa2dce0727a1",
+     "norm": 0.0022025920879562093,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.rotations_deform.1.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "936f24f20840dcf691e14113cf4c584aa01d287f8bd6163ab56bc8236734f4c0",
+     "norm": 0.0007524256692463196,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "121ddef502d2d6101d1ce89e96606b8a6b6d2e087d60e8e9bb4084cd941adb34",
+     "norm": 0.0030625128388370626,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.rotations_deform.3.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "bdf92f9cde519936e515e6dcff4931ab57a274f480e5fa907a96a1b033b692df",
+     "norm": 0.0012025197507380763,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "5017fa3a80c24a3ce2752dd67e5ae7f173a8dc5fcdefc68e47d06c47b2cd8bc9",
+     "norm": 0.0006167583512479224,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.scales_deform.1.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "b04a942d910637bd2ff8d6fe6f788d16d46b47f5fdab853c91b1caeb028403e3",
+     "norm": 0.0002688746147244816,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.bias": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "90db74c923e42015cef73f964a3631801a184d35d09ef42bb9de861e5decdd33",
+     "norm": 0.0005207582673325576,
+     "finite": true,
+     "stored": "full"
+    },
+    "grad/main#1/gaussians.deformation.deformation_net.scales_deform.3.weight": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "4b76b8a431f4cf621269a2acb04edc1478e2ee444db74a53daa49a33363d8091",
+     "norm": 0.0003830031313586019,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/l1": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "d5c8d6ab7e734e5e432c85b2875c7dd889fad22d07dccac0a3f0a6181d3b0005",
+     "norm": 0.006809785962104797,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/total": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "7181cbd994ceddeb19706132c5ca7784201cd8ccef0bc26a0021c8ac51a63d8f",
+     "norm": 0.006896194536238909,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/tv": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "04c33fa29699311bf9d51dd02d5f103915d9306d1650958c2fd4dfe0c03d060a",
+     "norm": 8.64085741341114e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._features_dc/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "d431087e94c38bf82164ae820571aa8f0fa427969d635060151cd061b827364b",
+     "norm": 3.084300571543913e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_dc/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1,
+      3
+     ],
+     "sha256": "cf02f3d13d5f42aeb648530647aad8593b3d3e884c303c6256bd93dafff9f8ac",
+     "norm": 7.317479241046532e-10,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_dc/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "6ddf719151f312cee09b4a8f82c9eacba5e0ed6edf8fcc9c3a6668983a0ee0ed",
+     "norm": 4957.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._features_rest/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "0b4ef66702365b14c94c00ec3b880ff78e859d9b347d49a9c3e5c73a9255c098",
+     "norm": 0.00013201966809233873,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_rest/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      15,
+      3
+     ],
+     "sha256": "0bf628976c981144103e220ebb85c4c326046de8bbd4f1bc224d3f03fe3a8a0a",
+     "norm": 3.290327600606224e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._features_rest/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "6ddf719151f312cee09b4a8f82c9eacba5e0ed6edf8fcc9c3a6668983a0ee0ed",
+     "norm": 4957.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._opacity/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "5bb7267ab6c7e3eed7b2d7e01b2c22a4c7a4091695a7bd74ad7b06cbb5e576b2",
+     "norm": 9.327384363081672e-06,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._opacity/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      1
+     ],
+     "sha256": "68c0888346d761eddbe4f1f585fbc295079e9432028b557f24ab07c6c0973832",
+     "norm": 4.080005215067934e-10,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._opacity/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "6ddf719151f312cee09b4a8f82c9eacba5e0ed6edf8fcc9c3a6668983a0ee0ed",
+     "norm": 4957.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._rotation/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "467956ce1db97e90047fa8871579439fb9744bb57241fd7a0a2c3e40bc4e527e",
+     "norm": 9.296494544169653e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._rotation/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      4
+     ],
+     "sha256": "12e86f87647eadaca4e5b49685f6759741b9dfd05f2cc70fae43d30bc53855e0",
+     "norm": 4.194987314108988e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._rotation/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "6ddf719151f312cee09b4a8f82c9eacba5e0ed6edf8fcc9c3a6668983a0ee0ed",
+     "norm": 4957.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._scaling/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "58ed35854a72f3eb212ab7898650db75f6da33395b4314b2ac3e324ac008ca26",
+     "norm": 2.6762127482953612e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._scaling/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "be04e32095cf31251d7817a8c2e328e420916cdb1289a2eb283d6381d5861f5d",
+     "norm": 1.318666207680176e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._scaling/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "6ddf719151f312cee09b4a8f82c9eacba5e0ed6edf8fcc9c3a6668983a0ee0ed",
+     "norm": 4957.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians._xyz/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "dc64db31ceb11825525422014b76e798cff43e567b15c5560b898f7d0d719c5a",
+     "norm": 0.0025326513870673304,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._xyz/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      70620,
+      3
+     ],
+     "sha256": "5dceb1a8773f4d646baea7fad8c6631fad4473cf930f77d7c71eaf2f3fb2e979",
+     "norm": 1.7106553175725028e-06,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians._xyz/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "6ddf719151f312cee09b4a8f82c9eacba5e0ed6edf8fcc9c3a6668983a0ee0ed",
+     "norm": 4957.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "604b345caf0b650c87e0c186cd5d03395fd9f3c0dd8071caa8ba768b25236961",
+     "norm": 0.03282654610129412,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "79f2fcc45e0a98c9beeeb7c3b345ecd4740ce23698bdd0367e329d863fcc0611",
+     "norm": 0.013142407493066308,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "9693ecd90229bc253ed0c31c6e9f1f6286dca90ab5389d6141fba1d8258db672",
+     "norm": 0.002580783110390551,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "76b625fa0b1fb02f6f3641e1910c750d88730ebb3c90b0196b8b19b90e00fe37",
+     "norm": 2.2292234674165933e-05,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.feature_out.0.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "2c68533a2ba0a1b72f7d2c52413c0a971615b8d9f0af5c0e4033a844aee0de01",
+     "norm": 0.0001476667799657762,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "e02df6327a66a637076cd247c1ea69efa3c140f58f7c9b492670e3e1fba56e85",
+     "norm": 5.228697112754956e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.0/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "940d9cb675ccd76a153e78a9fff617f9db55fd02089aea09b082cb828abdd085",
+     "norm": 0.0001626908624782075,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "43aea26535237c7adb2d9d09d79649bc909ccb35a99c6e42fc7fddf40dd68cc6",
+     "norm": 6.091799321516223e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.1/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "51efda8437a6714c07876a0954dfb5ade69783475e9c9d4cda0ee9d6ea3b568c",
+     "norm": 9.101979126103257e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "b3cbde5d95e7cc562c342bd5adbebc51e298c939b9746b5892592ce1c12fcb11",
+     "norm": 1.7947188982067044e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.2/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "46013319469acc838e97e9818f9375592e331d207e1c744405c30f1c3fa676b7",
+     "norm": 0.00017144401832476448,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      64,
+      64
+     ],
+     "sha256": "620b18b1b22e9e80dca068842757bc00053bae870cea3ad0416148f685a484e2",
+     "norm": 1.1378413646586821e-07,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.3/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "50366fa87262fed9b924b0bb9ca306294861ca01af3947096bf1b13107978108",
+     "norm": 0.00010907202635830976,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "a6d21a087cf88eab7c399093c420bd0bc5a534bcb2c7aa79eaf8403ff505d90a",
+     "norm": 2.71713132665898e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.4/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "d69b08d9abc5a87262538a3aa1c239bad3061f8a9efcc662f8bac6b876933fda",
+     "norm": 0.00011366895907290506,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      64
+     ],
+     "sha256": "924deb8d8822ba9bfb919a6c67820cca225524983e45ea5de673ad0baa167759",
+     "norm": 4.067059502018705e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.0.5/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "e498bbbe9e0d259b8a8aa8dd7b0c262c7f76b6d2af3effc555f34780e6b2af2f",
+     "norm": 8.661317734090778e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "17164bcdea0ab524488c06a9189ba95b3036bb0370ce992f39f53f4ec29e2e2c",
+     "norm": 1.7624377109998277e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.0/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "0e87fa287219e77bfa0946d38a033aa1a8346a7f95eb8fe71c01575632e9dd15",
+     "norm": 0.0001434830328810717,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "eed95f1a202c3b2a1a6214f6a9d4da791cb57e7a0cb9fcf5e477728537b5afb9",
+     "norm": 3.069802518534994e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.1/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "73e961c5626b9b6d8263448d72abc211f5147cee4ada236b14eb257e525004fe",
+     "norm": 6.0972757496561616e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "fed34f41a0c198977702bbeee8c58e8a01cdd95ca910a0e4d52aa6a85020fe02",
+     "norm": 8.400942515129658e-09,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.2/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "ee63a97472449fbe89a90a92d21d9b04b800d4ff6e1dea16fb075212f6392267",
+     "norm": 0.00013833964796691853,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "sha256": "eccea5632b2e0c5a8e9ac06ee0809b260f931060a33f08291d535e47a7d513da",
+     "norm": 3.539077926790593e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.3/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "f163cd95d3272d41494c91af099d6b4b934a7c6f71289b3e8f6324207fbcee31",
+     "norm": 6.206659821446624e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "733e5abadf37e13a13e3d3680540c9f1b3db66e40e58ce0c082056b69bbc550e",
+     "norm": 1.2515581665206014e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.4/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "1e2a9ffc43955dd6229a46e09045c4dcf02d65b33f199beb479d1642f4d0e9bc",
+     "norm": 7.937656164653915e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1,
+      32,
+      25,
+      128
+     ],
+     "sha256": "c919d7f0281ce4aa57d4916e201082e65a2a06178794c5edbaf978b5432bfa7a",
+     "norm": 3.315770681049345e-08,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/main/gaussians.deformation.deformation_net.grid.grids.1.5/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "9f01b535c7d3a668d901e79adc141bd9a0ce551dbac736fc4a1ddb5ef659806e",
+     "norm": 0.06684474875323075,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "55cd636f9e0d942ff074acfbcf57da529b9c3b5dce0c7bb61b11e0ea5a810254",
+     "norm": 0.06361023466153314,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "f97c8eb9671f00b5e35fc636fdb440b262c1339de3f4d9bb083e1122ecc1e21b",
+     "norm": 0.023594052414678438,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "6a73498ab8d3997b0b20205f6c4344590e8ff453e618b34b2eb251012e3ccf87",
+     "norm": 0.0020996852749051264,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.1.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "246927d0d5eb3c3cb491cb3757e57ee337491adcb28ae61b9d530ae06fabfd18",
+     "norm": 0.10231734668771188,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "c5fc376475c4f379beafd1d316c34bda981aef57d42cdf7579ff872857211de9",
+     "norm": 0.35259388985136725,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "e5020216d7efce97ff11b10b394b0555441aca8bf790edee401c3105832b1f90",
+     "norm": 0.040201318967527294,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "96f87f17beeca81dd43e36bd826f204de8129d48ab88fe182732f2e07a379717",
+     "norm": 0.016103000349831916,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.pos_deform.3.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "e14333c59497343c3639f25a67f68c8b3429c0a8af132431d15ba539c5c62302",
+     "norm": 0.00020470878797800265,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "46f03a0e5843c36b3baebaa8a1764356af2b2e64d49cbd9effbd7a12573f3ab8",
+     "norm": 1.572272548090875e-06,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "91209a2edb6357de8a88faab40e3b25f46eef0b08c4c5c8415149b92bc390ef0",
+     "norm": 0.00010891534883503625,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "dc071da2b8b5e1a7e666742aa27eb552d7cee272e5d9e50015c35757a0c7f077",
+     "norm": 6.203248872533092e-08,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.1.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "0a16540c30b1474d16f8710295eef94c1cd97e3bc062d27c0edbc806fdbf7eae",
+     "norm": 0.0002753091521860157,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4
+     ],
+     "sha256": "13b8f1cd803a9616cad73c6d5e6bfe1cfa6c9a714524e46d080e6276e86cb512",
+     "norm": 6.97076457846184e-06,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "f2cb507d46d585bfdd5979e190788392958dbcec64188c8551251806647c28cd",
+     "norm": 0.0001233649935869138,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      4,
+      64
+     ],
+     "sha256": "0cc3250d317f99128ddc739fa370c9473f57f33b23120c59f50f5b280584a65b",
+     "norm": 4.447398610972505e-07,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.rotations_deform.3.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "89a41fea153ecc4aedef8048c061b677bf01c036bb7e019188e7340365768204",
+     "norm": 0.0003222219988468975,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64
+     ],
+     "sha256": "2a18f10c64206d690337a7b9543c459ff99d7f056d852de8a496c2cf30b1bfd7",
+     "norm": 7.803136740828129e-07,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "5a8e7113620d0db808b575ce790e0990da2e055ff1a2acbdfefc46fecdab8f9b",
+     "norm": 0.000108760784091791,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      64,
+      64
+     ],
+     "sha256": "b6e11ae4d326813311a26346532f8a13d483274c9f39a0957fecb33bc7ed342d",
+     "norm": 3.736944565253137e-08,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.1.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "cb4484bfc6f9e6ac448f2bed720cc7c1d41eea77fdf3250edd61b14e087a0d1e",
+     "norm": 0.00026052688406623436,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3
+     ],
+     "sha256": "fb64608354d1fce01a55fc912db2b3537ed1f2dc0c9ea50e63b14aeb3e7459fd",
+     "norm": 1.7812314785807506e-06,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.bias/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "88f7f0d151d79110bc6ac063d59eee0d3c76c99580d44a97be695ee444f99f2e",
+     "norm": 0.0001733459793546703,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      3,
+      64
+     ],
+     "sha256": "ae469175974c09e5eab5af50f7d0d4075a6633a90edbc8ffba2a97dfc13fd34b",
+     "norm": 2.2131825663013343e-07,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/main/gaussians.deformation.deformation_net.scales_deform.3.weight/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "10dfeaef268fc2e9202d2b0aef1320a3cc212d4bc2608d49201a52db75949804",
+     "norm": 5001.0,
+     "finite": true,
+     "stored": "full"
+    }
+   }
+  }
+ ],
+ "dtype_ops": {
+  "aten._foreach_sqrt.default:float32": 32,
+  "aten._to_copy.default:float32": 5,
+  "aten.abs.default:float32": 7,
+  "aten.add.Tensor:float32": 73,
+  "aten.add_.Tensor:float32": 15,
+  "aten.addmm.default:float32": 7,
+  "aten.alias.default:float32": 3,
+  "aten.cat.default:float32": 7,
+  "aten.clamp_min.default:float32": 1,
+  "aten.clone.default:float32": 80,
+  "aten.copy_.default:float32": 2,
+  "aten.cos.default:float32": 6,
+  "aten.detach.default:float32": 174,
+  "aten.div.Scalar:float32": 19,
+  "aten.div.Tensor:float32": 5,
+  "aten.exp.default:float32": 1,
+  "aten.expand.default:float32": 20,
+  "aten.full.default:float32": 2,
+  "aten.grid_sampler_2d.default:float32": 12,
+  "aten.grid_sampler_2d_backward.default:float32": 24,
+  "aten.index.Tensor:float32": 12,
+  "aten.index_put.default:float32": 12,
+  "aten.lift_fresh.default:float32": 11,
+  "aten.linalg_vector_norm.default:float32": 1,
+  "aten.masked_fill_.Scalar:float32": 1,
+  "aten.mean.default:float32": 19,
+  "aten.mm.default:float32": 14,
+  "aten.mul.Scalar:float32": 12,
+  "aten.mul.Tensor:float32": 81,
+  "aten.neg.default:float32": 34,
+  "aten.new_empty_strided.default:float32": 2,
+  "aten.new_zeros.default:float32": 12,
+  "aten.ones_like.default:float32": 2,
+  "aten.pow.Tensor_Scalar:float32": 24,
+  "aten.reciprocal.default:float32": 1,
+  "aten.relu.default:float32": 6,
+  "aten.repeat.default:float32": 1,
+  "aten.rsub.Scalar:float32": 6,
+  "aten.scalar_tensor.default:float32": 1,
+  "aten.select.int:float32": 4,
+  "aten.sgn.default:float32": 7,
+  "aten.sigmoid.default:float32": 1,
+  "aten.sigmoid_backward.default:float32": 1,
+  "aten.sin.default:float32": 6,
+  "aten.slice.Tensor:float32": 71,
+  "aten.slice_backward.default:float32": 52,
+  "aten.squeeze.default:float32": 12,
+  "aten.squeeze.dim:float32": 16,
+  "aten.sub.Tensor:float32": 73,
+  "aten.sum.dim_IntList:float32": 11,
+  "aten.t.default:float32": 35,
+  "aten.threshold_backward.default:float32": 6,
+  "aten.transpose.int:float32": 24,
+  "aten.unsqueeze.default:float32": 30,
+  "aten.view.default:float32": 87,
+  "aten.where.self:float32": 1,
+  "aten.zeros.default:float32": 12,
+  "aten.zeros_like.default:float32": 4
+ }
+}

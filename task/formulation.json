@@ -1,0 +1,9 @@
+{
+  "schema": "formulation@1",
+  "evaluator_sha256": "55075248150458194c5926f5c3e43dee0073616b4772dc142f172fbb5780a8d2",
+  "scenes": [
+    "bouncingballs",
+    "lego"
+  ],
+  "sigma_k": 3.0
+}

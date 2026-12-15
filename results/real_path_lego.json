@@ -1,0 +1,14 @@
+{
+  "scene": "lego",
+  "train_sec": 61.38,
+  "total_with_resume_eval_sec": 136.39,
+  "resume_ok": true,
+  "metrics": {
+    "SSIM": 0.9375613927841187,
+    "PSNR": 25.035940170288086,
+    "LPIPS-vgg": 0.05656597018241882,
+    "LPIPS-alex": 0.0384206660091877,
+    "MS-SSIM": 0.9533823728561401,
+    "D-SSIM": 0.02330883778631687
+  }
+}
