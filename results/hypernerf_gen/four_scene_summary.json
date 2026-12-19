@@ -66,37 +66,53 @@
     }
   },
   "broom2": {
-    "ref_train_s": 973.94,
-    "opt_train_s": 106.2,
-    "e2e_speedup": 9.17,
-    "steady_N": 67972,
-    "ref_steady_ms": 57.901,
-    "opt_steady_ms": 5.11,
-    "steady_speedup": 11.33,
+    "num_runs": 3,
+    "ref_train_s": 975.109,
+    "opt_train_s": 107.079,
+    "e2e_speedup": 9.11,
+    "e2e_speedup_trials": [
+      9.22,
+      9.17,
+      8.93
+    ],
+    "steady_N": 68356,
+    "ref_steady_ms": 57.194,
+    "opt_steady_ms": 5.166,
+    "steady_speedup": 11.08,
+    "steady_speedup_trials": [
+      10.62,
+      11.33,
+      11.29
+    ],
     "default_off_ok": true,
-    "ref_final_N": 94222,
-    "opt_final_N": 90488,
+    "ref_final_N": 93905,
+    "opt_final_N": 94511,
     "ref_metrics": {
-      "PSNR": 22.04479,
-      "MS-SSIM": 0.69034,
-      "SSIM": 0.367685,
-      "LPIPS-vgg": 0.554755,
-      "LPIPS-alex": 0.544764
+      "PSNR": 22.042744,
+      "MS-SSIM": 0.689667,
+      "SSIM": 0.367349,
+      "LPIPS-vgg": 0.555823,
+      "LPIPS-alex": 0.546187
     },
     "opt_metrics": {
-      "PSNR": 22.018935,
-      "MS-SSIM": 0.690721,
-      "SSIM": 0.367405,
-      "LPIPS-vgg": 0.555296,
-      "LPIPS-alex": 0.545276
+      "PSNR": 21.93901,
+      "MS-SSIM": 0.687289,
+      "SSIM": 0.366166,
+      "LPIPS-vgg": 0.556863,
+      "LPIPS-alex": 0.548859
     },
     "delta_metrics": {
-      "PSNR": -0.025855,
-      "MS-SSIM": 0.000381,
-      "SSIM": -0.00028,
-      "LPIPS-vgg": 0.000541,
-      "LPIPS-alex": 0.000512
-    }
+      "PSNR": -0.103734,
+      "MS-SSIM": -0.002378,
+      "SSIM": -0.001183,
+      "LPIPS-vgg": 0.00104,
+      "LPIPS-alex": 0.002672
+    },
+    "delta_psnr_trials": [
+      -0.094,
+      -0.026,
+      -0.191
+    ]
   },
   "vrig-3dprinter": {
     "ref_train_s": 1285.328,

@@ -1,0 +1,172 @@
+{
+  "num_runs": 3,
+  "runs": [
+    {
+      "trial": 1,
+      "steady_N": 69124,
+      "ref_steady_ms": 57.048,
+      "opt_steady_ms": 5.372,
+      "steady_speedup": 10.6195,
+      "ref_train_s": 981.875,
+      "opt_train_s": 106.499,
+      "e2e_speedup": 9.2196,
+      "ref_final_N": 91430,
+      "opt_final_N": 93836,
+      "ref_metrics": {
+        "PSNR": 21.962838,
+        "MS-SSIM": 0.687118,
+        "SSIM": 0.365983,
+        "LPIPS-vgg": 0.557785,
+        "LPIPS-alex": 0.548167
+      },
+      "opt_metrics": {
+        "PSNR": 21.868637,
+        "MS-SSIM": 0.684591,
+        "SSIM": 0.365234,
+        "LPIPS-vgg": 0.557981,
+        "LPIPS-alex": 0.550773
+      },
+      "delta_metrics": {
+        "PSNR": -0.094201,
+        "MS-SSIM": -0.002527,
+        "SSIM": -0.000749,
+        "LPIPS-vgg": 0.000196,
+        "LPIPS-alex": 0.002606
+      }
+    },
+    {
+      "trial": 2,
+      "steady_N": 67972,
+      "ref_steady_ms": 57.901,
+      "opt_steady_ms": 5.11,
+      "steady_speedup": 11.3309,
+      "ref_train_s": 973.94,
+      "opt_train_s": 106.2,
+      "e2e_speedup": 9.1708,
+      "ref_final_N": 94222,
+      "opt_final_N": 90488,
+      "ref_metrics": {
+        "PSNR": 22.04479,
+        "MS-SSIM": 0.69034,
+        "SSIM": 0.367685,
+        "LPIPS-vgg": 0.554755,
+        "LPIPS-alex": 0.544764
+      },
+      "opt_metrics": {
+        "PSNR": 22.018935,
+        "MS-SSIM": 0.690721,
+        "SSIM": 0.367405,
+        "LPIPS-vgg": 0.555296,
+        "LPIPS-alex": 0.545276
+      },
+      "delta_metrics": {
+        "PSNR": -0.025855,
+        "MS-SSIM": 0.000381,
+        "SSIM": -0.00028,
+        "LPIPS-vgg": 0.000541,
+        "LPIPS-alex": 0.000512
+      }
+    },
+    {
+      "trial": 3,
+      "steady_N": 67972,
+      "ref_steady_ms": 56.632,
+      "opt_steady_ms": 5.017,
+      "steady_speedup": 11.288,
+      "ref_train_s": 969.513,
+      "opt_train_s": 108.537,
+      "e2e_speedup": 8.9326,
+      "ref_final_N": 96063,
+      "opt_final_N": 99208,
+      "ref_metrics": {
+        "PSNR": 22.120604,
+        "MS-SSIM": 0.691543,
+        "SSIM": 0.368379,
+        "LPIPS-vgg": 0.55493,
+        "LPIPS-alex": 0.545631
+      },
+      "opt_metrics": {
+        "PSNR": 21.929459,
+        "MS-SSIM": 0.686555,
+        "SSIM": 0.365859,
+        "LPIPS-vgg": 0.557313,
+        "LPIPS-alex": 0.550529
+      },
+      "delta_metrics": {
+        "PSNR": -0.191145,
+        "MS-SSIM": -0.004988,
+        "SSIM": -0.00252,
+        "LPIPS-vgg": 0.002383,
+        "LPIPS-alex": 0.004898
+      }
+    }
+  ],
+  "mean": {
+    "steady_N": 68356,
+    "ref_steady_ms": 57.194,
+    "opt_steady_ms": 5.166,
+    "steady_speedup": 11.08,
+    "ref_train_s": 975.109,
+    "opt_train_s": 107.079,
+    "e2e_speedup": 9.11,
+    "ref_final_N": 93905,
+    "opt_final_N": 94511,
+    "ref_metrics": {
+      "PSNR": 22.042744,
+      "MS-SSIM": 0.689667,
+      "SSIM": 0.367349,
+      "LPIPS-vgg": 0.555823,
+      "LPIPS-alex": 0.546187
+    },
+    "opt_metrics": {
+      "PSNR": 21.93901,
+      "MS-SSIM": 0.687289,
+      "SSIM": 0.366166,
+      "LPIPS-vgg": 0.556863,
+      "LPIPS-alex": 0.548859
+    },
+    "delta_metrics": {
+      "PSNR": -0.103734,
+      "MS-SSIM": -0.002378,
+      "SSIM": -0.001183,
+      "LPIPS-vgg": 0.00104,
+      "LPIPS-alex": 0.002672
+    }
+  },
+  "std_sample": {
+    "steady_N": 665.1,
+    "ref_steady_ms": 0.647,
+    "opt_steady_ms": 0.184,
+    "steady_speedup": 0.4,
+    "ref_train_s": 6.263,
+    "opt_train_s": 1.272,
+    "e2e_speedup": 0.15,
+    "ref_final_N": 2332.7,
+    "opt_final_N": 4399.0,
+    "ref_metrics": {
+      "PSNR": 0.078903,
+      "MS-SSIM": 0.002288,
+      "SSIM": 0.001233,
+      "LPIPS-vgg": 0.001701,
+      "LPIPS-alex": 0.001768
+    },
+    "opt_metrics": {
+      "PSNR": 0.075603,
+      "MS-SSIM": 0.00313,
+      "SSIM": 0.001118,
+      "LPIPS-vgg": 0.001398,
+      "LPIPS-alex": 0.003106
+    },
+    "delta_metrics": {
+      "PSNR": 0.083056,
+      "MS-SSIM": 0.002688,
+      "SSIM": 0.001181,
+      "LPIPS-vgg": 0.001176,
+      "LPIPS-alex": 0.002194
+    }
+  },
+  "ratio_of_means": {
+    "steady_speedup": 11.07,
+    "e2e_speedup": 9.11
+  }
+}
