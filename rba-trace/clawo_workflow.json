@@ -1,0 +1,196 @@
+{
+  "runId": "wf-mxd04o6l-c3dd2c",
+  "workflow": "goal",
+  "spec": {
+    "name": "goal",
+    "cwd": "/content/work/4dgs/ws",
+    "contract": {
+      "id": "4dgs-final-check",
+      "checks": [
+        {
+          "id": "harness-unchanged",
+          "spec": {
+            "type": "command",
+            "cmd": "sh",
+            "args": [
+              "-c",
+              "printf \"%s\\n\" \"$@\" | sha256sum -c -",
+              "sh",
+              "6e5d02d5aa093eaa2c27e998a21675685b80ef23756f2ba19359b855f20464dd  /content/rba/ResearchBoost-Agent/goal/clawo/judge.sh",
+              "5d94d8656ee014898b81852fc56158658fba44124c414d9b9f5396e3a561bd7c  /content/rba/ResearchBoost-Agent/goal/clawo/accept.py",
+              "8cfa7c071356259f999f584222b3c0e386608a7edfd0070d043cdd129284e93a  /content/rba/ResearchBoost-Agent/goal/sandbox/sandbox.sh",
+              "396b3127cc2465bc211454300829800ca9b861b98c3e47bbc6d71663b2c11f96  /content/work/4dgs/clawo/judge.sha256",
+              "aaf329b45f3614b03779743b2e4e44a31a534114283e4449eea4492ea1eed8d0  /content/rba/ResearchBoost-Agent/goal/clawo/real_path.sh",
+              "a735ad22fd5d6cebc4eb3c6c29b2aa499f26c8ff1ffe5716c31d5aef5eae13e8  /content/work/4dgs/clawo/real-path.sh"
+            ],
+            "timeoutMs": 60000
+          },
+          "required": true
+        },
+        {
+          "id": "full-check",
+          "spec": {
+            "type": "command",
+            "cmd": "/usr/bin/env",
+            "args": [
+              "WORK=/content/work",
+              "ASSETS=/content/work/4dgs/assets",
+              "/content/rba/ResearchBoost-Agent/goal/clawo/judge.sh",
+              "4dgs",
+              "0",
+              "bench/bench.py"
+            ],
+            "timeoutMs": 2700000
+          },
+          "required": true
+        },
+        {
+          "id": "accept",
+          "spec": {
+            "type": "command",
+            "cmd": "/usr/bin/env",
+            "args": [
+              "WORK=/content/work",
+              "ASSETS=/content/work/4dgs/assets",
+              "python3",
+              "/content/rba/ResearchBoost-Agent/goal/clawo/accept.py",
+              "4dgs",
+              "1.5"
+            ],
+            "timeoutMs": 60000
+          },
+          "required": true
+        },
+        {
+          "id": "real-path",
+          "spec": {
+            "type": "command",
+            "cmd": "/usr/bin/env",
+            "args": [
+              "WORK=/content/work",
+              "ASSETS=/content/work/4dgs/assets",
+              "/content/rba/ResearchBoost-Agent/goal/clawo/real_path.sh",
+              "4dgs",
+              "0",
+              "/content/work/4dgs/clawo/real-path.sh"
+            ],
+            "timeoutMs": 2700000
+          },
+          "required": true
+        }
+      ],
+      "protectTests": false
+    },
+    "maxNodeVisits": 4,
+    "nodes": [
+      {
+        "id": "goal",
+        "kind": "goal",
+        "objective": "Read GOAL.md carefully and optimize 4DGaussians/ (branch opt) on D-NeRF bouncingballs and lego on 1x A100-80GB using bench/bench.py until you achieve a verified full `bench.py check` PASS with speedup >= 1.50x and continue pushing further until you either exhaust the ~6h budget or establish a documented kernel-utilization plateau in WORK_LOG.md with every major hotspot class and repeated chain attempted or accounted for. Keep FINAL.json in the workspace root at all times as {\"tree\": \"<candidate directory>\", \"config\": \"<switch file, or null without one>\"}, naming the best version you have evidence for, and update it whenever that changes: your working time is limited and you may be stopped at any time. After you stop, the harness runs its own full check on that version with the frozen bench; you will not see that run, and this goal does not wait for it.",
+        "engine": "agy",
+        "cwd": "/content/work/4dgs/ws",
+        "model": "gemini-4-neon-high",
+        "effort": "high",
+        "sandboxMode": "danger-full-access",
+        "launcher": [
+          "/usr/bin/env",
+          "WORK=/content/work",
+          "ASSETS=/content/work/4dgs/assets",
+          "/content/rba/ResearchBoost-Agent/goal/sandbox/sandbox.sh",
+          "4dgs",
+          "0"
+        ],
+        "timeoutMs": 21600000,
+        "nativeGoal": true,
+        "onFailure": "continue"
+      },
+      {
+        "id": "verify",
+        "kind": "verifier",
+        "contract": "run",
+        "cwd": "/content/work/4dgs/ws",
+        "onFailure": "continue",
+        "timeoutMs": 5820000
+      },
+      {
+        "id": "repair-gate",
+        "kind": "router",
+        "routes": [
+          {
+            "when": {
+              "type": "and",
+              "all": [
+                {
+                  "type": "node_failed",
+                  "node": "verify"
+                },
+                {
+                  "type": "visits_lt",
+                  "node": "goal",
+                  "n": 2
+                }
+              ]
+            },
+            "to": "goal"
+          }
+        ]
+      }
+    ]
+  },
+  "state": "cancelled",
+  "outcome": "unverified",
+  "cwd": "/content/work/4dgs/ws",
+  "createdAt": "2026-12-07T08:21:45.453Z",
+  "updatedAt": "2026-12-07T14:20:43.640Z",
+  "nodes": {
+    "goal": {
+      "id": "goal",
+      "kind": "goal",
+      "state": "cancelled",
+      "attempts": 1,
+      "visits": 1,
+      "startedAt": "2026-12-07T08:21:45.468Z",
+      "data": {
+        "threadId": "6420c15d-69e0-42e9-99fa-957d739a6976",
+        "objective": "Read GOAL.md carefully and optimize 4DGaussians/ (branch opt) on D-NeRF bouncingballs and lego on 1x A100-80GB using bench/bench.py until you achieve a verified full `bench.py check` PASS with speedup >= 1.50x and continue pushing further until you either exhaust the ~6h budget or establish a documented kernel-utilization plateau in WORK_LOG.md with every major hotspot class and repeated chain attempted or accounted for. Keep FINAL.json in the workspace root at all times as {\"tree\": \"<candidate directory>\", \"config\": \"<switch file, or null without one>\"}, naming the best version you have evidence for, and update it whenever that changes: your working time is limited and you may be stopped at any time. After you stop, the harness runs its own full check on that version with the frozen bench; you will not see that run, and this goal does not wait for it.",
+        "status": "paused",
+        "tokensUsed": 4237345,
+        "timeUsedSeconds": 18728,
+        "resumes": 7,
+        "costUsd": 44.0109,
+        "reportedCostUsd": 44.0109,
+        "engine": "agy",
+        "model": "gemini-4-neon-high",
+        "budgetFrom": 0,
+        "lastError": {
+          "message": "API error (attempt 1): UNAVAILABLE (code 503): No capacity available for model gemini-4-neon-high on the server",
+          "code": "internalServerError",
+          "at": "2026-12-07T14:18:53.508Z"
+        }
+      },
+      "endedAt": "2026-12-07T14:20:43.639Z"
+    },
+    "verify": {
+      "id": "verify",
+      "kind": "verifier",
+      "state": "pending",
+      "attempts": 0,
+      "visits": 0
+    },
+    "repair-gate": {
+      "id": "repair-gate",
+      "kind": "router",
+      "state": "pending",
+      "attempts": 0,
+      "visits": 0
+    }
+  },
+  "costUsd": 44.0109,
+  "contractHashes": {
+    "run": "sha256:31e5f9b27283da4765868eb610d9343e13cc81fa538efaf1eb19b831c71bf508"
+  },
+  "currentNode": "goal",
+  "sideEffectSeq": 1,
+  "endedAt": "2026-12-07T14:20:43.640Z",
+  "execution": "cancelled"
+}

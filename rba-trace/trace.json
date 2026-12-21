@@ -1,0 +1,172 @@
+{
+  "schema": "rba-trace@1",
+  "task": "4dgs",
+  "exported_at_utc": "2026-12-21T03:36:18Z",
+  "engines": [
+    "agy"
+  ],
+  "models": [
+    "gemini-4-neon-high"
+  ],
+  "final_verdict": {
+    "status": "PASS",
+    "final": true,
+    "speedup": 14.7124,
+    "reference_s_per_iter": null,
+    "candidate_s_per_iter": null,
+    "measured_tier": "N1",
+    "verdict": null,
+    "evaluator_sha256": "55075248150458194c5926f5c3e43dee0073616b4772dc142f172fbb5780a8d2",
+    "source_digest": "fb72ba4f52ff85c0bc1abd2a133b54f6997149a9f2e4ca9419f5e5bb8fc3b93a",
+    "peak_memory": null
+  },
+  "telemetry": {
+    "session_count": 0,
+    "llm_requests": 0,
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "tool_calls_total": 0,
+    "tool_calls_by_name": {},
+    "first_timestamp": null,
+    "last_timestamp": null,
+    "elapsed_minutes": null,
+    "raw_kb": 0.0,
+    "compressed_kb": 0.0
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "heading": "Round 0 — Baseline Profile (`runs/r0_baseline/prof`)",
+      "outcome": "baseline",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 2,
+      "heading": "Round 1 — GPU-Resident Cameras & Sync-Free Training Loop (`OPT_GPU_CAMERAS`, `OPT_NO_SYNC_LOOP`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 3,
+      "heading": "Round 2 — Dead Computation Elimination & FusedAdam (`OPT_CLEAN_DEFORM`, `OPT_FUSED_ADAM`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 4,
+      "heading": "Round 3 — Fused CUDA HexPlane & Multi-Plane Regularization (`OPT_FUSED_HEXPLANE`, `OPT_FUSED_REGULATION`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 5,
+      "heading": "Round 4 — Single-Launch MegaAdam & Fused Deformation MLP (`OPT_MEGA_ADAM`, `OPT_DEFORM_MLP`, `OPT_MLP_TF32`)",
+      "outcome": "failed_or_reverted",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 6,
+      "heading": "Round 5 — Custom Fast Gaussian Rasterizer (`OPT_FAST_RASTER`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 7,
+      "heading": "Round 6 — Fused Tail Ops, Zero-Launch Memset, Fast C++ MegaAdam, HexPlane v2 & Zero-Copy Split SH (`OPT_FUSED_TAIL`, `OPT_ZERO_COPY_SH`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": 108.0
+    },
+    {
+      "index": 8,
+      "heading": "Round 7 — Fast Rasterizer v2, Contiguous Cameras & Zero-Spill Deform Heads Bwd (`OPT_FAST_RASTER_V2`)",
+      "outcome": "failed_or_reverted",
+      "max_mentioned_speedup": 216.0
+    },
+    {
+      "index": 9,
+      "heading": "Round 8 — Fast Rasterizer v3 & Unified HexPlane+MLP+Act Pipeline (`OPT_FAST_RASTER_V3`, `OPT_FUSED_PIPELINE`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": 16.0
+    },
+    {
+      "index": 10,
+      "heading": "Round 9 — HexPlane v3 Bandwidth/Tiling & Pure C++ Autograd (`OPT_FUSED_HEXPLANE_V3`, `OPT_CPP_AUTOGRAD`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": 32.0
+    },
+    {
+      "index": 11,
+      "heading": "Round 10 — Warp-Independent Rasterizer v4, Low-Reg HexPlane Bwd v4, Direct-Grad C++ Autograd & Persistent C++ Plans (`OPT_FAST_RASTER_V4`, `OPT_HEXPLANE_BWD_V4`, `OPT_DIRECT_GRAD`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": 16.0
+    },
+    {
+      "index": 12,
+      "heading": "Round 11 — Fast Rasterizer v5 (`OPT_FAST_RASTER_V5`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": 16.0
+    },
+    {
+      "index": 13,
+      "heading": "Round 12 — Persistent TF32 Tensor-Core Fused Deformation MLP + Heads + Activations (`OPT_FUSED_MLP_TC`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": 64.0
+    },
+    {
+      "index": 14,
+      "heading": "Round 13 — SFU Fast Math (`__expf` / `__fdividef`) Re-enabled on Rasterizer v5 (`OPT_RASTER_FAST_EXP`)",
+      "outcome": "pass",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 15,
+      "heading": "Real-Path Compatibility Smoke Test (R12, `configs/r12.json` & Default-OFF)",
+      "outcome": "pass",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 16,
+      "heading": "Final Kernel-Utilization Plateau Audit (Round 12, A100-SXM4-80GB, Peak BW = 2.04 TB/s)",
+      "outcome": "failed_or_reverted",
+      "max_mentioned_speedup": 64.0
+    },
+    {
+      "index": 17,
+      "heading": "Summary",
+      "outcome": "note",
+      "max_mentioned_speedup": 32.0
+    }
+  ],
+  "sessions": [],
+  "artifacts": {
+    "work_log": "WORK_LOG.md",
+    "supervisor": "SUPERVISOR.md",
+    "clawo_workflow": "clawo_workflow.json",
+    "final_pointer": "FINAL.json",
+    "final_check": "../results/final_check/check.json",
+    "judge_manifest": "../judge.sha256"
+  },
+  "redaction_report": {
+    "counts": {
+      "path:exact": 1
+    },
+    "residual_secret_hits": 0
+  },
+  "clawo_telemetry": {
+    "workflow_id": null,
+    "thread_id": "6420c15d-69e0-42e9-99fa-957d739a6976",
+    "engine": "agy",
+    "model": "gemini-4-neon-high",
+    "effort": "high",
+    "tokens_used": 4237345,
+    "time_used_seconds": 18728,
+    "elapsed_minutes": 312.13,
+    "resumes": 7,
+    "cost_usd": 44.0109,
+    "started_at_utc": "2026-12-07T08:21:45.468Z",
+    "ended_at_utc": "2026-12-07T14:20:43.639Z",
+    "raw_session_jsonl_note": "The 6-hour sandboxed agy /goal session (threadId 6420c15d-69e0-42e9-99fa-957d739a6976) ran on an ephemeral Google Colab A100-80GB VM on 2026-12-07 and was reclaimed before goal/export_case_trace.sh was released. All preserved logs (complete 13-round WORK_LOG.md, SUPERVISOR.md, clawo_workflow.json telemetry, and full frozen-judge records) are archived here."
+  }
+}

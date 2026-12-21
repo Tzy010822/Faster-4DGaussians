@@ -77,6 +77,7 @@ python3 bench/bench.py check --tree . --config configs/r13.json --out runs/repro
 
 - [`docs/measurement.md`](docs/measurement.md) — Frozen judge protocol, judge re-freeze disclosure, A-B-A timing, 4-gate audit, LOO calibration, and kernel-utilization plateau analysis
 - [`docs/validation.md`](docs/validation.md) — Full D-NeRF (`3k+20k` + checkpoint resume) & HyperNeRF (`3k+14k`, `broom2` 3-run mean/spread + `vrig-3dprinter`, outside judge) end-to-end validation
+- [`rba-trace/`](rba-trace/) — Sanitized optimization trace bundle (`WORK_LOG.md`, `SUPERVISOR.md`, `clawo_workflow.json` telemetry, `TRACE.md`, `trace.json`)
 - [`WORK_LOG.md`](WORK_LOG.md) — Complete 13-round ResearchBoost-Agent optimization log and rejected/neutral directions
 - [`results/final_check/check.json`](results/final_check/check.json) — Official harness `check --final` PASS record (`14.7124×` steady-state, dtype trace `N1` / actual **Tier `N2`**)
 - [`results/hypernerf_gen/broom2_3run_results.json`](results/hypernerf_gen/broom2_3run_results.json) — Complete 3-run HyperNeRF `broom2` raw trials, mean, and sample standard deviation
